@@ -31,6 +31,10 @@
   color: var(--muted);
   font-size: clamp(1.125rem, 1.6vw, 1.5rem);
   line-height: 1.35;
+  /* Medida curta e equilibrada: no desktop a linha não passa por cima dos
+     anéis da animação do hero (skill visual-sites-lazarus, regras 2 e 4). */
+  max-width: 30ch;
+  text-wrap: balance;
 }
 
 /* O fato verificável do primeiro ecrã, contado do conteúdo no build. */
@@ -101,6 +105,20 @@
 @media (max-width: 39.99rem) {
   .home .hero-acoes .botao {
     flex: 1 1 100%;
+  }
+}
+
+/* No celular a animação do hero passa atrás do subtítulo: uma faixa escura
+   semitransparente atrás do texto mantém o contraste no pior ponto do anel
+   (medido na captura: ver docs/visual-skill-2026-11/README.md). */
+@media (max-width: 39.99rem) {
+  .home .hero-posicionamento {
+    color: var(--foreground);
+    width: fit-content;
+    margin-inline: -0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--background) 78%, transparent);
   }
 }
 

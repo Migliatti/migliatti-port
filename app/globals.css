@@ -167,6 +167,20 @@ body {
   outline-offset: 3px;
 }
 
+/* Superfícies do navegador no tema (skill visual-sites-lazarus, regra 4):
+   seleção de texto, cursor de digitação, controles nativos e barra de
+   rolagem seguem a paleta em vez dos padrões do sistema. */
+::selection {
+  background: var(--azul);
+  color: var(--on-azul);
+}
+
+html {
+  accent-color: var(--azul);
+  caret-color: var(--azul);
+  scrollbar-color: var(--muted) var(--background);
+}
+
 main:focus {
   outline: none;
 }
@@ -300,7 +314,7 @@ main:focus {
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform var(--mov-medio) var(--ease-orbita);
+  transition: transform var(--mov-rapido) var(--ease-orbita);
 }
 
 .link-alvo:focus-visible::after {
@@ -488,7 +502,7 @@ main:focus {
   border-radius: 2px;
   background: currentColor;
   transition:
-    transform var(--mov-medio) var(--ease-orbita),
+    transform var(--mov-rapido) var(--ease-orbita),
     background-color var(--mov-rapido) var(--ease-orbita);
 }
 
@@ -530,9 +544,9 @@ main:focus {
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows var(--mov-medio) var(--ease-orbita),
+    grid-template-rows var(--mov-rapido) var(--ease-orbita),
     opacity var(--mov-rapido) var(--ease-orbita),
-    visibility var(--mov-medio) step-end;
+    visibility var(--mov-rapido) step-end;
 }
 
 .barra-grade[data-menu="aberto"] .barra-painel {
@@ -540,9 +554,9 @@ main:focus {
   opacity: 1;
   visibility: visible;
   transition:
-    grid-template-rows var(--mov-medio) var(--ease-orbita),
+    grid-template-rows var(--mov-rapido) var(--ease-orbita),
     opacity var(--mov-rapido) var(--ease-orbita),
-    visibility var(--mov-medio) step-start;
+    visibility var(--mov-rapido) step-start;
 }
 
 .barra-painel-miolo {
@@ -1298,10 +1312,10 @@ main:focus {
 }
 
 /*
- * Marca "stack" (ADR 0008): o monograma GM empilhado, G sobre M, numa placa
- * de cantos suaves. Na barra e no rodapé; decorativa (aria-hidden).
+ * Marca Saturno (ADR 0009) numa placa de cantos suaves (placa do ADR 0008).
+ * Na barra e no rodapé; decorativa (aria-hidden).
  */
-.marca-gm {
+.marca-saturno {
   display: inline-grid;
   place-items: center;
   width: 2.5rem;
@@ -1309,18 +1323,12 @@ main:focus {
   border: 1px solid var(--borda);
   border-radius: 0.75rem;
   background: var(--surface-alta);
-  color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  grid-auto-rows: 0.92em;
-  align-content: center;
 }
 
-.marca-gm > span {
+.marca-saturno-desenho {
   display: block;
+  width: 1.875rem;
+  height: 1.875rem;
 }
 
 .hud, .secao-numero {
