@@ -1,6 +1,6 @@
 # Redesign "estrondoso"
 
-Status: proposto (aguardando aprovação do dono na branch `redesign/estrondoso`). A marca (monograma GM) foi substituída pela ADR 0009 (marca Saturno).
+Status: proposto (aguardando aprovação do dono na branch `redesign/estrondoso`)
 
 ## Contexto
 

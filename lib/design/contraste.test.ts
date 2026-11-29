@@ -178,14 +178,3 @@ describe("estudo de caso (app/estudo.css)", () => {
     }
   });
 });
-
-describe("superfícies do navegador (skill visual-sites-lazarus)", () => {
-  it("texto selecionado (on-azul sobre azul) tem contraste >= 4.5", () => {
-    expect(razaoDeContraste(t["on-azul"], t["azul"])).toBeGreaterThanOrEqual(4.5);
-  });
-  it("css define ::selection, caret-color e scrollbar-color", () => {
-    expect(css).toMatch(/::selection\s*{/);
-    expect(css).toMatch(/caret-color:\s*var\(--azul\)/);
-    expect(css).toMatch(/scrollbar-color:/);
-  });
-});

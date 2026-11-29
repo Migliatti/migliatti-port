@@ -23,7 +23,7 @@ for (const path of ["/pt", "/en", "/pt/projetos/kepler-lab"]) {
       } else {
         const marca = page.getByTestId("barra-marca");
         await expect(marca).toBeVisible();
-        await expect(marca.locator("svg")).toBeVisible();
+        await expect(marca).toHaveText("GM");
         const marcaDireita = await marca.evaluate((n) => n.getBoundingClientRect().right);
         const botaoEsquerda = await botao.evaluate((n) => n.getBoundingClientRect().left);
         expect(marcaDireita).toBeLessThan(botaoEsquerda);
@@ -106,7 +106,7 @@ test("no desktop não há botão e as âncoras ficam na linha da barra, centrada
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/pt");
   await expect(page.getByTestId("barra-hamburguer")).toBeHidden();
-  // nav-centre (ADR 0008): a marca Saturno (ADR 0009) à esquerda, as âncoras no eixo da página.
+  // nav-centre (ADR 0008): a marca GM empilhada à esquerda, as âncoras no eixo da página.
   await expect(page.getByTestId("barra-marca")).toBeVisible();
   const eixo = await page.locator("header.barra-fixa .barra-ancoras").evaluate((n) => {
     const r = n.getBoundingClientRect();

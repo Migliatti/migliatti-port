@@ -1,10 +1,9 @@
 import { obterContato, obterTextosHome, obterVitrine } from "@/lib/content";
-import { MarcaSaturno } from "@/components/MarcaSaturno";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
 /**
  * Rodapé em colunas (`footer-columns` da taste-skill, ADR 0008), no fundo
- * plano: a marca Saturno com o nome e o Posicionamento, as seções da home na mesma
+ * plano: a marca GM com o nome e o Posicionamento, as seções da home na mesma
  * ordem da barra, os canais de contato e a linha final com o ano e o "voltar
  * ao topo". Serve à home e ao Estudo de caso, por isso as âncoras levam à home.
  */
@@ -24,8 +23,9 @@ export function Rodape({ lang }: { lang: Locale }) {
     <footer className="rodape">
       <div className="rodape-colunas">
         <div className="rodape-marca">
-          <span aria-hidden="true" className="marca-saturno">
-            <MarcaSaturno className="marca-saturno-desenho" />
+          <span aria-hidden="true" className="marca-gm">
+            <span>G</span>
+            <span>M</span>
           </span>
           <p className="rodape-nome">{textos.nome}</p>
           <p>{textos.posicionamento}</p>
