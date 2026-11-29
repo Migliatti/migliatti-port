@@ -17,6 +17,7 @@ Só o visual mudou: textos, projetos, contatos e links ficaram iguais. A regra 7
 | Texto #f0f0f0 sobre fundo #171717 | 15,73:1 |
 | Texto secundário #a6a6a6 sobre #171717 | 7,36:1 |
 | Texto selecionado #171717 sobre azul #66a4f5 | 6,99:1 |
+| Subtítulo #f0f0f0 sobre a faixa do celular (#171717 a 78%), pior ponto do anel | 9,02:1 (piso teórico 7,78:1; sem a faixa 1,3:1) |
 | Barra de rolagem #a6a6a6 sobre #171717 (mínimo 3:1 para controles) | 7,36:1 |
 
 ## Antes e depois
@@ -24,4 +25,4 @@ Só o visual mudou: textos, projetos, contatos e links ficaram iguais. A regra 7
 - Celular: `antes-celular.png` e `depois-celular.png` (390×844)
 
 Conferido: build, lint, typecheck e 225 testes do vitest; nada estoura a largura da tela no desktop nem no celular.
-Não conferido: os testes e2e do Playwright; a seleção azul na captura (o navegador automático não a desenha); as páginas de estudo de caso; a versão EN em captura; a animação muda a cada quadro, e a medição vale para o quadro capturado. A regra 3 vale para o hero (sozinho na 1ª tela, mais espaço acima do título), com uma exceção: margens esquerda e direita iguais, porque o hero é assimétrico por decisão de composição (ADR 0008: texto de um lado, buraco negro do outro).
+Não conferido: os testes e2e do Playwright; a seleção azul na captura (o navegador automático não a desenha); as páginas de estudo de caso; a versão EN em captura; a linha "9 projetos..." sobre o anel no celular; larguras de 640 a 1023 px (a faixa só existe até 639 px). A regra 3 vale para o hero (sozinho na 1ª tela, mais espaço acima do título), com uma exceção: margens esquerda e direita iguais, porque o hero é assimétrico por decisão de composição (ADR 0008: texto de um lado, buraco negro do outro).
