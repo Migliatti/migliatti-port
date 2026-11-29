@@ -1,4 +1,5 @@
 import { obterContato, obterTextosHome, obterVitrine } from "@/lib/content";
+import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
 /**
@@ -55,12 +56,12 @@ export function Rodape({ lang }: { lang: Locale }) {
             <li>
               <a href={contato.linkedin} target="_blank" rel="noopener noreferrer" className="rodape-link">
                 LinkedIn
-              </a>
+              <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
             </li>
             <li>
               <a href={contato.github} target="_blank" rel="noopener noreferrer" className="rodape-link">
                 GitHub
-              </a>
+              <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
             </li>
             <li>
               <a href={contato.cvPublico} download type="application/pdf" className="rodape-link">

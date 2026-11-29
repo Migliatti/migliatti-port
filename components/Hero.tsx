@@ -23,11 +23,11 @@ export function Hero({ lang, nome, posicionamento, repositoriosPublicos }: Props
   const dict = getDictionary(lang);
 
   return (
-    <section id="inicio" aria-label={nome} className="hero" data-enter>
+    <section id="inicio" aria-labelledby="hero-nome" className="hero" data-enter>
       <CeuDaHero />
       <BuracoNegroDaHero />
       <div className="hero-conteudo">
-        <h1 className="animacao-titulo hero-nome">{nome}</h1>
+        <h1 id="hero-nome" className="animacao-titulo hero-nome">{nome}</h1>
         <div className="hero-apoio">
           <p data-testid="posicionamento" className="animacao-entrada hero-posicionamento">
             {posicionamento}

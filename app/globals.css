@@ -356,26 +356,32 @@ main:focus {
   outline: none;
 }
 
+/* Foco de teclado no corpo: o halo aparece em azul de foco, bem visível. */
+.vitrine-corpo:focus-visible .vitrine-halo {
+  color: var(--azul);
+  stroke-width: 3;
+}
+
 .vitrine-halo {
   opacity: 0;
 }
 
-.vitrine-corpo:is(:hover, :focus) .vitrine-halo,
+.vitrine-corpo:is(:hover, :focus-visible) .vitrine-halo,
 #vitrine:has([data-pilar="site"]:hover) [data-corpo="site"] .vitrine-halo,
 #vitrine:has([data-pilar="automacao"]:hover) [data-corpo="automacao"] .vitrine-halo,
 #vitrine:has([data-pilar="diagnostico"]:hover) [data-corpo="diagnostico"] .vitrine-halo {
   opacity: 1;
 }
 
-#vitrine:has([data-corpo="site"]:is(:hover, :focus)) [data-pilar="site"],
-#vitrine:has([data-corpo="automacao"]:is(:hover, :focus)) [data-pilar="automacao"],
-#vitrine:has([data-corpo="diagnostico"]:is(:hover, :focus)) [data-pilar="diagnostico"] {
+#vitrine:has([data-corpo="site"]:is(:hover, :focus-visible)) [data-pilar="site"],
+#vitrine:has([data-corpo="automacao"]:is(:hover, :focus-visible)) [data-pilar="automacao"],
+#vitrine:has([data-corpo="diagnostico"]:is(:hover, :focus-visible)) [data-pilar="diagnostico"] {
   border-left-color: var(--accent-text);
 }
 
-#vitrine:has([data-corpo="site"]:is(:hover, :focus)) [data-pilar="site"] strong,
-#vitrine:has([data-corpo="automacao"]:is(:hover, :focus)) [data-pilar="automacao"] strong,
-#vitrine:has([data-corpo="diagnostico"]:is(:hover, :focus)) [data-pilar="diagnostico"] strong {
+#vitrine:has([data-corpo="site"]:is(:hover, :focus-visible)) [data-pilar="site"] strong,
+#vitrine:has([data-corpo="automacao"]:is(:hover, :focus-visible)) [data-pilar="automacao"] strong,
+#vitrine:has([data-corpo="diagnostico"]:is(:hover, :focus-visible)) [data-pilar="diagnostico"] strong {
   color: var(--accent-text);
 }
 
