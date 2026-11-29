@@ -64,6 +64,8 @@ export type Dictionary = {
   verNoRepositorio: string;
   /** Rótulo do resultado de testes. */
   resultadoDosTestes: string;
+  /** Aviso só para leitor de tela em links que abrem outra aba. */
+  abreEmNovaAba: string;
   /** Marca de texto ainda não revisado (até a revisão final). */
   rascunho: string;
   avisoRascunho: string;
@@ -145,6 +147,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     ilustracao: "Ilustração",
     verNoRepositorio: "Ver no repositório",
     resultadoDosTestes: "Resultado dos testes",
+    abreEmNovaAba: "(abre em nova aba)",
     rascunho: "Rascunho",
     avisoRascunho: "Rascunho: texto ainda em revisão.",
     secoes: {
@@ -219,6 +222,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     ilustracao: "Illustration",
     verNoRepositorio: "View in repository",
     resultadoDosTestes: "Test result",
+    abreEmNovaAba: "(opens in a new tab)",
     rascunho: "Draft",
     avisoRascunho: "Draft: text still under review.",
     secoes: {

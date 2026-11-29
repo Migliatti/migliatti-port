@@ -1,3 +1,4 @@
+import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import { listarOutrosProjetos } from "@/lib/content";
 import { Secao } from "@/components/Secao";
 import { getDictionary, type Locale } from "@/lib/dictionary";
@@ -10,7 +11,8 @@ export function OutrosProjetos({
   lang: Locale;
   numero: string;
 }) {
-  const t = getDictionary(lang).outrosProjetos;
+  const dict = getDictionary(lang);
+  const t = dict.outrosProjetos;
   const projetos = listarOutrosProjetos(lang);
 
   return (
@@ -36,12 +38,14 @@ export function OutrosProjetos({
             </p>
             <p className="text-muted">{projeto.resumo}</p>
             <p className="mt-1 flex gap-4 text-sm">
-              <a href={projeto.repositorio} className="link-alvo underline">
+              <a href={projeto.repositorio} target="_blank" rel="noopener noreferrer" className="link-alvo underline">
                 {t.repositorio}
+                <AvisoNovaAba texto={dict.abreEmNovaAba} />
               </a>
               {projeto.demo && (
-                <a href={projeto.demo} className="link-demo link-alvo underline">
+                <a href={projeto.demo} target="_blank" rel="noopener noreferrer" className="link-demo link-alvo underline">
                   {t.demo}
+                  <AvisoNovaAba texto={dict.abreEmNovaAba} />
                 </a>
               )}
             </p>

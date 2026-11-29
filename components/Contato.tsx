@@ -1,4 +1,5 @@
 import { Secao } from "@/components/Secao";
+import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import { obterContato, obterFormacao } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
@@ -41,7 +42,7 @@ export function Contato({ lang, numero }: Props) {
               className="link-alvo underline underline-offset-4"
             >
               LinkedIn
-            </a>
+            <AvisoNovaAba texto={t.abreEmNovaAba} /></a>
           </li>
           <li>
             <a
@@ -51,7 +52,7 @@ export function Contato({ lang, numero }: Props) {
               className="link-alvo underline underline-offset-4"
             >
               GitHub
-            </a>
+            <AvisoNovaAba texto={t.abreEmNovaAba} /></a>
           </li>
         </ul>
         <a

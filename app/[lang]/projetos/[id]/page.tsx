@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import Link from "next/link";
 import { Rodape } from "@/components/Rodape";
 import { notFound } from "next/navigation";
@@ -138,7 +139,7 @@ export default async function EstudoDeCasoPage({
                   className="botao botao-primario"
                 >
                   {dict.verDemo}
-                </a>
+                <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
               )}
               <a
                 data-testid="link-repositorio"
@@ -148,7 +149,7 @@ export default async function EstudoDeCasoPage({
                 className="botao botao-secundario"
               >
                 {dict.repositorio}
-              </a>
+              <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
             </div>
             <dl className="estudo-fatos">
               <div>
@@ -236,7 +237,7 @@ export default async function EstudoDeCasoPage({
                     <span aria-hidden="true" className="estudo-link-seta">
                       &#8599;
                     </span>
-                  </a>
+                  <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                 </li>
               ))}
             </ul>
@@ -276,14 +277,14 @@ export default async function EstudoDeCasoPage({
                           <span aria-hidden="true" className="estudo-link-seta">
                             &#8599;
                           </span>
-                        </a>
+                        <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                       </div>
                     </>
                   )}
                   {evidencia.tipo === "testes" && (
                     <>
                       {evidencia.saida && (
-                        <pre aria-label={dict.resultadoDosTestes} className="estudo-codigo">
+                        <pre role="region" tabIndex={0} aria-label={dict.resultadoDosTestes} className="estudo-codigo">
                           <code>{evidencia.saida}</code>
                         </pre>
                       )}
@@ -297,7 +298,7 @@ export default async function EstudoDeCasoPage({
                         <span aria-hidden="true" className="estudo-link-seta">
                           &#8599;
                         </span>
-                      </a>
+                      <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                     </>
                   )}
                   {!ehEvidenciaVisual(evidencia) &&
@@ -313,7 +314,7 @@ export default async function EstudoDeCasoPage({
                         <span aria-hidden="true" className="estudo-link-seta">
                           &#8599;
                         </span>
-                      </a>
+                      <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                     )}
                 </li>
               ))}

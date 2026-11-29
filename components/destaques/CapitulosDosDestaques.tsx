@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import { EvidenciaVisual, ehEvidenciaVisual } from "@/components/EvidenciaVisual";
 import type { ProjetoEmDestaque } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
@@ -60,7 +61,7 @@ export function CapitulosDosDestaques({ projetos, lang }: Props) {
                     className="link-demo link-alvo underline underline-offset-4"
                   >
                     {dict.verDemo}
-                  </a>
+                  <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                 )}
                 <a
                   href={projeto.repositorio}
@@ -69,7 +70,7 @@ export function CapitulosDosDestaques({ projetos, lang }: Props) {
                   className="link-alvo underline underline-offset-4"
                 >
                   {dict.repositorio}
-                </a>
+                <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
               </div>
             </div>
             <div data-slot="evidencia" className="capitulo-evidencia">
