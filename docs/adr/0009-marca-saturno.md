@@ -19,6 +19,6 @@ Substitui a marca GM (monograma) descrita na ADR 0008. O resto da 0008 continua 
 
 ## Consequências
 
-- O azul continua em um token só: `#66a4f5` aparece em `app/globals.css` e no `app/icon.svg` (favicon, cores fixas por pedido). A imagem de compartilhamento usa a forma hsl do mesmo token.
+- Exceção à regra da ADR 0008 ("`#66a4f5` só em `--azul`"): o favicon (`app/icon.svg`), a imagem de compartilhamento (`lib/seo/imagem.tsx`, em hsl) e os SVG de `docs/marca-saturno/` levam a cor fixa, porque não leem variáveis CSS. Ao mudar `--azul`, atualize esses 3 lugares.
 - Sobre fundo claro a marca perde contraste (ver `docs/marca-saturno/notas.md`). O site é só tema escuro (ADR 0004).
 - Trocar pela A ou pela C: ver `docs/marca-saturno/README.md`.

@@ -35,3 +35,9 @@ Depois de trocar, repita as mudanças no `app/icon.svg` (favicon, cores fixas) e
 ## Limite
 
 A marca foi feita para o tema escuro. Sobre `#f0f0f0`, o planeta claro (A e C) e o anel claro (B) quase somem (1,10:1). O site só tem tema escuro (ADR 0004), mas uma versão clara exigiria outra cor.
+
+## Capturas
+- `variacoes.png`: A, B e C em 16, 32, 48 e 128 px, sobre fundo escuro e claro.
+- `cabecalho-depois.png`: a marca B na barra do site (desktop).
+
+Favicon: só SVG (`app/icon.svg`); o `favicon.ico` antigo foi removido. Navegadores que não aceitam favicon SVG ficam sem ícone na aba [NV]; um PNG de reserva pode ser adicionado se o Gabriel quiser.

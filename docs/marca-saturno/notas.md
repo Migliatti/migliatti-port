@@ -23,6 +23,5 @@ Rodada 2: formas ampliadas para ocupar o quadro 32×32 (anel de ~1 a ~31 de larg
 ## Mais legível a 16 px: B
 [H] Por geometria, não medida na tela: com o traço igual (3, cerca de 1,5 px a 16 px) nas três, o elemento mais fino é o anel; em B o anel é claro e tem 14,36:1 com o fundo, contra 6,99:1 do anel azul de A e C. O planeta de B tem 6,99:1, e o de A e C, 14,36:1.
 
-## Não verificado
-- Não houve renderização visual de 16 px nem de 32 px nesta rodada: a prévia do macOS (qlmanage) saiu inútil, e não há navegador disponível para capturar a página. As medidas de tamanho vêm da geometria (cálculo do contorno do anel com traço, em python), não de pixels.
-- A leitura da forma em 16 px continua hipótese até ver a imagem.
+## Verificação visual
+- O orquestrador renderizou as 3 variações no navegador (`variacoes.png`, em 16, 32, 48 e 128 px) e a marca aplicada no cabeçalho (`cabecalho-depois.png`). Em 16 px as três ficam pequenas; a B foi escolhida por ter o anel claro, o elemento mais fino, com maior contraste. A ordem de legibilidade entre elas continua sendo julgamento visual [H], não medida.
