@@ -1312,10 +1312,10 @@ main:focus {
 }
 
 /*
- * Marca "stack" (ADR 0008): o monograma GM empilhado, G sobre M, numa placa
- * de cantos suaves. Na barra e no rodapé; decorativa (aria-hidden).
+ * Marca Saturno (ADR 0009) numa placa de cantos suaves (placa do ADR 0008).
+ * Na barra e no rodapé; decorativa (aria-hidden).
  */
-.marca-gm {
+.marca-saturno {
   display: inline-grid;
   place-items: center;
   width: 2.5rem;
@@ -1323,18 +1323,12 @@ main:focus {
   border: 1px solid var(--borda);
   border-radius: 0.75rem;
   background: var(--surface-alta);
-  color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  grid-auto-rows: 0.92em;
-  align-content: center;
 }
 
-.marca-gm > span {
+.marca-saturno-desenho {
   display: block;
+  width: 1.875rem;
+  height: 1.875rem;
 }
 
 .hud, .secao-numero {

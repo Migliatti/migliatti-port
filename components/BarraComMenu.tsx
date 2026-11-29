@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { MarcaSaturno } from "@/components/MarcaSaturno";
 
 type Props = {
   /** O que fica sempre à vista na barra (o link de volta, no estudo de caso). */
@@ -70,10 +71,9 @@ export function BarraComMenu({ topo, children, rotulo }: Props) {
       className="barra-grade"
     >
       {topo ?? (
-        // Marca "stack" (ADR 0008): o monograma GM empilhado.
-        <span className="barra-marca marca-gm" data-testid="barra-marca" aria-hidden="true">
-          <span>G</span>
-          <span>M</span>
+        // Marca Saturno (ADR 0009) na placa da marca (ADR 0008).
+        <span className="barra-marca marca-saturno" data-testid="barra-marca" aria-hidden="true">
+          <MarcaSaturno className="marca-saturno-desenho" />
         </span>
       )}
       <button
