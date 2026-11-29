@@ -1,6 +1,6 @@
 # Marca Saturno
 
-Status: proposto (variação B escolhida pelo orquestrador em 29/11/2026; aguarda o ok do dono)
+Status: aceito (variação B, aprovada pelo Gabriel em 29/11/2026)
 
 ## Contexto
 
