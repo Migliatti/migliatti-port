@@ -108,15 +108,17 @@
   }
 }
 
-/* No celular a animação do hero passa atrás do subtítulo: o texto vai para a
-   cor principal e ganha um halo da cor do fundo, que garante o contraste
-   medido do texto (15,73:1) sobre qualquer ponto do anel. */
+/* No celular a animação do hero passa atrás do subtítulo: uma faixa escura
+   semitransparente atrás do texto mantém o contraste no pior ponto do anel
+   (medido na captura: ver docs/visual-skill-2026-11/README.md). */
 @media (max-width: 39.99rem) {
   .home .hero-posicionamento {
     color: var(--foreground);
-    text-shadow:
-      0 0 6px var(--background),
-      0 0 12px var(--background);
+    width: fit-content;
+    margin-inline: -0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    background: rgb(23 23 23 / 78%);
   }
 }
 

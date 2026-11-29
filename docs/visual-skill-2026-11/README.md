@@ -7,9 +7,9 @@ Só o visual mudou: textos, projetos, contatos e links ficaram iguais. A regra 7
 2. Cursor de digitação e controles nativos em azul (`caret-color`, `accent-color`).
 3. Barra de rolagem no tema escuro (`scrollbar-color`).
 4. Subtítulo do hero com `max-width: 30ch` (cerca de 25 a 32 caracteres por linha) e equilibrado: no desktop, deixa de passar por cima dos anéis da animação. É uma exceção consciente à faixa de 65 a 75 caracteres da regra 2, que vale para texto corrido; aqui é uma frase de destaque curta.
-6. Menu do celular: a abertura do painel e o ícone do botão passam de 500 ms para 200 ms (regra 6: interface abaixo de 300 ms).
-7. No celular, o subtítulo do hero vai para a cor principal e ganha um halo da cor do fundo. Com isso continua legível quando o anel da animação passa por trás.
 5. Teste novo em `lib/design/contraste.test.ts` que mede o contraste da seleção e garante essas regras no CSS.
+6. Movimento de interface abaixo de 300 ms (regra 6): a abertura do painel do menu e o ícone do botão do celular passam de 500 ms para 200 ms; o sublinhado que se desenha nos links de ação (`.link-alvo::after`) também passa de 500 ms para 200 ms.
+7. No celular, o subtítulo do hero vai para a cor principal, sobre uma faixa escura semitransparente (#171717 a 78%). Pior ponto do anel atrás do texto: 9,02:1. Antes, sem a faixa: 1,3:1. A medição foi feita sobre a captura sem o subtítulo, `medicao/celular-sem-subtitulo.png`, compondo a faixa por pixel com o script `medicao/medir-faixa.py`.
 
 ## Contrastes medidos (WCAG)
 | Par | Razão |
@@ -24,4 +24,4 @@ Só o visual mudou: textos, projetos, contatos e links ficaram iguais. A regra 7
 - Celular: `antes-celular.png` e `depois-celular.png` (390×844)
 
 Conferido: build, lint, typecheck e 225 testes do vitest; nada estoura a largura da tela no desktop nem no celular.
-Não conferido: os testes e2e do Playwright; a seleção azul na captura (o navegador automático não a desenha); as páginas de estudo de caso; a versão EN em captura. A regra 3 (margens iguais) não se aplica ao hero, que é assimétrico por decisão de composição (ADR 0008).
+Não conferido: os testes e2e do Playwright; a seleção azul na captura (o navegador automático não a desenha); as páginas de estudo de caso; a versão EN em captura; a animação muda a cada quadro, e a medição vale para o quadro capturado. A regra 3 vale para o hero (sozinho na 1ª tela, mais espaço acima do título), com uma exceção: margens esquerda e direita iguais, porque o hero é assimétrico por decisão de composição (ADR 0008: texto de um lado, buraco negro do outro).

@@ -314,7 +314,7 @@ main:focus {
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform var(--mov-medio) var(--ease-orbita);
+  transition: transform var(--mov-rapido) var(--ease-orbita);
 }
 
 .link-alvo:focus-visible::after {
