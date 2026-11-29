@@ -108,6 +108,18 @@
   }
 }
 
+/* No celular a animação do hero passa atrás do subtítulo: o texto vai para a
+   cor principal e ganha um halo da cor do fundo, que garante o contraste
+   medido do texto (15,73:1) sobre qualquer ponto do anel. */
+@media (max-width: 39.99rem) {
+  .home .hero-posicionamento {
+    color: var(--foreground);
+    text-shadow:
+      0 0 6px var(--background),
+      0 0 12px var(--background);
+  }
+}
+
 /*
  * Cena do buraco negro maior e mais à esquerda em tela larga: o centro cai a
  * 74% da tela (antes 80%), na metade sem texto. A entrada única da Hero

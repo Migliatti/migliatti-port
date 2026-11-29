@@ -502,7 +502,7 @@ main:focus {
   border-radius: 2px;
   background: currentColor;
   transition:
-    transform var(--mov-medio) var(--ease-orbita),
+    transform var(--mov-rapido) var(--ease-orbita),
     background-color var(--mov-rapido) var(--ease-orbita);
 }
 
@@ -544,9 +544,9 @@ main:focus {
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows var(--mov-medio) var(--ease-orbita),
+    grid-template-rows var(--mov-rapido) var(--ease-orbita),
     opacity var(--mov-rapido) var(--ease-orbita),
-    visibility var(--mov-medio) step-end;
+    visibility var(--mov-rapido) step-end;
 }
 
 .barra-grade[data-menu="aberto"] .barra-painel {
@@ -554,9 +554,9 @@ main:focus {
   opacity: 1;
   visibility: visible;
   transition:
-    grid-template-rows var(--mov-medio) var(--ease-orbita),
+    grid-template-rows var(--mov-rapido) var(--ease-orbita),
     opacity var(--mov-rapido) var(--ease-orbita),
-    visibility var(--mov-medio) step-start;
+    visibility var(--mov-rapido) step-start;
 }
 
 .barra-painel-miolo {
