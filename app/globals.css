@@ -167,6 +167,20 @@ body {
   outline-offset: 3px;
 }
 
+/* Superfícies do navegador no tema (skill visual-sites-lazarus, regra 4):
+   seleção de texto, cursor de digitação, controles nativos e barra de
+   rolagem seguem a paleta em vez dos padrões do sistema. */
+::selection {
+  background: var(--azul);
+  color: var(--on-azul);
+}
+
+html {
+  accent-color: var(--azul);
+  caret-color: var(--azul);
+  scrollbar-color: var(--muted) var(--background);
+}
+
 main:focus {
   outline: none;
 }

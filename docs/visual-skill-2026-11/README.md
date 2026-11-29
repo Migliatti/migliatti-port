@@ -1,0 +1,25 @@
+# Revisão visual com a skill visual-sites-lazarus (29/11/2026)
+
+Só o visual mudou: textos, projetos, contatos e links ficaram iguais. A regra 7 da skill (dados de demonstração) não se aplica a este portfólio real.
+
+## Mudanças
+1. Seleção de texto na paleta: fundo azul e texto escuro (`::selection`), em vez da cor padrão do sistema.
+2. Cursor de digitação e controles nativos em azul (`caret-color`, `accent-color`).
+3. Barra de rolagem no tema escuro (`scrollbar-color`).
+4. Subtítulo do hero limitado a 30 caracteres por linha e equilibrado: no desktop, deixa de passar por cima dos anéis da animação.
+5. Teste novo em `lib/design/contraste.test.ts` que mede o contraste da seleção e garante essas regras no CSS.
+
+## Contrastes medidos (WCAG)
+| Par | Razão |
+|---|---|
+| Texto #f0f0f0 sobre fundo #171717 | 15,73:1 |
+| Texto secundário #a6a6a6 sobre #171717 | 7,36:1 |
+| Texto selecionado #171717 sobre azul #66a4f5 | 6,99:1 |
+| Barra de rolagem #a6a6a6 sobre #171717 (mínimo 3:1 para controles) | 7,36:1 |
+
+## Antes e depois
+- Desktop: `antes-desktop.png` e `depois-desktop.png` (1440×900)
+- Celular: `antes-celular.png` e `depois-celular.png` (390×844)
+
+Conferido: build, lint, typecheck e 225 testes do vitest; nada estoura a largura da tela no desktop nem no celular.
+Não conferido: testes e2e do Playwright; a seleção azul na captura (o navegador automático não a desenha); páginas de estudo de caso; a versão EN em captura. No celular, a animação ainda passa atrás do subtítulo, como antes.
