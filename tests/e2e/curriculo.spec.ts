@@ -12,7 +12,7 @@ const homes = [
     grupos: ["Desenvolvimento", "Ferramentas", "Práticas"],
     curso: "Ciência da Computação",
     previsao: "Jun/2030",
-    ingles: "Inglês intermediário (autodeclarado): leitura técnica e comunicação",
+    ingles: "Inglês intermediário, B1 (EF SET 44, cert.efset.org/en/jJLbqy): leitura técnica e comunicação",
   },
   {
     path: "/en",
@@ -22,7 +22,7 @@ const homes = [
     grupos: ["Development", "Tools", "Practices"],
     curso: "Computer Science",
     previsao: "Jun 2030",
-    ingles: "Intermediate English (self-reported): technical reading and communication",
+    ingles: "Intermediate English, B1 (EF SET 44, cert.efset.org/en/jJLbqy): technical reading and communication",
   },
 ] as const;
 
