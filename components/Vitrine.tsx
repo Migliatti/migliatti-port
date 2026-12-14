@@ -45,6 +45,7 @@ export function Vitrine({ lang, numero, secoes }: Props) {
             key={pilar.id}
             id={`vitrine-pilar-${pilar.id}`}
             data-pilar={pilar.id}
+            tabIndex={0}
             className="vitrine-pilar"
           >
             <strong className="block font-semibold">{pilar.nome}</strong>

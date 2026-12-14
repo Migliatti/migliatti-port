@@ -303,6 +303,14 @@ main:focus {
   transition: transform var(--mov-medio) var(--ease-orbita);
 }
 
+.link-alvo {
+  transition: opacity var(--mov-toque) var(--ease-orbita);
+}
+
+.link-alvo:active {
+  opacity: 0.7;
+}
+
 .link-alvo:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
@@ -364,25 +372,55 @@ main:focus {
 
 .vitrine-halo {
   opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.85);
 }
 
-.vitrine-corpo:is(:hover, :focus-visible) .vitrine-halo,
-#vitrine:has([data-pilar="site"]:hover) [data-corpo="site"] .vitrine-halo,
-#vitrine:has([data-pilar="automacao"]:hover) [data-corpo="automacao"] .vitrine-halo,
-#vitrine:has([data-pilar="diagnostico"]:hover) [data-corpo="diagnostico"] .vitrine-halo {
+/* Foco de teclado (corpo ou pilar): sempre ativo, em qualquer ponteiro. */
+.vitrine-corpo:focus-visible .vitrine-halo,
+#vitrine:has([data-pilar="site"]:focus-visible) [data-corpo="site"] .vitrine-halo,
+#vitrine:has([data-pilar="automacao"]:focus-visible) [data-corpo="automacao"] .vitrine-halo,
+#vitrine:has([data-pilar="diagnostico"]:focus-visible) [data-corpo="diagnostico"] .vitrine-halo {
   opacity: 1;
+  transform: scale(1);
+  transition-duration: var(--mov-rapido);
 }
 
-#vitrine:has([data-corpo="site"]:is(:hover, :focus-visible)) [data-pilar="site"],
-#vitrine:has([data-corpo="automacao"]:is(:hover, :focus-visible)) [data-pilar="automacao"],
-#vitrine:has([data-corpo="diagnostico"]:is(:hover, :focus-visible)) [data-pilar="diagnostico"] {
+#vitrine:has([data-corpo="site"]:focus-visible) [data-pilar="site"],
+#vitrine:has([data-corpo="automacao"]:focus-visible) [data-pilar="automacao"],
+#vitrine:has([data-corpo="diagnostico"]:focus-visible) [data-pilar="diagnostico"] {
   border-left-color: var(--accent-text);
 }
 
-#vitrine:has([data-corpo="site"]:is(:hover, :focus-visible)) [data-pilar="site"] strong,
-#vitrine:has([data-corpo="automacao"]:is(:hover, :focus-visible)) [data-pilar="automacao"] strong,
-#vitrine:has([data-corpo="diagnostico"]:is(:hover, :focus-visible)) [data-pilar="diagnostico"] strong {
+#vitrine:has([data-corpo="site"]:focus-visible) [data-pilar="site"] strong,
+#vitrine:has([data-corpo="automacao"]:focus-visible) [data-pilar="automacao"] strong,
+#vitrine:has([data-corpo="diagnostico"]:focus-visible) [data-pilar="diagnostico"] strong {
   color: var(--accent-text);
+}
+
+/* Hover só com ponteiro fino que passa o mouse (no toque ficaria preso). */
+@media (hover: hover) and (pointer: fine) {
+  .vitrine-corpo:hover .vitrine-halo,
+  #vitrine:has([data-pilar="site"]:hover) [data-corpo="site"] .vitrine-halo,
+  #vitrine:has([data-pilar="automacao"]:hover) [data-corpo="automacao"] .vitrine-halo,
+  #vitrine:has([data-pilar="diagnostico"]:hover) [data-corpo="diagnostico"] .vitrine-halo {
+    opacity: 1;
+    transform: scale(1);
+    transition-duration: var(--mov-rapido);
+  }
+
+  #vitrine:has([data-corpo="site"]:hover) [data-pilar="site"],
+  #vitrine:has([data-corpo="automacao"]:hover) [data-pilar="automacao"],
+  #vitrine:has([data-corpo="diagnostico"]:hover) [data-pilar="diagnostico"] {
+    border-left-color: var(--accent-text);
+  }
+
+  #vitrine:has([data-corpo="site"]:hover) [data-pilar="site"] strong,
+  #vitrine:has([data-corpo="automacao"]:hover) [data-pilar="automacao"] strong,
+  #vitrine:has([data-corpo="diagnostico"]:hover) [data-pilar="diagnostico"] strong {
+    color: var(--accent-text);
+  }
 }
 
 /* O rastro de luz só existe com a peça animada. */
@@ -397,12 +435,17 @@ main:focus {
 }
 
 .vitrine-pilar,
-.vitrine-pilar strong,
-.vitrine-halo {
+.vitrine-pilar strong {
   transition:
     border-color var(--mov-rapido) var(--ease-orbita),
-    color var(--mov-rapido) var(--ease-orbita),
-    opacity var(--mov-rapido) var(--ease-orbita);
+    color var(--mov-rapido) var(--ease-orbita);
+}
+
+/* Sai mais rápido do que entra: 140ms em repouso, --mov-rapido ao mostrar. */
+.vitrine-halo {
+  transition:
+    opacity var(--mov-toque) var(--ease-orbita),
+    transform var(--mov-toque) var(--ease-orbita);
 }
 
 
@@ -1039,8 +1082,8 @@ main:focus {
   transition: border-color var(--mov-rapido) var(--ease-orbita);
 }
 
-@media (hover: hover) {
-  .ilha:hover {
+@media (hover: hover) and (pointer: fine) {
+  .ilha.capitulo:hover {
     border-color: var(--muted);
   }
 }
@@ -1484,5 +1527,11 @@ main:focus {
 
   .link-alvo::after {
     transition: none;
+  }
+
+  /* O halo só desvanece: sem escala. */
+  .vitrine-halo {
+    transform: none !important;
+    transition-property: opacity;
   }
 }
