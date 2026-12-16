@@ -39,8 +39,11 @@ for (const {
       await expect(card).toContainText("Grimoire");
       await expect(card.getByTestId("rascunho")).toHaveCount(0);
       await expect(page.getByTestId("rascunho")).toHaveCount(0);
-      await expect(card.getByTestId("rotulo-ilustracao")).toHaveText(ilustracao);
-      await expect(card.getByRole("img", { name: altCatalogo })).toBeVisible();
+      // A Evidência fica no painel do índice e aparece quando a linha é selecionada.
+      await card.getByRole("link").hover();
+      const previa = page.getByTestId("previa-grimoire");
+      await expect(previa.getByTestId("rotulo-ilustracao")).toHaveText(ilustracao);
+      await expect(previa.getByRole("img", { name: altCatalogo })).toBeVisible();
       await expect(card.locator('a[href^="https://grimoire"]')).toHaveCount(0);
 
       await card.locator(`a[href="/${lang}/projetos/grimoire"]`).click();

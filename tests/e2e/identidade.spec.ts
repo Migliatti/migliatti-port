@@ -111,7 +111,6 @@ for (const path of paths) {
       for (const [nome, seletor] of [
         ["primário", "a.botao-primario"],
         ["secundário", "a.botao-secundario"],
-        ["do cartão", '[data-testid="projeto-card-labreserve"] a.botao'],
       ] as const) {
         test(`botão ${nome} tem foco visível e contrastado no tema ${tema}`, async ({
           page,

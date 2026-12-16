@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
-// Momentos da home (ADR 0008, docs/redesign/PLANO.md): pinned-chapters nos
-// Projetos em destaque e counter-rolls em "Em números". Os valores esperados
-// são contados direto de content/, como o build faz.
+// Momentos da home (ADR 0008, docs/redesign/PLANO.md): counter-rolls em "Em
+// números" e o índice dos Projetos em destaque (que substituiu os capítulos
+// fixados). Os valores esperados são contados direto de content/, como o build faz.
 
 type ProjetoJson = { tipo: string; repositorio?: string; stack: string[] };
 const projetos: ProjetoJson[] = readdirSync("content/projetos", { withFileTypes: true })
@@ -13,8 +13,6 @@ const ESPERADO: Record<string, string> = {
   estudos: String(projetos.filter((p) => p.tipo === "destaque").length),
   tecnologias: String(new Set(projetos.flatMap((p) => p.stack)).size),
 };
-
-const capitulos = (page: Page) => page.getByTestId("capitulos");
 
 /** Lê o número como aparece na tela: o primeiro dígito de cada faixa (repouso). */
 async function numeroNaTela(page: Page, chave: string) {
@@ -32,91 +30,58 @@ async function numeroNaTela(page: Page, chave: string) {
 }
 
 for (const path of ["/pt", "/en"]) {
-  test.describe(`pinned-chapters ${path}`, () => {
-    test("em tela larga os capítulos se fixam e o seguinte cobre o anterior", async ({ page }) => {
+  test.describe(`índice dos Projetos em destaque ${path}`, () => {
+    test("em tela larga o painel segue a linha sob hover e foco", async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
-      await expect(capitulos(page)).toHaveAttribute("data-capitulos", "vivo");
-      const primeiro = page.getByTestId("projeto-card-labreserve");
-      await expect(primeiro).toHaveCSS("position", "sticky");
+      const painel = page.locator(".indice-painel");
+      await expect(painel).toBeVisible();
+      await expect(painel).toHaveCSS("position", "sticky");
+      const opacidade = (id: string) =>
+        page.getByTestId(`previa-${id}`).evaluate((n) => Number(getComputedStyle(n).opacity));
 
-      // Rola até o segundo capítulo cobrir o primeiro: o primeiro fica parado sob a barra.
-      // Com dois capítulos, a fixação dura só até o segundo cobrir o primeiro por
-      // inteiro (o limite da lista), então a rolagem vai até esse ponto.
-      const topoDaLista = await capitulos(page).evaluate(
-        (n) => n.getBoundingClientRect().top + window.scrollY,
+      // O primeiro projeto já vem selecionado.
+      await expect(page.getByTestId("projeto-card-labreserve")).toHaveAttribute("data-selecionado", "");
+      await expect.poll(() => opacidade("labreserve")).toBe(1);
+      await expect.poll(() => opacidade("grimoire")).toBe(0);
+
+      await page.getByTestId("projeto-card-grimoire").getByRole("link").hover();
+      await expect(page.getByTestId("projeto-card-grimoire")).toHaveAttribute("data-selecionado", "");
+      await expect.poll(() => opacidade("grimoire")).toBe(1);
+      await expect.poll(() => opacidade("labreserve")).toBe(0);
+
+      // Pelo teclado também: o foco seleciona a linha.
+      await page.getByTestId("projeto-card-backend-challenge").getByRole("link").focus();
+      await expect(page.getByTestId("projeto-card-backend-challenge")).toHaveAttribute(
+        "data-selecionado",
+        "",
       );
-      const fixo = await primeiro.evaluate((n) => parseFloat(getComputedStyle(n).top));
-      const { altura, vao } = await primeiro.evaluate((n) => ({
-        altura: (n as HTMLElement).offsetHeight,
-        vao: parseFloat(getComputedStyle(n.parentElement!).rowGap) || 0,
-      }));
-      await page.evaluate((y) => window.scrollTo(0, y), topoDaLista - fixo + altura + vao);
-      await expect
-        .poll(() => primeiro.evaluate((n) => Math.round(n.getBoundingClientRect().top)))
-        .toBe(Math.round(fixo));
-      await expect
-        .poll(() => primeiro.evaluate((n) => Number((n as HTMLElement).dataset.coberto)))
-        .toBeGreaterThan(0.9);
-      // O coberto recua e escurece com escrita direta de `scale` e `opacity`
-      // (só composição), não com uma variável CSS herdada pelo capítulo todo.
-      const recuo = await primeiro.evaluate((n) => ({
-        scale: Number(getComputedStyle(n).scale),
-        veu: Number(getComputedStyle(n.querySelector(".capitulo-veu")!).opacity),
-        variavel: (n as HTMLElement).style.getPropertyValue("--coberto"),
-      }));
-      expect(recuo.scale).toBeLessThan(0.96);
-      expect(recuo.veu).toBeGreaterThan(0.5);
-      expect(recuo.variavel).toBe("");
-      // O segundo está por cima, onde o primeiro está fixado.
-      const noTopo = await page.evaluate((y) => {
-        const el = document.elementFromPoint(720, y + 200);
-        return el?.closest("[data-testid^='projeto-card-']")?.getAttribute("data-testid");
-      }, fixo);
-      expect(noTopo).toBe("projeto-card-grimoire");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
       ).toBe(false);
     });
 
-    test("Shift+Tab de volta a um capítulo coberto rola até ele", async ({ page }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto(path);
-      await expect(capitulos(page)).toHaveAttribute("data-capitulos", "vivo");
-      const repoDoSegundo = page.getByTestId("projeto-card-grimoire").getByRole("link").first();
-      await repoDoSegundo.focus();
-      await page.keyboard.press("Shift+Tab");
-      const focado = page.locator(":focus");
-      await expect(focado).toHaveCount(1);
-      // O link focado é o que está no ponto dele, sem nada por cima.
-      await expect
-        .poll(() =>
-          focado.evaluate((el) => {
-            const r = el.getBoundingClientRect();
-            return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
-          }),
-        )
-        .toBe(true);
-    });
-
-    test("no celular (390) ficam empilhados, sem fixar e sem rolagem horizontal", async ({ page }) => {
+    test("no celular (390) não há painel: a Evidência vem sob cada linha, sem rolagem horizontal", async ({
+      page,
+    }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
-      await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
-      await expect(page.getByTestId("projeto-card-labreserve")).not.toHaveCSS("position", "sticky");
+      await expect(page.locator(".indice-painel")).toBeHidden();
+      await expect(
+        page.getByTestId("projeto-card-labreserve").locator(".indice-inline figure"),
+      ).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
       ).toBe(false);
     });
   });
 
-  test.describe(`pinned-chapters ${path} com movimento reduzido`, () => {
+  test.describe(`índice dos Projetos em destaque ${path} com movimento reduzido`, () => {
     test.use({ reducedMotion: "reduce" });
 
-    test("nada se fixa: os capítulos ficam empilhados, um abaixo do outro", async ({ page }) => {
+    test("nada se fixa nem se move: as linhas ficam em fila, uma abaixo da outra", async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
-      await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
       const caixas = await page
         .locator('[data-testid^="projeto-card-"]')
         .evaluateAll((els) =>
@@ -127,28 +92,27 @@ for (const path of ["/pt", "/en"]) {
         );
       expect(caixas).toHaveLength(3);
       for (const c of caixas) expect(c.posicao).not.toBe("sticky");
-      expect(caixas[1].top).toBeGreaterThan(caixas[0].bottom);
-      expect(caixas[2].top).toBeGreaterThan(caixas[1].bottom);
+      expect(caixas[1].top).toBeGreaterThanOrEqual(caixas[0].bottom - 1);
+      expect(caixas[2].top).toBeGreaterThanOrEqual(caixas[1].bottom - 1);
     });
   });
 
-  test.describe(`pinned-chapters ${path} sem JavaScript`, () => {
+  test.describe(`índice dos Projetos em destaque ${path} sem JavaScript`, () => {
     test.use({ javaScriptEnabled: false });
 
-    test("todos os capítulos aparecem, empilhados, com a evidência e as ações", async ({ page }) => {
+    test("todas as linhas levam ao estudo e a Evidência do primeiro está no painel", async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
-      await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
       for (const id of ["labreserve", "grimoire", "backend-challenge"]) {
-        const capitulo = page.getByTestId(`projeto-card-${id}`);
-        await expect(capitulo).toBeVisible();
-        await expect(capitulo).not.toHaveCSS("position", "sticky");
-        // Sem Evidência visual própria, o capítulo não tem figura: o código fica no estudo.
-        if (id !== "backend-challenge") {
-          await expect(capitulo.locator('[data-slot="evidencia"] figure')).toHaveCount(1);
-        }
-        await expect(capitulo.locator(`a[href$="/projetos/${id}"]`)).toBeVisible();
+        const linha = page.getByTestId(`projeto-card-${id}`);
+        await expect(linha).toBeVisible();
+        await expect(linha.locator(`a[href$="/projetos/${id}"]`)).toBeVisible();
+        // Sem Evidência visual própria, o painel do projeto fica vazio: o código fica no estudo.
+        await expect(page.getByTestId(`previa-${id}`).locator("figure")).toHaveCount(
+          id === "backend-challenge" ? 0 : 1,
+        );
       }
+      await expect(page.getByTestId("previa-labreserve").locator("figure")).toBeVisible();
     });
   });
 

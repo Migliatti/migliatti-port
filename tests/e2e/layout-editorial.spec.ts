@@ -43,26 +43,24 @@ for (const home of homes) {
           .evaluate((n) => getComputedStyle(n).fontFamily);
         expect(fonte).toContain("Chivo Mono");
 
-        // Cada Projeto em destaque é um capítulo (pinned-chapters, ADR 0008):
-        // ilha elevada com contagem e Evidência visual, todos com a mesma
-        // largura, um depois do outro na ordem do conteúdo.
+        // Cada Projeto em destaque é uma linha do índice (ADR 0008), com o
+        // número, o título e um link para o estudo, na ordem do conteúdo e
+        // todas com a mesma largura. A Evidência fica no painel.
         const cartao = page.getByTestId("projeto-card-labreserve");
         await expect(cartao).toBeVisible();
-        expect(
-          await cartao.evaluate((n) => getComputedStyle(n).borderLeftWidth),
-        ).toBe("1px");
-        await expect(cartao.locator(".capitulo-contagem")).toHaveText(/^\d\d \/ \d\d$/);
-        await expect(cartao.locator('[data-slot="evidencia"]')).toHaveCount(1);
+        await expect(cartao.locator(".indice-numero")).toHaveText(/^\d\d$/);
+        await expect(cartao.locator("h3")).toHaveText("LabReserve");
+        await expect(page.getByTestId("previa-labreserve")).toHaveCount(1);
 
-        const capitulos = page.locator('[data-testid^="projeto-card-"]');
+        const linhas = page.locator('[data-testid^="projeto-card-"]');
         expect(
-          await capitulos.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
+          await linhas.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
         ).toEqual([
           "projeto-card-labreserve",
           "projeto-card-grimoire",
           "projeto-card-backend-challenge",
         ]);
-        const larguras = await capitulos.evaluateAll((els) =>
+        const larguras = await linhas.evaluateAll((els) =>
           els.map((el) => Math.round(el.getBoundingClientRect().width)),
         );
         expect(new Set(larguras).size).toBe(1);
@@ -172,9 +170,6 @@ for (const home of homes) {
       // "Outros projetos" e "Formação" seguem na página, fora da barra.
       await expect(page.locator("#outros-projetos")).toBeAttached();
       await expect(page.locator("#formacao")).toBeAttached();
-      // Os capítulos fixados mudam de altura ao virar "vivo" (depois da
-      // hidratação): rolar antes disso deixa a seção fora da faixa de leitura.
-      await expect(page.getByTestId("capitulos")).toHaveAttribute("data-capitulos", "vivo");
       await page.evaluate(() =>
         document.getElementById("outros-projetos")!.scrollIntoView(),
       );

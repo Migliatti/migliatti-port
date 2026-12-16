@@ -4,7 +4,7 @@ import { BarraFixa } from "@/components/BarraFixa";
 import { FundoDasSecoes } from "@/components/fundo/FundoDasSecoes";
 import { Contato } from "@/components/Contato";
 import { Competencias, ExperienciaProfissional } from "@/components/Curriculo";
-import { CapitulosDosDestaques } from "@/components/destaques/CapitulosDosDestaques";
+import { IndiceDosDestaques } from "@/components/destaques/IndiceDosDestaques";
 import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Hero } from "@/components/Hero";
 import { Numeros } from "@/components/Numeros";
@@ -58,9 +58,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           titulo={dict.projetosEmDestaque}
           testId="projetos-em-destaque"
           classe="secao-destaques"
-          momento="pinned-chapters"
         >
-          <CapitulosDosDestaques projetos={destaques} lang={lang} />
+          <IndiceDosDestaques projetos={destaques} lang={lang} />
         </Secao>
         <Numeros lang={lang} numero={numero("numeros")} />
         <OutrosProjetos lang={lang} numero={numero("outros-projetos")} />

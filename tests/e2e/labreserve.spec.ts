@@ -31,19 +31,17 @@ for (const { lang, outraLang, problema, evidencias, ilustracao, verNoRepositorio
       await expect(card).toContainText("LabReserve");
       await expect(card.getByTestId("rascunho")).toHaveCount(0);
       await expect(page.getByTestId("rascunho")).toHaveCount(0);
-      await expect(card.getByTestId("rotulo-ilustracao")).toHaveText(ilustracao);
-      await expect(card.getByRole("img")).toBeVisible();
-      expect((await card.getByRole("img").getAttribute("aria-label"))?.trim()).toBeTruthy();
-      // O Estudo de caso e o Repositório: nenhum Demo.
-      await expect(card.locator("a")).toHaveCount(2);
+      // A Evidência fica no painel do índice (o primeiro projeto já vem selecionado).
+      const previa = page.getByTestId("previa-labreserve");
+      await expect(previa.getByTestId("rotulo-ilustracao")).toHaveText(ilustracao);
+      await expect(previa.getByRole("img")).toBeVisible();
+      expect((await previa.getByRole("img").getAttribute("aria-label"))?.trim()).toBeTruthy();
+      // A linha do índice é um só link, para o Estudo de caso: o Repositório e
+      // o Demo ficam lá (a LabReserve não tem Demo).
+      await expect(card.locator("a")).toHaveCount(1);
       await expect(card.locator("a.link-demo")).toHaveCount(0);
-      await expect(card.getByRole("link", { name: /Reposit/ })).toHaveAttribute(
-        "href",
-        "https://github.com/Migliatti/labreserve",
-      );
 
-      // O capítulo do meio fica sob o seguinte enquanto os capítulos estão
-      // fixados (pinned-chapters, ADR 0008): segue o link pelo teclado.
+      // Segue o link pelo teclado.
       await card.locator(`a[href="/${lang}/projetos/labreserve"]`).focus();
       await page.keyboard.press("Enter");
       await expect(page).toHaveURL(`/${lang}/projetos/labreserve`);

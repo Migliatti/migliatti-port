@@ -139,7 +139,7 @@
 /*
  * Uma seção por tela (taste-skill, rhythm `space`): em tela larga e alta,
  * cada seção ocupa ao menos a altura da tela, com o conteúdo no meio e muito
- * ar. Projetos em destaque não: é o momento de capítulos, mais alto.
+ * ar. Projetos em destaque não: o índice com o painel de Evidência já é alto.
  */
 .home .secao {
   margin-top: 5rem;
@@ -159,132 +159,178 @@
   }
 }
 
-/* --------------------------------- Projetos em destaque (capítulos) --- */
+/* ------------------------------------- Projetos em destaque (índice) --- */
 
+/*
+ * Índice editorial: uma linha por projeto à esquerda e, em tela larga, um
+ * painel fixo à direita com a Evidência do projeto sob hover ou foco
+ * (IndiceSelecionavel). Em tela estreita não há painel: a Evidência compacta
+ * vem sob cada linha. Só `transform` e `opacity` se movem; as cores mudam por
+ * transição curta.
+ */
 .home .secao-destaques {
   row-gap: 2rem;
 }
 
 @media (min-width: 48rem) {
-  .home .secao-destaques > .capitulos {
+  .home .secao-destaques > .indice {
     grid-column: 1 / -1;
   }
 }
 
-.capitulos {
+.indice {
   display: grid;
-  gap: 1.5rem;
-}
-
-.capitulo {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 1.75rem;
-  padding: 1.5rem;
-}
-
-.capitulo-texto {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.capitulo-contagem {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.capitulo-titulo {
-  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
-  line-height: 1;
-}
-
-.capitulo-resumo {
-  max-width: 42ch;
-  color: var(--muted);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
-
-.capitulo-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.capitulo-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.25rem;
-  margin-top: 0.5rem;
-}
-
-.capitulo-evidencia {
+  gap: 2.5rem;
   min-width: 0;
 }
 
 @media (min-width: 64rem) {
-  .capitulo {
-    grid-template-columns: minmax(0, 3.6fr) minmax(0, 8fr);
-    align-items: center;
-    align-content: center;
+  .indice {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 3rem;
-    padding: 2.5rem;
+    align-items: start;
   }
 }
 
-/*
- * Vivo (CapitulosFixados, só com JavaScript, tela >= 64rem x 40rem e sem
- * movimento reduzido): cada capítulo se fixa sob a barra com a altura da tela
- * e o seguinte sobe por cima dele. O coberto recua (`scale`, escrito pelo
- * componente) e escurece (o véu, `opacity`), na proporção da rolagem dentro
- * da seção: o movimento é a própria rolagem, sem curva nem duração. Só os
- * capítulos e os véus ganham camada própria (`will-change`), porque mudam a cada
- * quadro enquanto a seção rola; parados e no celular, nenhum. Sem isso, os
- * capítulos ficam empilhados e parados.
- */
-.capitulos[data-capitulos="vivo"] {
-  gap: 2rem;
+.indice-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--borda);
 }
 
-.capitulos[data-capitulos="vivo"] > .capitulo {
-  position: sticky;
-  top: calc(var(--altura-barra) + 0.75rem);
-  height: calc(100svh - var(--altura-barra) - 2rem);
-  transform-origin: 50% 0;
-  will-change: scale;
+.indice-item {
+  border-top: 1px solid var(--borda);
 }
 
-.capitulo-veu {
+/* A linha inteira é o link (alvo bem acima de 44px). */
+.indice-linha {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 1.25rem 0.25rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.indice-linha:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+
+.indice-numero {
+  padding-top: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--mov-rapido) var(--ease-orbita);
+}
+
+.indice-texto {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform var(--mov-rapido) var(--ease-orbita);
+}
+
+.indice-titulo {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.indice-resumo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.indice-stack {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.indice-seta {
+  padding-top: 0.5rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+  transition:
+    transform var(--mov-rapido) var(--ease-orbita),
+    color var(--mov-rapido) var(--ease-orbita);
+}
+
+/* A linha selecionada (hover ou foco) acende o número e empurra a seta. */
+.indice-item[data-selecionado] .indice-numero,
+.indice-item[data-selecionado] .indice-seta {
+  color: var(--azul);
+}
+
+.indice-item[data-selecionado] .indice-seta {
+  transform: translateX(4px);
+}
+
+.indice-linha:active .indice-texto {
+  transform: translateX(2px);
+  transition-duration: var(--mov-toque);
+}
+
+/* Estreita: a Evidência (compacta) vem sob cada linha, alinhada ao texto. */
+.indice-inline {
+  padding: 0 0.25rem 1.5rem 3.25rem;
+}
+
+.indice-painel {
   display: none;
 }
 
-.capitulos[data-capitulos="vivo"] .capitulo-veu {
-  display: block;
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: var(--background);
+@media (min-width: 64rem) {
+  .indice-inline {
+    display: none;
+  }
+
+  /* Painel fixo sob a barra, na linguagem das ilhas (ADR 0004). */
+  .indice-painel {
+    display: block;
+    position: sticky;
+    top: calc(var(--altura-barra) + 1.5rem);
+    padding: 1rem;
+    border: 1px solid var(--borda);
+    border-radius: 1.25rem;
+    background: linear-gradient(180deg, var(--surface-alta), var(--surface));
+    box-shadow:
+      inset 0 1px 0 var(--detalhe),
+      0 4px 14px var(--sombra-borda);
+  }
+}
+
+/* Todas as prévias empilhadas na mesma célula; só a ativa tem opacidade 1. */
+.indice-painel-pilha {
+  display: grid;
+}
+
+.indice-previa {
+  grid-area: 1 / 1;
+  align-self: center;
+  min-width: 0;
   opacity: 0;
   pointer-events: none;
-  will-change: opacity;
+  transition: opacity var(--mov-rapido) var(--ease-orbita);
 }
 
-/* A evidência cabe no capítulo fixado: o desenho encolhe pela altura. */
-.capitulos[data-capitulos="vivo"] .capitulo-evidencia .ilustracao > svg {
-  height: min(36rem, calc(100svh - var(--altura-barra) - 13rem));
-}
-
-.capitulos[data-capitulos="vivo"] .capitulo-evidencia .evidencia-imagem {
-  max-height: calc(100svh - var(--altura-barra) - 13rem);
-  object-fit: contain;
+.indice-previa[data-ativa] {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ------------------------------------------- Em números (contadores) --- */
@@ -486,9 +532,8 @@
 
 /*
  * ADR 0007: a cena da Hero entra só com um fade curto, junto com o texto e
- * sem a onda; os capítulos já não se
- * fixam (CapitulosFixados lê a preferência) e os números ficam parados
- * (NumeroQueRola).
+ * sem a onda, e os números ficam parados (NumeroQueRola). O índice dos
+ * Projetos em destaque só troca opacidade e cor, então não precisa de exceção.
  */
 @media (prefers-reduced-motion: reduce) {
   .home .hero[data-enter] .hero-buraco-negro-cena {

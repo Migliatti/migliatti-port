@@ -13,7 +13,7 @@ type Props = {
   /** Classe extra da seção (ex.: o layout próprio de uma seção da home). */
   classe?: string;
   /** Momento da taste-skill que a seção hospeda (`data-moment`, ADR 0008). */
-  momento?: "pinned-chapters" | "counter-rolls";
+  momento?: "counter-rolls";
   children: ReactNode;
 };
 

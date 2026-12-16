@@ -32,9 +32,10 @@ async function expectIlha(alvo: Locator) {
 
 for (const path of ["/pt", "/en"]) {
   test.describe(`cartões como ilhas ${path}`, () => {
-    test("cartão de projeto é ilha elevada", async ({ page }) => {
+    test("o painel de Evidência do índice é ilha elevada", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(path);
-      await expectIlha(page.getByTestId("projeto-card-labreserve"));
+      await expectIlha(page.locator(".indice-painel"));
     });
 
     test("cada cargo é ilha elevada", async ({ page }) => {
@@ -59,9 +60,8 @@ for (const path of ["/pt", "/en"]) {
         expect(e.larguraBorda).toBe("0px");
         expect(e.sombra).toBe("none");
       }
-      // Sem caixa dentro de caixa: nem chips nem elementos internos ganham ilha.
+      // Sem caixa dentro de caixa: nenhum elemento interno ganha ilha.
       for (const alvo of [
-        page.getByTestId("projeto-card-labreserve").locator(".chip").first(),
         page.getByTestId("cargo").first().locator("ul").first(),
         page.getByTestId("cargo").first().locator("h3"),
       ]) {
@@ -113,11 +113,25 @@ for (const path of ["/pt", "/en"]) {
     expect(await page.locator(".ilha .ilha").count()).toBe(0);
   });
 
-  test(`home ${path}: os cartões de destaque têm espaço entre si`, async ({ page }) => {
+  test(`home ${path}: as linhas do índice são separadas por filetes e têm ar interno`, async ({ page }) => {
     await page.goto(path);
-    const [a, b] = await page
-      .locator('[data-testid^="projeto-card-"]')
-      .evaluateAll((els) => els.slice(0, 2).map((el) => el.getBoundingClientRect()));
-    expect(b.top - a.bottom).toBeGreaterThanOrEqual(15); // gap-4 (16px)
+    const linhas = await page.locator(".indice-item").evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        const link = el.querySelector(".indice-linha")!;
+        return {
+          top: r.top,
+          bottom: r.bottom,
+          filete: getComputedStyle(el).borderTopWidth,
+          ar: parseFloat(getComputedStyle(link).paddingTop),
+        };
+      }),
+    );
+    expect(linhas).toHaveLength(3);
+    for (const l of linhas) {
+      expect(l.filete).toBe("1px");
+      expect(l.ar).toBeGreaterThanOrEqual(16);
+    }
+    expect(linhas[1].top).toBeGreaterThanOrEqual(linhas[0].bottom - 1);
   });
 }

@@ -977,12 +977,6 @@ main:focus {
   transition: border-color var(--mov-rapido) var(--ease-orbita);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ilha.capitulo:hover {
-    border-color: var(--muted);
-  }
-}
-
 /*
  * Estudo de caso no layout editorial (issue #37): mesma barra fixa e mesmo
  * grid de seção numerada da home. O cabeçalho não ocupa a tela inteira; o

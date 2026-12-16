@@ -50,7 +50,7 @@ test.describe("movimento reduzido", () => {
     const cena = page.locator(".hero-buraco-negro-cena");
     await expect(cena).toBeAttached();
     expect(await cena.evaluate((n) => getComputedStyle(n).animationName)).toBe("entrada-reduzida");
-    await expect(page.getByTestId("capitulos")).toHaveAttribute("data-capitulos", "parado");
+    await expect(page.getByTestId("indice")).toBeVisible();
     await expect(page.locator(".contador-faixa")).toHaveCount(0);
   });
   test("a onda da entrada some: Hero e cabeçalho do caso entram juntos, só com fade", async ({
