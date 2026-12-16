@@ -46,7 +46,6 @@
   --mov-medio: 500ms;
   --mov-lento: 800ms;
   --mov-cena: 1200ms;
-  --mov-piscar: 1100ms;
   --mov-onda-1: 100ms;
   --mov-onda-2: 180ms;
   --mov-onda-3: 240ms;
@@ -344,110 +343,6 @@ main:focus {
     transform: none;
   }
 }
-
-/*
- * Vitrine (docs/adr/0003-editorial-espacial-animejs.md). O quadro parado do
- * sistema orbital vem do servidor; o módulo animado só move o que já existe.
- * Destaque de pilar é CSS puro: funciona sem JavaScript. Corpo sob o ponteiro ou em foco destaca o pilar do texto, e o
- * pilar sob o ponteiro destaca o corpo.
- */
-.vitrine-pilar {
-  border-left: 2px solid color-mix(in srgb, var(--foreground) 20%, transparent);
-  padding-left: 0.75rem;
-}
-
-.vitrine-corpo {
-  cursor: default;
-}
-
-.vitrine-corpo:focus {
-  outline: none;
-}
-
-/* Foco de teclado no corpo: o halo aparece em azul de foco, bem visível. */
-.vitrine-corpo:focus-visible .vitrine-halo {
-  color: var(--azul);
-  stroke-width: 3;
-}
-
-.vitrine-halo {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.85);
-}
-
-/* Foco de teclado (corpo ou pilar): sempre ativo, em qualquer ponteiro. */
-.vitrine-corpo:focus-visible .vitrine-halo,
-#vitrine:has([data-pilar="site"]:focus-visible) [data-corpo="site"] .vitrine-halo,
-#vitrine:has([data-pilar="automacao"]:focus-visible) [data-corpo="automacao"] .vitrine-halo,
-#vitrine:has([data-pilar="diagnostico"]:focus-visible) [data-corpo="diagnostico"] .vitrine-halo {
-  opacity: 1;
-  transform: scale(1);
-  transition-duration: var(--mov-rapido);
-}
-
-#vitrine:has([data-corpo="site"]:focus-visible) [data-pilar="site"],
-#vitrine:has([data-corpo="automacao"]:focus-visible) [data-pilar="automacao"],
-#vitrine:has([data-corpo="diagnostico"]:focus-visible) [data-pilar="diagnostico"] {
-  border-left-color: var(--accent-text);
-}
-
-#vitrine:has([data-corpo="site"]:focus-visible) [data-pilar="site"] strong,
-#vitrine:has([data-corpo="automacao"]:focus-visible) [data-pilar="automacao"] strong,
-#vitrine:has([data-corpo="diagnostico"]:focus-visible) [data-pilar="diagnostico"] strong {
-  color: var(--accent-text);
-}
-
-/* Hover só com ponteiro fino que passa o mouse (no toque ficaria preso). */
-@media (hover: hover) and (pointer: fine) {
-  .vitrine-corpo:hover .vitrine-halo,
-  #vitrine:has([data-pilar="site"]:hover) [data-corpo="site"] .vitrine-halo,
-  #vitrine:has([data-pilar="automacao"]:hover) [data-corpo="automacao"] .vitrine-halo,
-  #vitrine:has([data-pilar="diagnostico"]:hover) [data-corpo="diagnostico"] .vitrine-halo {
-    opacity: 1;
-    transform: scale(1);
-    transition-duration: var(--mov-rapido);
-  }
-
-  #vitrine:has([data-corpo="site"]:hover) [data-pilar="site"],
-  #vitrine:has([data-corpo="automacao"]:hover) [data-pilar="automacao"],
-  #vitrine:has([data-corpo="diagnostico"]:hover) [data-pilar="diagnostico"] {
-    border-left-color: var(--accent-text);
-  }
-
-  #vitrine:has([data-corpo="site"]:hover) [data-pilar="site"] strong,
-  #vitrine:has([data-corpo="automacao"]:hover) [data-pilar="automacao"] strong,
-  #vitrine:has([data-corpo="diagnostico"]:hover) [data-pilar="diagnostico"] strong {
-    color: var(--accent-text);
-  }
-}
-
-/* O rastro de luz só existe com a peça animada. */
-.vitrine-peca:not([data-estado="carregada"]) .vitrine-rastro,
-.vitrine-peca[data-movimento="reduzido"] .vitrine-rastro {
-  display: none;
-}
-
-/* Versão leve (celular fraco): sem as órbitas extras. */
-.vitrine-peca[data-versao="leve"] [data-orbita-extra] {
-  display: none;
-}
-
-.vitrine-pilar,
-.vitrine-pilar strong {
-  transition:
-    border-color var(--mov-rapido) var(--ease-orbita),
-    color var(--mov-rapido) var(--ease-orbita);
-}
-
-/* Sai mais rápido do que entra: 140ms em repouso, --mov-rapido ao mostrar. */
-.vitrine-halo {
-  transition:
-    opacity var(--mov-toque) var(--ease-orbita),
-    transform var(--mov-toque) var(--ease-orbita);
-}
-
 
 /* Layout editorial (docs/superpowers/specs/2026-10-01-editorial-espacial-design.md, item 3). */
 
@@ -1162,104 +1057,6 @@ main:focus {
 }
 
 /*
- * HUD (dados verificáveis, estética de terminal). Decorativo: fica em
- * contêineres aria-hidden e nunca é necessário para ler a página. Só usa os
- * tokens de cor (muted, foreground, accent-text sobre o fundo); o contraste
- * está em lib/design/contraste.test.ts.
-
- */
-.hud {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.25;
-  color: var(--muted);
-}
-
-.hud-item {
-  display: inline-flex;
-  gap: 0.5ch;
-  white-space: nowrap;
-}
-
-.hud-valor {
-  color: var(--foreground);
-}
-
-.hud-prompt,
-.hud-titulo {
-  color: var(--accent-text);
-}
-
-/* Cursor do prompt: o único elemento piscante do site (na barra fixa). */
-.hud-cursor {
-  display: inline-block;
-  width: 0.6ch;
-  height: 1em;
-  margin-left: 0.25ch;
-  vertical-align: -0.15em;
-  background: var(--accent-text);
-}
-
-.hud-cursor {
-  animation: hud-cursor var(--mov-piscar) step-end infinite;
-}
-
-@keyframes hud-cursor {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Moldura da Vitrine: cantos marcados e scanlines estáticas. */
-.hud-moldura {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  background: var(--surface);
-  --hud-canto: color-mix(in srgb, var(--accent-text) 80%, transparent);
-}
-
-.hud-moldura::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--hud-canto), var(--hud-canto)) top left / 1rem 2px no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) top left / 2px 1rem no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) top right / 1rem 2px no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) top right / 2px 1rem no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) bottom left / 1rem 2px no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) bottom left / 2px 1rem no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) bottom right / 1rem 2px no-repeat,
-    linear-gradient(var(--hud-canto), var(--hud-canto)) bottom right / 2px 1rem no-repeat;
-}
-
-/* Scanlines: linhas finas e sutis, paradas (sem animação, nem com movimento liberado). */
-.hud-moldura::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--foreground) 5%, transparent) 0 1px,
-    transparent 1px 3px
-  );
-}
-
-.hud-faixa {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/*
  * Rodapé em colunas (footer-columns, ADR 0008), no fundo plano das páginas: a
  * marca com o nome e o Posicionamento, as seções da home e os canais; abaixo,
  * a linha final. Duas colunas lado a lado no celular, quatro trilhas no desktop.
@@ -1372,7 +1169,7 @@ main:focus {
   display: block;
 }
 
-.hud, .secao-numero {
+.secao-numero {
   font-variant-numeric: tabular-nums;
 }
 
@@ -1491,11 +1288,10 @@ main:focus {
  *   onda: tudo junto; o texto segue legível desde o primeiro quadro;
  * - o que acompanha a rolagem (saída da Hero, traço do separador) fica parado
  *   no estado de repouso;
- * - o cursor do HUD deixa de piscar;
  * - botões e cartões respondem ao hover e ao clique só com cor e borda, sem
  *   se deslocar; o sublinhado aparece sem se desenhar;
  * - as peças em JavaScript desenham só o quadro parado (components/animacao/movimento-reduzido.ts).
- * Feedback de estado (hover, foco, abrir o menu, destaque dos pilares) continua.
+ * Feedback de estado (hover, foco, abrir o menu) continua.
  */
 @keyframes entrada-reduzida {
   from {
@@ -1516,8 +1312,7 @@ main:focus {
   .hero-conteudo,
   .hero-ceu,
   .hero-buraco-negro,
-  .secao::after,
-  .hud-cursor {
+  .secao::after {
     animation: none;
   }
 
@@ -1527,11 +1322,5 @@ main:focus {
 
   .link-alvo::after {
     transition: none;
-  }
-
-  /* O halo só desvanece: sem escala. */
-  .vitrine-halo {
-    transform: none !important;
-    transition-property: opacity;
   }
 }

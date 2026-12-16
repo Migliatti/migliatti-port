@@ -91,12 +91,10 @@ describe("cor decorativa aleatória (issue #56, ADR 0005)", () => {
     expect(fora).toEqual([]);
   });
 
-  it("só o céu, a constelação e a Vitrine sorteiam cores", () => {
+  it("só o céu da Hero sorteia cores", () => {
     expect(ocorrencias(/corAleatoria\(/).sort()).toEqual([
       "components/animacao/cor-aleatoria.ts",
       "components/hero/ceu.ts",
-      "components/vitrine/constelacao.ts",
-      "components/vitrine/orbitas.ts",
     ]);
   });
 });

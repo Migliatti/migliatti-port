@@ -21,10 +21,9 @@ type Props = {
 
 /**
  * Barra fixa da home e do Estudo de caso, uma ilha flutuante e centralizada:
- * seletor de idioma e 5 âncoras (as seções com `rotuloDaBarra`), mais a seta
+ * seletor de idioma e as âncoras (as seções com `rotuloDaBarra`), mais a seta
  * de volta no Estudo de caso. Em tela estreita o idioma e as âncoras ficam
- * num painel aberto pelo botão hambúrguer (BarraComMenu). Sem HUD: ele vive só
- * na Vitrine (ADR 0003).
+ * num painel aberto pelo botão hambúrguer (BarraComMenu).
  */
 export function BarraFixa({ lang, secoes, caminho = "", comVoltar = false }: Props) {
   const dict = getDictionary(lang);

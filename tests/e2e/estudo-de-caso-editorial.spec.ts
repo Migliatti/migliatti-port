@@ -111,7 +111,6 @@ for (const idioma of idiomas) {
           await expectBarraIlha(page);
           const voltar = page.getByTestId("link-voltar");
           await expect(voltar).toBeVisible();
-          await expect(page.getByTestId("hud-barra")).toHaveCount(0);
         });
       }
 

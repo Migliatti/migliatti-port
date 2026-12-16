@@ -1,4 +1,4 @@
-import { obterContato, obterTextosHome, obterVitrine } from "@/lib/content";
+import { obterContato, obterTextosHome } from "@/lib/content";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
@@ -14,7 +14,6 @@ export function Rodape({ lang }: { lang: Locale }) {
   const contato = obterContato(lang);
   const secoes = [
     { id: "destaques", rotulo: dict.barra.projetos },
-    { id: "vitrine", rotulo: obterVitrine(lang).titulo },
     { id: "experiencia", rotulo: dict.barra.experiencia },
     { id: "competencias", rotulo: dict.barra.competencias },
     { id: "contato", rotulo: contato.titulo },

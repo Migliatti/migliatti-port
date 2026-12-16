@@ -18,11 +18,10 @@ describe("tokens de movimento (ADR 0005)", () => {
     }
   });
 
-  it("as curvas e o piscar de CSS e de TypeScript são os mesmos", () => {
+  it("as curvas de CSS e de TypeScript são os mesmos", () => {
     expect(propriedade("ease-orbita")).toBe(EASE_CSS.orbita);
     expect(propriedade("ease-ambiente")).toBe(EASE_CSS.ambiente);
     expect(propriedade("ease-rolagem")).toBe(EASE_CSS.rolagem);
-    expect(propriedade("mov-piscar")).toBe(`${AMBIENTE.piscar}ms`);
   });
 
   it("a onda da entrada é a mesma nos dois lados e os intervalos encolhem", () => {

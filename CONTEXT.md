@@ -36,17 +36,9 @@ _Avoid_: Prova, screenshot
 PDF baixável pelo site, sem telefone e com cidade só como "São Paulo, SP". Deriva do **Portfólio**: nunca afirma algo que o Portfólio não prova. Usa o mesmo **Posicionamento** e é o único lugar onde aparece o nível (estágio, júnior).
 _Avoid_: Currículo completo, CV atual
 
-**Vitrine**:
-Seção com uma peça de animação de assinatura, desenvolvida com IA. Mostra o que Gabriel entrega em site; não é projeto nem estudo de caso. Só a Vitrine tem animação como conteúdo. O resto do site tem apenas **Animação decorativa**, e nenhuma esconde texto: o conteúdo já está legível antes de animar. Com `prefers-reduced-motion: reduce` a peça fica parada no quadro de repouso (`docs/adr/0007-movimento-reduzido.md`, que substitui o "anima sempre" do ADR 0005) e há versão leve para celular fraco. A peça é um sistema orbital em SVG com três corpos, um por pilar do **Posicionamento** (site, automação, diagnóstico); passar o mouse ou focar um corpo destaca o pilar no texto. Na versão completa, ganha ao fundo uma constelação que o ponteiro puxa (e que volta em mola) e estrelas em parallax por camadas; a versão leve não tem essas camadas. Usa anime.js e só carrega quando a seção entra na tela; regras em `docs/adr/0003-editorial-espacial-animejs.md` (que substitui em parte `docs/adr/0002-vitrine.md`).
-_Avoid_: Demo (já significa projeto publicado), Galeria
-
 **Animação decorativa**:
-Animação cuja remoção não muda o significado do conteúdo. É tudo o que fica fora da **Vitrine**. Nunca esconde texto; segue as regras dos ADRs 0003, 0005 e 0007 (parada com movimento reduzido). Cor de reserva azul; pontos do céu, da constelação e da Vitrine sorteiam o próprio matiz. Inclui o fundo de pontos tênues das seções, parado: fora da cena da Hero e dos capítulos fixados de Projetos em destaque, nada se move porque a página rolou (`docs/adr/0008-redesign-estrondoso.md`, item 4).
+Animação cuja remoção não muda o significado do conteúdo. É toda a animação do site: nenhuma peça tem animação como conteúdo (a Vitrine, com seu HUD, foi removida: `docs/adr/0009-remocao-da-vitrine.md`). Nunca esconde texto; segue as regras dos ADRs 0003, 0005 e 0007 (parada com movimento reduzido). Cor de reserva azul; os pontos do céu da Hero sorteiam o próprio matiz. Inclui o fundo de pontos tênues das seções, parado: fora da cena da Hero e dos capítulos fixados de Projetos em destaque, nada se move porque a página rolou (`docs/adr/0008-redesign-estrondoso.md`, item 4).
 _Avoid_: Efeito
-
-**HUD**:
-Painel de dados só verificáveis, que existe só na **Vitrine** (não na barra fixa, em nenhuma largura). Cliente: hora local de São Paulo, viewport, rolagem, ponteiro, idioma e seção atual (sem tema: o site tem um só). Build: número de projetos, stack distinta, destaques, data do build e SHA. Sem API externa em runtime. Sem JavaScript mostra os dados de build como texto estático.
-_Avoid_: Dashboard, métricas
 
 **Animação de entrada**:
 Animação curta (até ~800ms, em CSS) que acontece uma vez por página, no carregamento: a Hero da home (nome, Posicionamento, fato, ações e o buraco negro numa só onda) e o cabeçalho do estudo de caso. As seções e os cartões não têm entrada própria. Texto legível desde o primeiro quadro. Regra em `docs/adr/0001-animacao-de-entrada.md`, revista em parte por `docs/adr/0003-editorial-espacial-animejs.md` e `docs/adr/0008-redesign-estrondoso.md`.

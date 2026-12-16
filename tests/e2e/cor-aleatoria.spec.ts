@@ -26,29 +26,6 @@ for (const path of ["/pt", "/en"]) {
       expect(html).not.toMatch(/hsl\(\d+ 80%/);
     });
 
-    test("cada estrela e cada corpo da Vitrine têm a própria cor", async ({ page }) => {
-      await aparelhoForte(page);
-      await fixarSorteio(page);
-      await page.goto(path);
-
-      const peca = page.getByTestId("vitrine-peca");
-      await peca.scrollIntoViewIfNeeded();
-      await expect(peca).toHaveAttribute("data-estado", "carregada");
-      await expect(peca.locator("[data-estrela]").first()).toBeAttached();
-
-      const estrelas = await peca
-        .locator("[data-estrela]")
-        .evaluateAll((els) => els.map((el) => getComputedStyle(el).fill));
-      expect(new Set(estrelas).size).toBeGreaterThan(3);
-      expect(estrelas).not.toContain(RESERVA);
-
-      const corpos = await peca
-        .locator("[data-corpo]")
-        .evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
-      expect(new Set(corpos).size).toBe(3);
-      expect(corpos).not.toContain(RESERVA);
-    });
-
     test("o céu da Hero pinta estrelas de cores diferentes", async ({ page }) => {
       await aparelhoForte(page);
       await fixarSorteio(page);
@@ -89,7 +66,7 @@ for (const path of ["/pt", "/en"]) {
         };
         const achados: string[] = [];
         for (const el of document.body.querySelectorAll("*")) {
-          if (el.closest(".hero-ceu, .hero-buraco-negro, .vitrine-peca")) continue;
+          if (el.closest(".hero-ceu, .hero-buraco-negro")) continue;
           const e = getComputedStyle(el);
           const cores = [
             e.color,
@@ -119,7 +96,6 @@ for (const path of ["/pt", "/en"]) {
     test("sem JS a decoração fica azul", async ({ page }) => {
       await page.goto(path);
       await expect(page.getByTestId("hero-ceu")).toHaveCSS("color", RESERVA);
-      await expect(page.locator('[data-corpo="site"]')).toHaveCSS("color", RESERVA);
     });
   });
 }

@@ -9,8 +9,8 @@ import {
 } from "./barra-util";
 
 const homes = [
-  { path: "/pt", barra: "Seções", idioma: "Idioma", secao: "Projetos", ancoras: ["Projetos", "Vitrine", "Experiência", "Competências", "Contato"] },
-  { path: "/en", barra: "Sections", idioma: "Language", secao: "Projects", ancoras: ["Projects", "Showcase", "Experience", "Skills", "Contact"] },
+  { path: "/pt", barra: "Seções", idioma: "Idioma", secao: "Projetos", ancoras: ["Projetos", "Experiência", "Competências", "Contato"] },
+  { path: "/en", barra: "Sections", idioma: "Language", secao: "Projects", ancoras: ["Projects", "Experience", "Skills", "Contact"] },
 ] as const;
 
 for (const home of homes) {
@@ -35,7 +35,7 @@ for (const home of homes) {
         const numeros = await page
           .locator("main .secao > .secao-numero")
           .allTextContents();
-        expect(numeros).toEqual(["01", "02", "03", "04", "05", "06", "07"]);
+        expect(numeros).toEqual(["01", "02", "03", "04", "05", "06"]);
 
         const fonte = await page
           .locator(".secao-numero")
@@ -92,7 +92,7 @@ for (const home of homes) {
         barra.getByRole("navigation", { name: home.idioma }),
       ).toBeVisible();
       const nav = barra.getByRole("navigation", { name: home.barra });
-      await expect(nav.getByRole("link")).toHaveCount(5);
+      await expect(nav.getByRole("link")).toHaveCount(4);
       await expect(nav.getByRole("link")).toHaveText(home.ancoras);
       await expect(nav.locator("[aria-current]")).toHaveCount(0);
 
@@ -137,7 +137,7 @@ for (const home of homes) {
         await page.evaluate(() => document.fonts.ready);
         const barra = page.locator("header.barra-fixa");
         const links = barra.getByRole("navigation", { name: home.barra }).getByRole("link");
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < home.ancoras.length; i++) {
           // No celular as âncoras estão no menu, que fecha ao tocar numa delas.
           await abrirMenu(page);
           const link = links.nth(i);
@@ -162,14 +162,13 @@ for (const home of homes) {
       });
     }
 
-    test("outras seções marcam a âncora vizinha e a barra não tem HUD", async ({
+    test("outras seções marcam a âncora vizinha ", async ({
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(home.path);
       const barra = page.locator("header.barra-fixa");
       const nav = barra.getByRole("navigation", { name: home.barra });
-      await expect(barra.locator(".hud, [data-hud]")).toHaveCount(0);
       // "Outros projetos" e "Formação" seguem na página, fora da barra.
       await expect(page.locator("#outros-projetos")).toBeAttached();
       await expect(page.locator("#formacao")).toBeAttached();
@@ -191,8 +190,7 @@ for (const home of homes) {
         await page.setViewportSize({ width: largura, height: 800 });
         await page.goto(home.path);
         await page.evaluate(() => document.fonts.ready);
-        await expectBarraSemTransbordo(page, 5);
-        await expect(page.getByTestId("hud-barra")).toHaveCount(0);
+        await expectBarraSemTransbordo(page, 4);
       });
     }
 
@@ -254,7 +252,7 @@ for (const home of homes) {
           .locator("header.barra-fixa")
           .getByRole("navigation", { name: home.barra })
           .getByRole("link"),
-      ).toHaveCount(5);
+      ).toHaveCount(4);
     });
   });
 }

@@ -19,7 +19,6 @@ export const DURACAO = {
 
 /** Durações de loops ambientes, em ms. */
 export const AMBIENTE = {
-  piscar: 1100,
   pulso: 1500,
   curto: 4000,
   medio: 6000,

@@ -5,7 +5,7 @@ import { Rodape } from "@/components/Rodape";
 import { notFound } from "next/navigation";
 import { BarraFixa } from "@/components/BarraFixa";
 import { FundoDasSecoes } from "@/components/fundo/FundoDasSecoes";
-import type { ItemDeSecao } from "@/components/hud/useSecaoAtual";
+import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Secao } from "@/components/Secao";
 import { EvidenciaVisual, ehEvidenciaVisual } from "@/components/EvidenciaVisual";
 import { listarDestaques, obterProjeto } from "@/lib/content";
