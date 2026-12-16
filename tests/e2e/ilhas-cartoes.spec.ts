@@ -96,7 +96,8 @@ test("estudo de caso: seções no fundo plano e conteúdo em ilhas", async ({ pa
     // Redesign (fase 4): a narrativa fica no fundo plano, em tipografia
     // grande; os cartões dos outros estudos de caso são as ilhas da página.
     const cartoes = page.locator('[data-testid="outros-estudos"] .estudo-proximo');
-    await expect(cartoes).toHaveCount(1);
+    // Com três Projetos em destaque, o estudo mostra os outros dois.
+    await expect(cartoes).toHaveCount(2);
     await expectIlha(cartoes.first());
     // Nada aninhado: nenhuma ilha dentro de outra.
     expect(await page.locator(".ilha .ilha").count()).toBe(0);

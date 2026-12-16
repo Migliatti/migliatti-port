@@ -60,6 +60,7 @@ for (const home of homes) {
         ).toEqual([
           "projeto-card-labreserve",
           "projeto-card-grimoire",
+          "projeto-card-backend-challenge",
         ]);
         const larguras = await capitulos.evaluateAll((els) =>
           els.map((el) => Math.round(el.getBoundingClientRect().width)),

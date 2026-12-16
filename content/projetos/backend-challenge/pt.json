@@ -1,0 +1,39 @@
+{
+  "titulo": "Backend challenge",
+  "resumo": "Desafio técnico de processo seletivo: serviço financeiro que processa apostas de vários provedores de jogos, com saldo por wallet, ledger append-only, idempotência persistente e processamento assíncrono por SQS. Feito com apoio de IA.",
+  "estudoDeCaso": {
+    "problema": "Cada aposta mexe no saldo de uma wallet, e o mesmo pedido pode chegar duas vezes, em paralelo ou com falha no meio. Sem lock, idempotência e um registro fiel dos lançamentos, o saldo pode ficar errado sem que o sistema perceba.",
+    "decisoes": [
+      "Um código e quatro papéis (api, consumer, outbox e pending-worker), escolhidos pela variável ROLE e escaláveis no Docker Compose.",
+      "Lock pessimista por wallet (select ... for update) antes de qualquer lançamento, para que apostas simultâneas não estourem o saldo (ADR 0001).",
+      "Idempotência persistida no banco, por provider, e não em memória: a mesma chave não é aplicada duas vezes (ADR 0002).",
+      "Ledger append-only (ADR 0008): cada movimento vira um lançamento novo, e a suíte de concorrência confere que o saldo bate com o ledger.",
+      "Outbox e inbox gravados na mesma transação do efeito financeiro, para que evento e saldo não se separem (ADR 0009).",
+      "Dinheiro em centavos inteiros (bigint), sem ponto flutuante no caminho do dinheiro (ADR 0011).",
+      "Autenticação adiada, com ponto de extensão para um Identity Provider, sem competir com a correção financeira (ADR 0014)."
+    ],
+    "resultado": "Serviço com API HTTP, consumidor de SQS, publicador do outbox e worker de PENDING_REFERENCE, rodando com PostgreSQL e LocalStack em Docker Compose. O CI no GitHub Actions roda typecheck e as suítes de unidade, integração e concorrência a cada push e pull request. A suíte de concorrência usa três processos reais da aplicação sobre o mesmo banco. O teste de carga está preparado, mas o relatório da execução ainda está pendente, então este estudo não traz números de desempenho.",
+    "aprendizado": "Aprendi que, em dinheiro, a corretude vem de lock, idempotência e ledger desenhados desde o início, e que cada uma dessas garantias precisa de um teste que as force sob concorrência.",
+    "usoDeIA": {
+      "texto": "O desenvolvimento teve apoio de IA. O repositório guarda as instruções para o agente: o CLAUDE.md aponta para a documentação de domínio, e o docs/agents/domain.md manda ler o GLOSSARY.md e as ADRs da área antes de explorar o código. As decisões ficam nas ADRs, e os testes de concorrência exercitam lock e idempotência em processos reais.",
+      "links": [
+        {
+          "rotulo": "CLAUDE.md: instruções do agente sobre issues e documentação de domínio",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/CLAUDE.md"
+        },
+        {
+          "rotulo": "docs/agents/domain.md: o que o agente lê antes de explorar o código",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/docs/agents/domain.md"
+        },
+        {
+          "rotulo": "ADR 0001: lock pessimista por wallet",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/docs/adr/0001-lock-pessimista-por-wallet.md"
+        },
+        {
+          "rotulo": "Suíte de concorrência com processos reais da aplicação",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/test/concurrency/concurrency.int.test.ts"
+        }
+      ]
+    }
+  }
+}

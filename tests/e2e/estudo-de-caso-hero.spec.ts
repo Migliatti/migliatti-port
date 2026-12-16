@@ -5,8 +5,14 @@ import { expect, test, type Page } from "@playwright/test";
 // e navegação para os outros estudos de caso.
 
 const casos = [
-  { id: "labreserve", titulo: "LabReserve", evidencia: "evidencia-ilustracao" },
-  { id: "grimoire", titulo: "Grimoire", evidencia: "evidencia-ilustracao" },
+  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao" },
+  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao" },
+  // Sem Evidência visual: a evidência é o código real, na seção Evidências.
+  {
+    id: "backend-challenge",
+    titulos: { pt: "Backend challenge", en: "Backend challenge" },
+    evidencia: null,
+  },
 ] as const;
 
 const idiomas = [
@@ -34,15 +40,17 @@ for (const { lang, outros, voltar } of idiomas) {
         await page.goto(caminho);
         const hero = page.locator(".estudo-hero");
         await expect(hero).toHaveAttribute("data-enter");
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(caso.titulo);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(caso.titulos[lang]);
         await expect(page.getByTestId("link-demo")).toHaveCount(0);
         await expect(page.getByTestId("link-repositorio")).toHaveClass(/botao-secundario/);
 
-        const visual = hero.getByTestId(caso.evidencia);
-        await expect(visual).toBeVisible();
-        const caixa = (await visual.locator(".evidencia-janela, .ilustracao").boundingBox())!;
-        expect(caixa.width).toBeGreaterThanOrEqual(320);
-        expect(caixa.y + caixa.height).toBeLessThanOrEqual(900);
+        if (caso.evidencia) {
+          const visual = hero.getByTestId(caso.evidencia);
+          await expect(visual).toBeVisible();
+          const caixa = (await visual.locator(".evidencia-janela, .ilustracao").boundingBox())!;
+          expect(caixa.width).toBeGreaterThanOrEqual(320);
+          expect(caixa.y + caixa.height).toBeLessThanOrEqual(900);
+        }
         for (const alvo of [page.getByRole("heading", { level: 1 }), page.getByTestId("link-repositorio")]) {
           const b = (await alvo.boundingBox())!;
           expect(b.y + b.height).toBeLessThanOrEqual(900);
@@ -94,13 +102,13 @@ for (const { lang, outros, voltar } of idiomas) {
         await expect(links).toHaveCount(casos.length - 1);
         for (const [i, destino] of destinos.entries()) {
           await expect(links.nth(i)).toHaveAttribute("href", `/${lang}/projetos/${destino.id}`);
-          await expect(links.nth(i)).toContainText(destino.titulo);
+          await expect(links.nth(i)).toContainText(destino.titulos[lang]);
         }
         await expect(nav.getByRole("link", { name: voltar })).toHaveAttribute("href", `/${lang}`);
 
         await links.first().click();
         await expect(page).toHaveURL(`/${lang}/projetos/${destinos[0].id}`);
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(destinos[0].titulo);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(destinos[0].titulos[lang]);
       });
     });
   }
@@ -137,6 +145,6 @@ test.describe("hero do caso sem JavaScript", () => {
     await expect(page.getByTestId("stack").locator("img")).toHaveCount(4);
     await expect(
       page.getByRole("navigation", { name: "More case studies" }).locator(".estudo-proximo"),
-    ).toHaveCount(1);
+    ).toHaveCount(2);
   });
 });

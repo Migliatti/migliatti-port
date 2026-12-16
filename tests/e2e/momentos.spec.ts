@@ -125,9 +125,10 @@ for (const path of ["/pt", "/en"]) {
             return { top: r.top, bottom: r.bottom, posicao: getComputedStyle(el).position };
           }),
         );
-      expect(caixas).toHaveLength(2);
+      expect(caixas).toHaveLength(3);
       for (const c of caixas) expect(c.posicao).not.toBe("sticky");
       expect(caixas[1].top).toBeGreaterThan(caixas[0].bottom);
+      expect(caixas[2].top).toBeGreaterThan(caixas[1].bottom);
     });
   });
 
@@ -138,11 +139,14 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
-      for (const id of ["labreserve", "grimoire"]) {
+      for (const id of ["labreserve", "grimoire", "backend-challenge"]) {
         const capitulo = page.getByTestId(`projeto-card-${id}`);
         await expect(capitulo).toBeVisible();
         await expect(capitulo).not.toHaveCSS("position", "sticky");
-        await expect(capitulo.locator('[data-slot="evidencia"] figure')).toHaveCount(1);
+        // Sem Evidência visual própria, o capítulo não tem figura: o código fica no estudo.
+        if (id !== "backend-challenge") {
+          await expect(capitulo.locator('[data-slot="evidencia"] figure')).toHaveCount(1);
+        }
         await expect(capitulo.locator(`a[href$="/projetos/${id}"]`)).toBeVisible();
       }
     });

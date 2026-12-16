@@ -392,6 +392,10 @@
   .outros-lista {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
+  /* Com número ímpar de cartões, o último ocupa as duas colunas e não fica sozinho. */
+  .outros-lista > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* -------------------------------------------- Experiência, competências --- */

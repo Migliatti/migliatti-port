@@ -17,7 +17,7 @@ import {
   type Projeto,
 } from "./index";
 
-const DESTAQUES = ["labreserve", "grimoire"];
+const DESTAQUES = ["labreserve", "grimoire", "backend-challenge"];
 const OUTROS = [
   "n8n-support-triage",
   "relogio-do-lead",
@@ -52,7 +52,7 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     naoVazio(home.descricao);
   });
 
-  it("lista os dois Projetos em destaque, na ordem", () => {
+  it("lista os três Projetos em destaque, na ordem", () => {
     expect(listarDestaques(lang).map((p) => p.id)).toEqual(DESTAQUES);
   });
 
@@ -348,6 +348,60 @@ describe.each(locales)("labreserve em %s", (lang) => {
     expect(testes[0].saida).toMatch(/^ℹ pass 19$/m);
     expect(testes[0].saida).toMatch(/^ℹ fail 0$/m);
     expect(testes[1].saida).toMatch(/^3 passed/m);
+    expect(evidencias.find((e) => e.tipo === "repositorio")?.url).toBe(REPOSITORIO);
+  });
+});
+
+describe.each(locales)("backend-challenge em %s", (lang) => {
+  const REPOSITORIO = "https://github.com/Migliatti/backend-challenge";
+  const backend = () => {
+    const projeto = listarDestaques(lang).find((p) => p.id === "backend-challenge");
+    expect(projeto).toBeDefined();
+    return projeto!;
+  };
+
+  it("é Projeto em destaque sem Demo, com repositório e Estudo de caso completo", () => {
+    const projeto = backend();
+    expect(projeto.demo).toBeUndefined();
+    expect(projeto.repositorio).toBe(REPOSITORIO);
+    expect(projeto.estudoDeCaso.decisoes.length).toBeGreaterThan(0);
+    naoVazio(projeto.estudoDeCaso.problema);
+    naoVazio(projeto.estudoDeCaso.resultado);
+    naoVazio(projeto.estudoDeCaso.aprendizado);
+  });
+
+  it("lista a stack real do repositório", () => {
+    expect(backend().stack).toEqual(expect.arrayContaining(["TypeScript", "Bun", "NestJS"]));
+  });
+
+  it("diz que foi feito com apoio de IA, como os outros cards de estudo", () => {
+    expect(backend().resumo).toMatch(lang === "pt" ? /apoio de IA/ : /AI assistance/);
+  });
+
+  it("aponta só para o repositório do desafio, sem citar outra origem", () => {
+    const { evidencias, estudoDeCaso } = backend();
+    for (const { url } of evidencias) expect(url.startsWith(REPOSITORIO), url).toBe(true);
+    for (const { url } of estudoDeCaso.usoDeIA.links) expect(url.startsWith(`${REPOSITORIO}/blob/`), url).toBe(true);
+  });
+
+  it("não tem Ilustração nem captura, e não traz números de carga", () => {
+    const { evidencias, estudoDeCaso } = backend();
+    expect(evidencias.map((e) => e.tipo)).not.toContain("ilustracao");
+    expect(evidencias.map((e) => e.tipo)).not.toContain("captura");
+    expect(JSON.stringify(estudoDeCaso)).not.toMatch(/\brps\b|req\/s|\bp95\b|\bp99\b/i);
+  });
+
+  it("tem trechos reais do código e a suíte de concorrência do repositório", () => {
+    const evidencias = backend().evidencias;
+    const codigos = evidencias.filter((e) => e.tipo === "codigo");
+    expect(codigos.length).toBeGreaterThan(0);
+    for (const codigo of codigos) {
+      naoVazio(codigo.trecho ?? "");
+      expect(codigo.url.startsWith(`${REPOSITORIO}/blob/`)).toBe(true);
+    }
+    const testes = evidencias.filter((e) => e.tipo === "testes");
+    expect(testes.length).toBeGreaterThan(0);
+    for (const teste of testes) linkValido(teste.url);
     expect(evidencias.find((e) => e.tipo === "repositorio")?.url).toBe(REPOSITORIO);
   });
 });

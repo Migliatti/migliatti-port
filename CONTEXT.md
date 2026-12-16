@@ -13,7 +13,7 @@ A frase que diz quem Gabriel é profissionalmente: "Analista de implementação 
 _Avoid_: Slogan, bio
 
 **Projeto em destaque**:
-Projeto com página própria de estudo de caso. São dois: `labreserve` e `grimoire`.
+Projeto com página própria de estudo de caso. São três: `labreserve`, `grimoire` e `backend-challenge`.
 _Avoid_: Projeto principal, featured
 
 **Outro projeto**:

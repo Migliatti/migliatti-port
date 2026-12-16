@@ -1,0 +1,57 @@
+{
+  "ordem": 4,
+  "tipo": "destaque",
+  "estado": "concluido",
+  "stack": [
+    "TypeScript",
+    "Bun",
+    "NestJS",
+    "Docker Compose"
+  ],
+  "repositorio": "https://github.com/Migliatti/backend-challenge",
+  "evidencias": [
+    {
+      "tipo": "repositorio",
+      "url": "https://github.com/Migliatti/backend-challenge",
+      "legenda": {
+        "pt": "Código, ARCHITECTURE.md e ADRs no GitHub",
+        "en": "Code, ARCHITECTURE.md and ADRs on GitHub"
+      }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/src/infrastructure/wagering/ledger-write.ts#L276-L285",
+      "trecho": "async function lockWallet(run: Run, walletId: string, channel: Channel): Promise<Wallet | undefined> {\n  const started = performance.now();\n  try {\n    const [w] = (await run('select * from wallets where id = ? for update', [walletId])) as unknown as WalletRow[];\n    return w ? rehydrateWallet(w) : undefined;\n  } finally {\n    // Timed on failure too: a lock timeout is the longest wait of all.\n    metrics.walletLockWait.observe({ channel }, (performance.now() - started) / 1000);\n  }\n}",
+      "legenda": {
+        "pt": "Trava da wallet com select ... for update antes de qualquer lançamento (ADR 0001)",
+        "en": "Wallet row lock with select ... for update before any ledger write (ADR 0001)"
+      }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/src/domain/money/money.ts#L23-L29",
+      "trecho": "/** Immutable money amount stored as integer cents (bigint), scale fixed at 2. */\nexport class Money {\n  private constructor(\n    private readonly cents: bigint,\n    readonly currency: string,\n  ) {\n    Object.freeze(this);",
+      "legenda": {
+        "pt": "Valor monetário guardado em centavos inteiros, sem ponto flutuante (ADR 0011)",
+        "en": "Money amount stored as integer cents, without floating point (ADR 0011)"
+      }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/test/concurrency/concurrency.int.test.ts#L111-L123",
+      "trecho": "  test('same BET sent 50x in parallel debits exactly once', async () => {\n    const w = await newWallet('100.00');\n    const body = bet(w, '10.00');\n    const res = await Promise.all(Array.from({ length: 50 }, (_, i) => submit(i, body)));\n    const outs = await Promise.all(res.map((r) => r.json()));\n    // Either applied/replayed (200) or told to resend while the original is in flight (503).\n    expect(res.every((r) => r.status === 200 || r.status === 503)).toBe(true);\n    expect(outs.filter((o) => o.idempotentReplay === false)).toHaveLength(1);\n    const wallet = await (await fetch(`${at(0)}/wallets/${w.walletId}`)).json();\n    expect(wallet).toMatchObject({ balance: { amount: '90.00' }, version: 2 });\n    expect(await sql(`select 1 from wallet_ledger_entries where wallet_id = ? and direction = 'DEBIT'`, [w.walletId])).toHaveLength(1);\n    await expectBalanceMatchesLedger(w.walletId);\n  });",
+      "legenda": {
+        "pt": "Teste de concorrência: a mesma aposta enviada 50 vezes em paralelo é debitada uma única vez",
+        "en": "Concurrency test: the same bet sent 50 times in parallel is debited exactly once"
+      }
+    },
+    {
+      "tipo": "testes",
+      "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/test/concurrency/concurrency.int.test.ts",
+      "legenda": {
+        "pt": "Suíte de concorrência com três processos reais da aplicação sobre o mesmo Postgres e LocalStack",
+        "en": "Concurrency suite with three real application processes on the same Postgres and LocalStack"
+      }
+    }
+  ]
+}

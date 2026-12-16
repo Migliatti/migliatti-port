@@ -1,0 +1,39 @@
+{
+  "titulo": "Backend challenge",
+  "resumo": "Technical challenge from a hiring process: a financial service that processes bets from several game providers, with per-wallet balance, append-only ledger, persistent idempotency and asynchronous processing via SQS. Built with AI assistance.",
+  "estudoDeCaso": {
+    "problema": "Every bet changes a wallet's balance, and the same request can arrive twice, in parallel or after a failure in the middle. Without locking, idempotency and a faithful record of the ledger entries, the balance can end up wrong without the system noticing.",
+    "decisoes": [
+      "One codebase and four roles (api, consumer, outbox and pending-worker), chosen by the ROLE variable and scalable in Docker Compose.",
+      "Pessimistic lock per wallet (select ... for update) before any ledger entry, so simultaneous bets cannot overdraw the balance (ADR 0001).",
+      "Idempotency persisted in the database, per provider, and not in memory: the same key is never applied twice (ADR 0002).",
+      "Append-only ledger (ADR 0008): each movement becomes a new entry, and the concurrency suite checks that the balance matches the ledger.",
+      "Outbox and inbox written in the same transaction as the financial effect, so the event and the balance never drift apart (ADR 0009).",
+      "Money in integer cents (bigint), with no floating point on the money path (ADR 0011).",
+      "Authentication deferred, with an extension point for an Identity Provider, without competing with financial correctness (ADR 0014)."
+    ],
+    "resultado": "Service with an HTTP API, an SQS consumer, the outbox publisher and the PENDING_REFERENCE worker, running with PostgreSQL and LocalStack in Docker Compose. CI on GitHub Actions runs typecheck and the unit, integration and concurrency suites on every push and pull request. The concurrency suite uses three real application processes on the same database. The load test is prepared, but its run report is still pending, so this study has no performance numbers.",
+    "aprendizado": "I learned that, with money, correctness comes from locking, idempotency and a ledger designed from the start, and that each of these guarantees needs a test that forces it under concurrency.",
+    "usoDeIA": {
+      "texto": "The development had AI assistance. The repository keeps the instructions for the agent: CLAUDE.md points to the domain documentation, and docs/agents/domain.md tells the agent to read GLOSSARY.md and the ADRs of the area before exploring the code. The decisions live in the ADRs, and the concurrency tests exercise locking and idempotency in real processes.",
+      "links": [
+        {
+          "rotulo": "CLAUDE.md: agent instructions on issues and domain documentation",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/CLAUDE.md"
+        },
+        {
+          "rotulo": "docs/agents/domain.md: what the agent reads before exploring the code",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/docs/agents/domain.md"
+        },
+        {
+          "rotulo": "ADR 0001: pessimistic lock per wallet",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/docs/adr/0001-lock-pessimista-por-wallet.md"
+        },
+        {
+          "rotulo": "Concurrency suite with real application processes",
+          "url": "https://github.com/Migliatti/backend-challenge/blob/c50ae913cffba4abed099a40f6265f92bc5a209a/test/concurrency/concurrency.int.test.ts"
+        }
+      ]
+    }
+  }
+}
