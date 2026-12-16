@@ -5,14 +5,13 @@ import { expect, test, type Page } from "@playwright/test";
 // Projetos em destaque e counter-rolls em "Em números". Os valores esperados
 // são contados direto de content/, como o build faz.
 
-type ProjetoJson = { tipo: string; demo?: string; repositorio?: string; stack: string[] };
+type ProjetoJson = { tipo: string; repositorio?: string; stack: string[] };
 const projetos: ProjetoJson[] = readdirSync("content/projetos", { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => JSON.parse(readFileSync(`content/projetos/${d.name}/projeto.json`, "utf8")));
 const ESPERADO: Record<string, string> = {
   estudos: String(projetos.filter((p) => p.tipo === "destaque").length),
   tecnologias: String(new Set(projetos.flatMap((p) => p.stack)).size),
-  demos: String(projetos.filter((p) => p.demo).length),
 };
 
 const capitulos = (page: Page) => page.getByTestId("capitulos");
@@ -154,6 +153,7 @@ for (const path of ["/pt", "/en"]) {
       await page.goto(path);
       const secao = page.getByTestId("numeros");
       await expect(secao).toHaveAttribute("data-moment", "counter-rolls");
+      await expect(secao.locator("[data-numero]")).toHaveCount(2);
       const contador = secao.locator('[data-numero="tecnologias"] .contador');
       await expect(contador).toHaveAttribute("data-estado", "pronto");
       // Antes de entrar na tela já mostra o valor final, nunca zeros.

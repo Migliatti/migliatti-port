@@ -42,7 +42,6 @@ export type Dictionary = {
     nota: string;
     estudos: string;
     tecnologias: string;
-    demos: string;
   };
   /** Linha do fechamento (Contato), sob o título. */
   linhaDoFechamento: string;
@@ -130,7 +129,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       nota: "Contados do conteúdo deste site a cada build, não digitados à mão.",
       estudos: "estudos de caso publicados",
       tecnologias: "tecnologias distintas nas stacks dos projetos",
-      demos: "projetos com demo no ar",
     },
     linhaDoFechamento: "O e-mail é o caminho mais curto até mim. LinkedIn, GitHub e o CV em PDF estão logo abaixo.",
     colunasDoRodape: { secoes: "Nesta página", canais: "Canais" },
@@ -205,7 +203,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       nota: "Counted from this site's content on every build, not typed by hand.",
       estudos: "published case studies",
       tecnologias: "distinct technologies across the project stacks",
-      demos: "projects with a live demo",
     },
     linhaDoFechamento: "Email is the shortest way to reach me. LinkedIn, GitHub and the PDF CV are right below.",
     colunasDoRodape: { secoes: "On this page", canais: "Channels" },

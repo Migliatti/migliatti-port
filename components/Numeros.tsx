@@ -13,11 +13,10 @@ type Props = { lang: Locale; numero: string };
  */
 export function Numeros({ lang, numero }: Props) {
   const t = getDictionary(lang).numeros;
-  const { destaques, tecnologias, comDemo } = estatisticasDoConteudo(lang);
+  const { destaques, tecnologias } = estatisticasDoConteudo(lang);
   const itens = [
     { chave: "estudos", valor: destaques, rotulo: t.estudos },
     { chave: "tecnologias", valor: tecnologias, rotulo: t.tecnologias },
-    { chave: "demos", valor: comDemo, rotulo: t.demos },
   ];
 
   return (

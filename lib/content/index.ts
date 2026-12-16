@@ -98,14 +98,12 @@ export type EstatisticasDoConteudo = {
   tecnologias: number;
   /** Projetos em destaque (cada um tem Estudo de caso). */
   destaques: number;
-  /** Projetos com Demo publicado. */
-  comDemo: number;
   /** Projetos com repositório público. */
   comRepositorio: number;
 };
 
 /**
- * Conta projetos, itens de stack distintos, destaques, demos e repositórios. A stack não muda com
+ * Conta projetos, itens de stack distintos, destaques e repositórios. A stack não muda com
  * o idioma, então o resultado é o mesmo em pt e en.
  */
 export function estatisticasDoConteudo(lang: Locale): EstatisticasDoConteudo {
@@ -114,7 +112,6 @@ export function estatisticasDoConteudo(lang: Locale): EstatisticasDoConteudo {
     projetos: projetos.length,
     tecnologias: new Set(projetos.flatMap((p) => p.stack)).size,
     destaques: projetos.filter((p) => p.tipo === "destaque").length,
-    comDemo: projetos.filter((p) => p.demo).length,
     comRepositorio: projetos.filter((p) => p.repositorio).length,
   };
 }
