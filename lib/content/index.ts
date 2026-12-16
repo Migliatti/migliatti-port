@@ -17,7 +17,6 @@ import type {
   OutroProjeto,
   Projeto,
   ProjetoEmDestaque,
-  TextosDaVitrine,
   TextosHome,
 } from "./tipos";
 
@@ -85,12 +84,7 @@ export function obterContato(lang: Locale): CanaisDeContato {
   return conteudo()[lang].contato;
 }
 
-/** Textos da Vitrine (título, descrição e rótulo acessível da peça). */
-export function obterVitrine(lang: Locale): TextosDaVitrine {
-  return conteudo()[lang].vitrine;
-}
-
-/** Números do conteúdo publicado, exibidos no HUD, na Hero e em "Em números". Tudo é contado do conteúdo. */
+/** Números do conteúdo publicado, exibidos na Hero e em "Em números". Tudo é contado do conteúdo. */
 export type EstatisticasDoConteudo = {
   /** Todos os projetos (destaques e outros). */
   projetos: number;

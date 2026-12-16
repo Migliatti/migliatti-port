@@ -129,24 +129,6 @@ describe("tema único escuro grafite (ADR 0004)", () => {
     expect(l(t["surface-alta"])).toBeLessThan(l(t.borda));
   });
 
-  it("o HUD passa AA, também sob as scanlines", () => {
-    // O fundo do HUD é a superfície (moldura da Vitrine) ou o fundo (barra);
-    // as scanlines cobrem o texto com o foreground na opacidade declarada em
-    // `.hud-moldura::after`.
-    const percentual = Number(
-      css.match(/\.hud-moldura::after\s*{[^}]*var\(--foreground\)\s+(\d+)%/)![1],
-    );
-    for (const base of [t.background, t.surface]) {
-      const sob = misturar(t.foreground, base, percentual / 100);
-      for (const fundo of [base, sob]) {
-        // Rótulos (muted), valores (foreground) e prompt/título (accent-text).
-        expect(razaoDeContraste(t.muted, fundo)).toBeGreaterThanOrEqual(4.5);
-        expect(razaoDeContraste(t.foreground, fundo)).toBeGreaterThanOrEqual(7);
-        expect(razaoDeContraste(t["accent-text"], fundo)).toBeGreaterThanOrEqual(4.5);
-      }
-    }
-  });
-
   it("não usa preto nem branco puros", () => {
     for (const v of Object.values(t)) {
       expect(v.toLowerCase()).not.toBe("#000000");

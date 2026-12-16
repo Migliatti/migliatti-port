@@ -7,7 +7,7 @@ import { metadadosDaPagina, urlDoSite } from "@/lib/seo";
 import "../globals.css";
 
 // Par "chivo" da taste-skill (ADR 0008): Chivo nos títulos e no corpo,
-// Chivo Mono em números, rótulos e HUD. Chivo é variável: uma instância serve
+// Chivo Mono em números e rótulos. Chivo é variável: uma instância serve
 // títulos (400) e corpo (400 e 500); as duas variáveis mantêm os nomes que o
 // globals.css já usa.
 const fonteChivo = Chivo({

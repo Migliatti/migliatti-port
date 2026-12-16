@@ -3,7 +3,7 @@
 import {
   useSecaoAtual,
   type ItemDeSecao,
-} from "@/components/hud/useSecaoAtual";
+} from "@/components/useSecaoAtual";
 
 export type { ItemDeSecao };
 

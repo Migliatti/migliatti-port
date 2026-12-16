@@ -58,7 +58,6 @@ for (const path of ["/pt", "/en"]) {
             [
               "posicionamento",
               "projetos-em-destaque",
-              "vitrine",
               "experiencia",
               "contato",
             ].includes(id ?? ""),
@@ -67,7 +66,6 @@ for (const path of ["/pt", "/en"]) {
       expect(ordem).toEqual([
         "posicionamento",
         "projetos-em-destaque",
-        "vitrine",
         "experiencia",
         "contato",
       ]);

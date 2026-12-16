@@ -2,8 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { razaoDeContraste } from "./contraste";
 
-// Issue #86: Vitrine, HUD, separadores e animações decorativas sobre o grafite
-// (ADR 0004). O contraste de texto do HUD já é coberto em contraste.test.ts.
+// Issue #86: separadores e animações decorativas sobre o grafite (ADR 0004).
 const css = readFileSync("app/globals.css", "utf8");
 const raiz = css.match(/:root\s*{([^}]*)}/)![1];
 const token = (nome: string) =>
@@ -33,11 +32,5 @@ describe("animações decorativas sobre o grafite (issue #86)", () => {
     const fundo = token("background");
     expect(razaoDeContraste(token("azul"), fundo)).toBeGreaterThanOrEqual(3);
     expect(razaoDeContraste(token("azul"), fundo)).toBeGreaterThanOrEqual(3);
-  });
-
-  it("a Vitrine e o HUD não pintam nada com a cor decorativa", () => {
-    const blocos = css.split("}").filter((b) => /(^|\n)\s*[^@\n]*(vitrine|\.hud)/.test(b));
-    expect(blocos.length).toBeGreaterThan(0);
-    for (const b of blocos) expect(b).not.toMatch(/--cor-decorativa/);
   });
 });

@@ -34,7 +34,7 @@ test.describe("movimento reduzido", () => {
     expect(nomes).toEqual(["none", "none", "none"]);
   });
 
-  test("peças em JavaScript não rodam laços: céu sem cintilar e Vitrine parada", async ({ page }) => {
+  test("peças em JavaScript não rodam laços: céu sem cintilar", async ({ page }) => {
     await aparelhoForte(page);
     await page.goto("/pt");
     await expect(page.locator('[data-ceu="ceu-estrelado"]')).toBeAttached();
@@ -42,15 +42,6 @@ test.describe("movimento reduzido", () => {
       .locator(".hero-ceu-camada")
       .evaluateAll((els) => els.flatMap((e) => e.getAnimations()).length);
     expect(animacoesDoCeu).toBe(0);
-
-    const vitrine = page.getByTestId("vitrine-peca");
-    await vitrine.scrollIntoViewIfNeeded();
-    await expect(vitrine).toHaveAttribute("data-estado", "carregada");
-    await expect(vitrine).toHaveAttribute("data-movimento", "reduzido");
-    const corpo = vitrine.locator("[data-corpo]").first();
-    const antes = await corpo.getAttribute("transform");
-    await page.waitForTimeout(600);
-    expect(await corpo.getAttribute("transform")).toBe(antes);
   });
 
   test("a cena do buraco negro entra só com o fade curto, e os momentos ficam parados", async ({ page }) => {

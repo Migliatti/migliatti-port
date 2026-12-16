@@ -7,8 +7,7 @@ type Props = { lang: Locale; numero: string };
 
 /**
  * "Em números": o momento `counter-rolls` (ADR 0008). Três números contados
- * do conteúdo no build, os mesmos que o HUD da Vitrine lê
- * (`estatisticasDoConteudo`): nada é digitado à mão. O número vem escrito no
+ * do conteúdo no build (`estatisticasDoConteudo`): nada é digitado à mão. O número vem escrito no
  * HTML com o valor final e só rola com JavaScript e movimento liberado.
  */
 export function Numeros({ lang, numero }: Props) {

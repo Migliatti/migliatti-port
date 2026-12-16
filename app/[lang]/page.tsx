@@ -5,18 +5,16 @@ import { FundoDasSecoes } from "@/components/fundo/FundoDasSecoes";
 import { Contato } from "@/components/Contato";
 import { Competencias, ExperienciaProfissional } from "@/components/Curriculo";
 import { CapitulosDosDestaques } from "@/components/destaques/CapitulosDosDestaques";
-import type { ItemDeSecao } from "@/components/hud/useSecaoAtual";
+import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Hero } from "@/components/Hero";
 import { Numeros } from "@/components/Numeros";
 import { OutrosProjetos } from "@/components/OutrosProjetos";
 import { Secao } from "@/components/Secao";
-import { Vitrine } from "@/components/Vitrine";
 import {
   estatisticasDoConteudo,
   listarDestaques,
   obterContato,
   obterTextosHome,
-  obterVitrine,
 } from "@/lib/content";
 import { getDictionary, isLocale } from "@/lib/dictionary";
 import "../home.css";
@@ -35,7 +33,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const secoes: ItemDeSecao[] = [
     { id: "destaques", rotulo: dict.projetosEmDestaque, rotuloDaBarra: dict.barra.projetos },
     { id: "numeros", rotulo: dict.numeros.titulo, ancora: "destaques" },
-    { id: "vitrine", rotulo: obterVitrine(lang).titulo, rotuloDaBarra: obterVitrine(lang).titulo },
     { id: "outros-projetos", rotulo: dict.outrosProjetos.titulo, ancora: "destaques" },
     { id: "experiencia", rotulo: dict.secoes.experiencia, rotuloDaBarra: dict.barra.experiencia },
     { id: "competencias", rotulo: dict.secoes.competencias, rotuloDaBarra: dict.barra.competencias },
@@ -66,7 +63,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <CapitulosDosDestaques projetos={destaques} lang={lang} />
         </Secao>
         <Numeros lang={lang} numero={numero("numeros")} />
-        <Vitrine lang={lang} numero={numero("vitrine")} secoes={secoes} />
         <OutrosProjetos lang={lang} numero={numero("outros-projetos")} />
         <ExperienciaProfissional lang={lang} numero={numero("experiencia")} />
         <Competencias lang={lang} numero={numero("competencias")} />

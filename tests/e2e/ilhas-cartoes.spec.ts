@@ -70,15 +70,6 @@ for (const path of ["/pt", "/en"]) {
         expect(e.sombra).toBe("none");
       }
     });
-
-    test("a Vitrine mantém sua moldura", async ({ page }) => {
-      await page.goto(path);
-      const e = await page
-        .locator("#vitrine .hud-moldura")
-        .first()
-        .evaluate((n) => getComputedStyle(n).backgroundColor);
-      expect(e).toBe("rgb(36, 36, 36)");
-    });
   });
 }
 

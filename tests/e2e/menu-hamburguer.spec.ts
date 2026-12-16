@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Menu hambúrguer da barra no celular (ADR 0005): o botão abre um painel com as
-// 5 âncoras e o idioma; fecha ao tocar numa âncora, fora ou com Esc, e o foco
+// âncoras e o idioma; fecha ao tocar numa âncora, fora ou com Esc, e o foco
 // volta ao botão.
 const AZUL = "rgb(102, 164, 245)";
 
@@ -32,14 +32,14 @@ for (const path of ["/pt", "/en", "/pt/projetos/labreserve"]) {
       await expect(page.locator("header.barra-fixa nav").last().getByRole("link")).toHaveCount(0);
     });
 
-    test("abre com as 5 âncoras e o idioma, e o botão vira azul", async ({ page }) => {
+    test("abre com as âncoras e o idioma, e o botão vira azul", async ({ page }) => {
       const botao = page.getByTestId("barra-hamburguer");
       await botao.click();
       await expect(botao).toHaveAttribute("aria-expanded", "true");
       await expect(botao).toHaveCSS("background-color", AZUL);
       const painel = page.locator("#barra-painel");
       await expect(painel).toBeVisible();
-      await expect(painel.locator(".barra-ancora")).toHaveCount(5);
+      await expect(painel.locator(".barra-ancora")).toHaveCount(path.includes("/projetos/") ? 5 : 4);
       for (const a of await painel.locator(".barra-ancora").all()) await expect(a).toBeVisible();
       await expect(painel.locator('a[aria-current="page"]')).toHaveCount(1); // idioma atual
     });
@@ -113,7 +113,7 @@ test("no desktop não há botão e as âncoras ficam na linha da barra, centrada
     return (r.left + r.right) / 2;
   });
   expect(Math.abs(eixo - 720)).toBeLessThanOrEqual(2);
-  await expect(page.locator("header.barra-fixa .barra-ancora")).toHaveCount(5);
+  await expect(page.locator("header.barra-fixa .barra-ancora")).toHaveCount(4);
   const topos = await page
     .locator("header.barra-fixa .barra-ancora")
     .evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);

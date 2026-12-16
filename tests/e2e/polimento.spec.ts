@@ -8,20 +8,6 @@ for (const path of ["/pt", "/en"]) {
       await expect(page.getByTestId("rascunho")).toHaveCount(0);
     });
 
-    test("o HUD da Vitrine cabe numa linha por faixa em 1440 e 1024", async ({ page }) => {
-      for (const largura of [1440, 1024]) {
-        await page.setViewportSize({ width: largura, height: 900 });
-        await page.goto(path);
-        const linhas = await page.evaluate(() =>
-          [...document.querySelectorAll(".hud-faixa")].map(
-            (f) =>
-              new Set([...f.children].map((c) => Math.round(c.getBoundingClientRect().top))).size,
-          ),
-        );
-        expect(linhas, `${largura}px`).toEqual([1, 1]);
-      }
-    });
-
     test("no celular a barra marca Contato ao chegar no fim da página", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
@@ -63,7 +49,7 @@ test.describe("alvos e rótulos (ADR 0008)", () => {
         [...document.querySelectorAll(sel)].map((n) => parseFloat(getComputedStyle(n).fontSize));
       return {
         chips: px(".chip"),
-        rotulos: px('.hud, [data-testid="rotulo-ilustracao"], .evidencia-janela-endereco'),
+        rotulos: px('[data-testid="rotulo-ilustracao"], .evidencia-janela-endereco'),
       };
     });
     expect(tamanhos.chips.length).toBeGreaterThan(0);

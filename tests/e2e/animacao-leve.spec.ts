@@ -4,10 +4,9 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 // dos estudos de caso. Regras em docs/adr/0003-editorial-espacial-animejs.md.
 //
 // Marcas gravadas pelos módulos animados; os nomes dos chunks têm hash, então
-// cada chunk é achado pelo conteúdo (como em vitrine.spec.ts).
+// cada chunk é achado pelo conteúdo.
 const MARCA_DO_CEU = "ceu-estrelado"; // components/hero/ceu.ts
 const MARCA_DO_PULSO = "ilustracao-pulso"; // components/ilustracao/pulso.ts
-const MARCA_DA_PECA = "vitrine-orbitas"; // components/vitrine/orbitas.ts
 
 /** Guarda o corpo de todo chunk JS baixado pela página. */
 function registrarChunks(page: Page) {
@@ -51,7 +50,7 @@ async function textosDoDesenho(imagem: Locator) {
 
 for (const path of ["/pt", "/en"]) {
   test.describe(`céu da Hero ${path}`, () => {
-    test("chega num chunk próprio, atrás do texto, sem a Vitrine nem o pulso", async ({
+    test("chega num chunk próprio, atrás do texto, sem o pulso", async ({
       page,
     }) => {
       await aparelhoForte(page);
@@ -85,12 +84,10 @@ for (const path of ["/pt", "/en"]) {
       });
       expect(acerto.every(Boolean)).toBe(true);
 
-      // A home baixou o céu, mas nem o pulso das ilustrações nem a peça da
-      // Vitrine (que ainda está fora da tela).
+      // A home baixou o céu, mas não o pulso das ilustrações.
       await page.waitForLoadState("networkidle");
       expect(await chunks.baixado(MARCA_DO_CEU)).toBe(true);
       expect(await chunks.baixado(MARCA_DO_PULSO)).toBe(false);
-      expect(await chunks.baixado(MARCA_DA_PECA)).toBe(false);
     });
 
     test("acompanha a rolagem só com transform e pausa com a aba oculta", async ({

@@ -360,16 +360,6 @@
   line-height: 1;
 }
 
-/* -------------------------------------------------------- Vitrine --- */
-
-/* Só enquadramento (a peça e o HUD não mudam): em tela larga o HUD e os
-   pilares ocupam a largura toda, sob o número e o título. */
-@media (min-width: 64rem) {
-  .home #vitrine > :nth-child(n + 4) {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ------------------------------------------------- Outros projetos --- */
 
 .outros-lista {
