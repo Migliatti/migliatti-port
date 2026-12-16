@@ -43,10 +43,10 @@ it("aceita o conteúdo real", () => {
 
 describe.each(["captura", "gif"])("Evidência visual real: %s", (tipo) => {
   beforeEach(() => {
-    editarJson("projetos/kepler-lab/projeto.json", (d) => {
+    editarJson("projetos/labreserve/projeto.json", (d) => {
       d.evidencias = [{
         tipo,
-        url: `/capturas/kepler-lab.${tipo === "gif" ? "gif" : "jpg"}`,
+        url: `/capturas/labreserve.${tipo === "gif" ? "gif" : "jpg"}`,
         alt: { pt: "Tela do projeto", en: "Project screen" },
         largura: 1440,
         altura: 900,
@@ -56,26 +56,26 @@ describe.each(["captura", "gif"])("Evidência visual real: %s", (tipo) => {
 
   it("carrega URL local, textos de cada idioma e dimensões originais", () => {
     const conteudo = carregarConteudo(raiz);
-    expect(conteudo.en.projetos.find((p) => p.id === "kepler-lab")?.evidencias[0])
+    expect(conteudo.en.projetos.find((p) => p.id === "labreserve")?.evidencias[0])
       .toMatchObject({ tipo, alt: "Project screen", largura: 1440, altura: 900 });
   });
 
   it("aceita imagem hospedada em URL https", () => {
-    editarJson("projetos/kepler-lab/projeto.json", (d) => {
+    editarJson("projetos/labreserve/projeto.json", (d) => {
       (d.evidencias as Record<string, unknown>[])[0].url = "https://exemplo.com/projeto.png";
     });
     expect(() => carregarConteudo(raiz)).not.toThrow();
   });
 
   it("rejeita legenda sob a imagem: o que ela mostra vai no alt", () => {
-    editarJson("projetos/kepler-lab/projeto.json", (d) => {
+    editarJson("projetos/labreserve/projeto.json", (d) => {
       (d.evidencias as Record<string, unknown>[])[0].legenda = { pt: "Projeto rodando", en: "Running project" };
     });
     expect(errosAoCarregar()).toContainEqual(expect.stringContaining('Evidência visual não tem "legenda"'));
   });
 
   it("rejeita texto alternativo ausente em um idioma", () => {
-    editarJson("projetos/kepler-lab/projeto.json", (d) => {
+    editarJson("projetos/labreserve/projeto.json", (d) => {
       delete ((d.evidencias as Record<string, unknown>[])[0].alt as Record<string, unknown>).en;
     });
     expect(errosAoCarregar()).toContainEqual(expect.stringContaining('alt: campo obrigatório "en"'));
@@ -83,7 +83,7 @@ describe.each(["captura", "gif"])("Evidência visual real: %s", (tipo) => {
 
   it.each(["largura", "altura"])("rejeita %s ausente ou inadequada", (campo) => {
     for (const valor of [undefined, 0, -10, 1.5, "1440", Number.MAX_SAFE_INTEGER + 1]) {
-      editarJson("projetos/kepler-lab/projeto.json", (d) => {
+      editarJson("projetos/labreserve/projeto.json", (d) => {
         (d.evidencias as Record<string, unknown>[])[0][campo] = valor;
       });
       expect(errosAoCarregar()).toContainEqual(expect.stringContaining(`"${campo}" deve ser um inteiro positivo`));
@@ -134,8 +134,8 @@ describe("rejeita conteúdo incompleto", () => {
   });
 
   it("link de Demo vazio ou inválido", () => {
-    editarJson("projetos/kepler-lab/projeto.json", (d) => {
-      d.demo = "kepler-lab-gamma";
+    editarJson("projetos/labreserve/projeto.json", (d) => {
+      d.demo = "labreserve-gamma";
     });
     expect(errosAoCarregar()).toContainEqual(
       expect.stringContaining('"demo" não é um link http(s) válido'),
@@ -223,7 +223,7 @@ describe("rejeita conteúdo incompleto", () => {
   });
 
   it("Outro projeto com Estudo de caso", () => {
-    editarJson("projetos/rubicon-archive/pt.json", (d) => {
+    editarJson("projetos/relogio-do-lead/pt.json", (d) => {
       d.estudoDeCaso = {
         problema: "x",
         decisoes: ["y"],
@@ -231,7 +231,7 @@ describe("rejeita conteúdo incompleto", () => {
         aprendizado: "w",
         usoDeIA: {
           texto: "t",
-          links: [{ rotulo: "r", url: "https://github.com/Migliatti/rubicon-archive/blob/main/README.md" }],
+          links: [{ rotulo: "r", url: "https://github.com/Migliatti/relogio-do-lead/blob/main/README.md" }],
         },
       };
     });
@@ -241,11 +241,11 @@ describe("rejeita conteúdo incompleto", () => {
   });
 
   it("Projeto em destaque sem Estudo de caso", () => {
-    editarJson("projetos/kepler-lab/en.json", (d) => {
+    editarJson("projetos/labreserve/en.json", (d) => {
       delete d.estudoDeCaso;
     });
     expect(errosAoCarregar()).toContainEqual(
-      expect.stringContaining('projetos/kepler-lab/en.json: Projeto em destaque precisa de "estudoDeCaso"'),
+      expect.stringContaining('projetos/labreserve/en.json: Projeto em destaque precisa de "estudoDeCaso"'),
     );
   });
 
@@ -263,12 +263,12 @@ describe("rejeita conteúdo incompleto", () => {
       (usoDeIA(d).links as Record<string, unknown>[])[0];
 
     it("Estudo de caso sem o bloco, em português", () => {
-      editarJson("projetos/kepler-lab/pt.json", (d) => {
+      editarJson("projetos/labreserve/pt.json", (d) => {
         delete (d.estudoDeCaso as Record<string, unknown>).usoDeIA;
       });
       expect(errosAoCarregar()).toContainEqual(
         expect.stringContaining(
-          'projetos/kepler-lab/pt.json estudoDeCaso: Estudo de caso precisa do bloco "usoDeIA"',
+          'projetos/labreserve/pt.json estudoDeCaso: Estudo de caso precisa do bloco "usoDeIA"',
         ),
       );
     });
@@ -325,7 +325,7 @@ describe("rejeita conteúdo incompleto", () => {
     });
 
     it("link que não é http(s)", () => {
-      editarJson("projetos/kepler-lab/en.json", (d) => {
+      editarJson("projetos/labreserve/en.json", (d) => {
         primeiroLink(d).url = "CLAUDE.md";
       });
       expect(errosAoCarregar()).toContainEqual(
@@ -334,12 +334,12 @@ describe("rejeita conteúdo incompleto", () => {
     });
 
     it("link para fora do repositório do projeto", () => {
-      editarJson("projetos/kepler-lab/pt.json", (d) => {
+      editarJson("projetos/labreserve/pt.json", (d) => {
         primeiroLink(d).url = "https://github.com/Migliatti/grimoire/blob/main/README.md";
       });
       expect(errosAoCarregar()).toContainEqual(
         expect.stringContaining(
-          'projetos/kepler-lab/pt.json estudoDeCaso usoDeIA links[0]: "url" deve apontar para um arquivo do repositório do projeto',
+          'projetos/labreserve/pt.json estudoDeCaso usoDeIA links[0]: "url" deve apontar para um arquivo do repositório do projeto',
         ),
       );
     });

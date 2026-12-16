@@ -6,7 +6,7 @@ const SITE = process.env.SITE_URL ?? "https://migliatti.vercel.app";
 const paginas = [
   { lang: "pt", htmlLang: "pt-BR", caminho: "" },
   { lang: "en", htmlLang: "en", caminho: "" },
-  ...["kepler-lab", "labreserve", "grimoire"].flatMap((id) => [
+  ...["labreserve", "grimoire"].flatMap((id) => [
     { lang: "pt", htmlLang: "pt-BR", caminho: `/projetos/${id}` },
     { lang: "en", htmlLang: "en", caminho: `/projetos/${id}` },
   ]),

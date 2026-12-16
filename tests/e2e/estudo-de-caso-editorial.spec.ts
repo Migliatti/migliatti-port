@@ -4,7 +4,7 @@ import { abrirMenu, expectBarraIlha, expectBarraSemTransbordo, LARGURAS } from "
 // Estudo de caso no layout editorial (issue #37): mesma barra fixa da home,
 // seções numeradas em duas colunas, sem rolagem horizontal em 320px e 390px.
 
-const projetos = ["kepler-lab", "labreserve", "grimoire"] as const;
+const projetos = ["labreserve", "grimoire"] as const;
 
 const idiomas = [
   {
@@ -163,7 +163,7 @@ test.describe("Estudo de caso sem JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("texto legível e barra com âncoras", async ({ page }) => {
-    await page.goto("/pt/projetos/kepler-lab");
+    await page.goto("/pt/projetos/labreserve");
     await expect(page.locator("h1")).toBeVisible();
     const opacidade = await page
       .locator("h1")

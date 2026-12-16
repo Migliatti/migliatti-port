@@ -31,10 +31,9 @@ describe("seo", () => {
     expect(meta.openGraph?.title).toBe("T");
   });
 
-  it("lista a home e os três Estudos de caso", () => {
+  it("lista a home e os dois Estudos de caso", () => {
     expect(caminhosDoSite()).toEqual([
       "",
-      "/projetos/kepler-lab",
       "/projetos/labreserve",
       "/projetos/grimoire",
     ]);

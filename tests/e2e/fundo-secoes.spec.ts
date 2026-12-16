@@ -27,7 +27,7 @@ async function aparelhoForte(page: Page) {
   });
 }
 
-for (const path of ["/pt", "/en", "/pt/projetos/kepler-lab"]) {
+for (const path of ["/pt", "/en", "/pt/projetos/labreserve"]) {
   test.describe(`fundo das seções ${path}`, () => {
     test("camada decorativa atrás do conteúdo, com pontos e sem pegar clique", async ({
       page,

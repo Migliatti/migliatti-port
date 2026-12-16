@@ -41,20 +41,11 @@ for (const home of homes) {
       );
     });
 
-    test("lista os 6 Outros projetos com links", async ({ page }) => {
+    test("lista os 5 Outros projetos com links, sem Demo", async ({ page }) => {
       await page.goto(home.path);
 
       const itens = page.getByTestId("outro-projeto");
-      await expect(itens).toHaveCount(6);
-
-      const rubicon = page.locator('[data-projeto="rubicon-archive"]');
-      await expect(rubicon.getByRole("link", { name: "Demo" })).toHaveAttribute(
-        "href",
-        "https://rubicon-archive.vercel.app",
-      );
-      await expect(
-        rubicon.getByRole("link", { name: home.repositorio }),
-      ).toHaveAttribute("href", "https://github.com/Migliatti/rubicon-archive");
+      await expect(itens).toHaveCount(5);
 
       await expect(page.locator('[data-projeto="sciencily"]')).toHaveCount(0);
       await expect(page.getByTestId("em-desenvolvimento")).toHaveCount(0);
@@ -76,6 +67,11 @@ for (const home of homes) {
 
     test("a rota removida do Sciencily retorna 404", async ({ page }) => {
       const resposta = await page.goto(`${home.path}/projetos/sciencily`);
+      expect(resposta?.status()).toBe(404);
+    });
+
+    test("Outro projeto não tem página de Estudo de caso (404)", async ({ page }) => {
+      const resposta = await page.goto(`${home.path}/projetos/relogio-do-lead`);
       expect(resposta?.status()).toBe(404);
     });
 

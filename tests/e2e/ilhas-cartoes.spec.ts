@@ -34,7 +34,7 @@ for (const path of ["/pt", "/en"]) {
   test.describe(`cartões como ilhas ${path}`, () => {
     test("cartão de projeto é ilha elevada", async ({ page }) => {
       await page.goto(path);
-      await expectIlha(page.getByTestId("projeto-card-kepler-lab"));
+      await expectIlha(page.getByTestId("projeto-card-labreserve"));
     });
 
     test("cada cargo é ilha elevada", async ({ page }) => {
@@ -61,7 +61,7 @@ for (const path of ["/pt", "/en"]) {
       }
       // Sem caixa dentro de caixa: nem chips nem elementos internos ganham ilha.
       for (const alvo of [
-        page.getByTestId("projeto-card-kepler-lab").locator(".chip").first(),
+        page.getByTestId("projeto-card-labreserve").locator(".chip").first(),
         page.getByTestId("cargo").first().locator("ul").first(),
         page.getByTestId("cargo").first().locator("h3"),
       ]) {
@@ -83,7 +83,7 @@ for (const path of ["/pt", "/en"]) {
 }
 
 test("estudo de caso: seções no fundo plano e conteúdo em ilhas", async ({ page }) => {
-  for (const path of ["/pt/projetos/kepler-lab", "/en/projetos/kepler-lab"]) {
+  for (const path of ["/pt/projetos/labreserve", "/en/projetos/labreserve"]) {
     await page.goto(path);
     const secoes = page.locator("main section.secao");
     expect(await secoes.count()).toBeGreaterThan(3);
@@ -96,7 +96,7 @@ test("estudo de caso: seções no fundo plano e conteúdo em ilhas", async ({ pa
     // Redesign (fase 4): a narrativa fica no fundo plano, em tipografia
     // grande; os cartões dos outros estudos de caso são as ilhas da página.
     const cartoes = page.locator('[data-testid="outros-estudos"] .estudo-proximo');
-    await expect(cartoes).toHaveCount(2);
+    await expect(cartoes).toHaveCount(1);
     await expectIlha(cartoes.first());
     // Nada aninhado: nenhuma ilha dentro de outra.
     expect(await page.locator(".ilha .ilha").count()).toBe(0);

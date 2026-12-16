@@ -392,11 +392,6 @@
   .outros-lista {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
-
-  /* O projeto com captura fica à esquerda, os outros três empilhados à direita. */
-  .outros-lista > li:has(.outro-projeto-evidencia) {
-    grid-row: span 3;
-  }
 }
 
 /* -------------------------------------------- Experiência, competências --- */

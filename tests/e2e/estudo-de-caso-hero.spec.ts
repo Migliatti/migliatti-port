@@ -5,9 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
 // e navegação para os outros estudos de caso.
 
 const casos = [
-  { id: "kepler-lab", titulo: "Kepler Lab", demo: true, evidencia: "evidencia-captura" },
-  { id: "labreserve", titulo: "LabReserve", demo: false, evidencia: "evidencia-ilustracao" },
-  { id: "grimoire", titulo: "Grimoire", demo: false, evidencia: "evidencia-ilustracao" },
+  { id: "labreserve", titulo: "LabReserve", evidencia: "evidencia-ilustracao" },
+  { id: "grimoire", titulo: "Grimoire", evidencia: "evidencia-ilustracao" },
 ] as const;
 
 const idiomas = [
@@ -36,10 +35,7 @@ for (const { lang, outros, voltar } of idiomas) {
         const hero = page.locator(".estudo-hero");
         await expect(hero).toHaveAttribute("data-enter");
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(caso.titulo);
-        await expect(page.getByTestId("link-demo")).toHaveCount(caso.demo ? 1 : 0);
-        if (caso.demo) {
-          await expect(page.getByTestId("link-demo")).toHaveClass(/botao-primario/);
-        }
+        await expect(page.getByTestId("link-demo")).toHaveCount(0);
         await expect(page.getByTestId("link-repositorio")).toHaveClass(/botao-secundario/);
 
         const visual = hero.getByTestId(caso.evidencia);
@@ -89,13 +85,13 @@ for (const { lang, outros, voltar } of idiomas) {
         await alturaMinima(page, "[data-testid='outros-estudos'] a");
       });
 
-      test("fim do caso leva aos outros dois estudos e de volta à home", async ({ page }) => {
+      test("fim do caso leva aos outros estudos e de volta à home", async ({ page }) => {
         await page.goto(caminho);
         const nav = page.getByRole("navigation", { name: outros });
         await expect(nav).toBeVisible();
         const destinos = casos.filter((c) => c.id !== caso.id);
         const links = nav.locator(".estudo-proximo");
-        await expect(links).toHaveCount(2);
+        await expect(links).toHaveCount(casos.length - 1);
         for (const [i, destino] of destinos.entries()) {
           await expect(links.nth(i)).toHaveAttribute("href", `/${lang}/projetos/${destino.id}`);
           await expect(links.nth(i)).toContainText(destino.titulo);
@@ -141,6 +137,6 @@ test.describe("hero do caso sem JavaScript", () => {
     await expect(page.getByTestId("stack").locator("img")).toHaveCount(4);
     await expect(
       page.getByRole("navigation", { name: "More case studies" }).locator(".estudo-proximo"),
-    ).toHaveCount(2);
+    ).toHaveCount(1);
   });
 });

@@ -12,7 +12,7 @@ type Props = {
   secoes: ItemDeSecao[];
   /**
    * Trecho da rota depois do idioma, para o seletor de idioma manter a página
-   * (ex.: `/projetos/kepler-lab`). Na home fica vazio.
+   * (ex.: `/projetos/labreserve`). Na home fica vazio.
    */
   caminho?: string;
   /** Mostra o link de volta para a home (usado no Estudo de caso). */

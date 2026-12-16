@@ -38,15 +38,21 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "vivo");
-      const primeiro = page.getByTestId("projeto-card-kepler-lab");
+      const primeiro = page.getByTestId("projeto-card-labreserve");
       await expect(primeiro).toHaveCSS("position", "sticky");
 
       // Rola até o segundo capítulo cobrir o primeiro: o primeiro fica parado sob a barra.
+      // Com dois capítulos, a fixação dura só até o segundo cobrir o primeiro por
+      // inteiro (o limite da lista), então a rolagem vai até esse ponto.
       const topoDaLista = await capitulos(page).evaluate(
         (n) => n.getBoundingClientRect().top + window.scrollY,
       );
       const fixo = await primeiro.evaluate((n) => parseFloat(getComputedStyle(n).top));
-      await page.evaluate((y) => window.scrollTo(0, y), topoDaLista - fixo + 900);
+      const { altura, vao } = await primeiro.evaluate((n) => ({
+        altura: (n as HTMLElement).offsetHeight,
+        vao: parseFloat(getComputedStyle(n.parentElement!).rowGap) || 0,
+      }));
+      await page.evaluate((y) => window.scrollTo(0, y), topoDaLista - fixo + altura + vao);
       await expect
         .poll(() => primeiro.evaluate((n) => Math.round(n.getBoundingClientRect().top)))
         .toBe(Math.round(fixo));
@@ -68,7 +74,7 @@ for (const path of ["/pt", "/en"]) {
         const el = document.elementFromPoint(720, y + 200);
         return el?.closest("[data-testid^='projeto-card-']")?.getAttribute("data-testid");
       }, fixo);
-      expect(noTopo).toBe("projeto-card-labreserve");
+      expect(noTopo).toBe("projeto-card-grimoire");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
       ).toBe(false);
@@ -78,7 +84,7 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "vivo");
-      const repoDoSegundo = page.getByTestId("projeto-card-labreserve").getByRole("link").first();
+      const repoDoSegundo = page.getByTestId("projeto-card-grimoire").getByRole("link").first();
       await repoDoSegundo.focus();
       await page.keyboard.press("Shift+Tab");
       const focado = page.locator(":focus");
@@ -98,7 +104,7 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
-      await expect(page.getByTestId("projeto-card-kepler-lab")).not.toHaveCSS("position", "sticky");
+      await expect(page.getByTestId("projeto-card-labreserve")).not.toHaveCSS("position", "sticky");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
       ).toBe(false);
@@ -120,10 +126,9 @@ for (const path of ["/pt", "/en"]) {
             return { top: r.top, bottom: r.bottom, posicao: getComputedStyle(el).position };
           }),
         );
-      expect(caixas).toHaveLength(3);
+      expect(caixas).toHaveLength(2);
       for (const c of caixas) expect(c.posicao).not.toBe("sticky");
       expect(caixas[1].top).toBeGreaterThan(caixas[0].bottom);
-      expect(caixas[2].top).toBeGreaterThan(caixas[1].bottom);
     });
   });
 
@@ -134,7 +139,7 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
-      for (const id of ["kepler-lab", "labreserve", "grimoire"]) {
+      for (const id of ["labreserve", "grimoire"]) {
         const capitulo = page.getByTestId(`projeto-card-${id}`);
         await expect(capitulo).toBeVisible();
         await expect(capitulo).not.toHaveCSS("position", "sticky");

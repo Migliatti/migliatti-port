@@ -17,16 +17,14 @@ import {
   type Projeto,
 } from "./index";
 
-const DESTAQUES = ["kepler-lab", "labreserve", "grimoire"];
+const DESTAQUES = ["labreserve", "grimoire"];
 const OUTROS = [
-  "rubicon-archive",
   "n8n-support-triage",
   "relogio-do-lead",
   "ong-maos-que-transformam",
   "qa-playwright-demo",
   "atendimento-sp156-dados",
 ];
-const COM_DEMO = ["kepler-lab", "rubicon-archive"];
 
 function naoVazio(valor: string) {
   expect(valor.trim()).not.toBe("");
@@ -54,7 +52,7 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     naoVazio(home.descricao);
   });
 
-  it("lista os três Projetos em destaque, na ordem", () => {
+  it("lista os dois Projetos em destaque, na ordem", () => {
     expect(listarDestaques(lang).map((p) => p.id)).toEqual(DESTAQUES);
   });
 
@@ -111,12 +109,11 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("só kepler-lab e rubicon-archive têm Demo", () => {
+  it("nenhum projeto tem Demo", () => {
     const comDemo = todosOsProjetos(lang)
       .filter((p) => p.demo !== undefined)
-      .map((p) => p.id)
-      .sort();
-    expect(comDemo).toEqual([...COM_DEMO].sort());
+      .map((p) => p.id);
+    expect(comDemo).toEqual([]);
   });
 
   it("todo projeto sem Demo tem ao menos uma Evidência", () => {
@@ -127,14 +124,9 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("lista 6 Outros projetos, com links de repositório e Demo onde há", () => {
+  it("lista 5 Outros projetos, com links de repositório", () => {
     const outros = listarOutrosProjetos(lang);
-    expect(outros).toHaveLength(6);
-    const rubicon = outros.find((p) => p.id === "rubicon-archive")!;
-    expect(rubicon.demo).toBe("https://rubicon-archive.vercel.app");
-    expect(rubicon.repositorio).toBe(
-      "https://github.com/Migliatti/rubicon-archive",
-    );
+    expect(outros).toHaveLength(5);
     const relogio = outros.find((p) => p.id === "relogio-do-lead")!;
     expect(relogio.repositorio).toBe(
       "https://github.com/Migliatti/relogio-do-lead",
@@ -148,7 +140,7 @@ describe.each(locales)("conteúdo em %s", (lang) => {
   });
 
   it("obtém projeto por identificador e devolve undefined para desconhecido", () => {
-    expect(obterProjeto("kepler-lab", lang)?.tipo).toBe("destaque");
+    expect(obterProjeto("labreserve", lang)?.tipo).toBe("destaque");
     expect(obterProjeto("nao-existe", lang)).toBeUndefined();
   });
 
@@ -245,27 +237,6 @@ describe.each(locales)("SEO da home em %s", (lang) => {
   });
 });
 
-describe.each(locales)("kepler-lab em %s", (lang) => {
-  it("usa JavaScript no Kepler sem retirar TypeScript do LabReserve", () => {
-    const kepler = listarDestaques(lang).find((p) => p.id === "kepler-lab")!;
-    expect(kepler.stack).toContain("JavaScript");
-    expect(kepler.stack).not.toContain("TypeScript");
-    expect(kepler.estudoDeCaso.decisoes.join(" ")).not.toMatch(/TypeScript|tipagem estrita|strict typing/);
-    expect(listarDestaques(lang).find((p) => p.id === "labreserve")!.stack).toContain("TypeScript");
-  });
-
-  it("é Projeto em destaque com Demo, repositório e Estudo de caso completo", () => {
-    const projeto = listarDestaques(lang).find((p) => p.id === "kepler-lab");
-    expect(projeto).toBeDefined();
-    expect(projeto!.demo).toBe("https://kepler-lab-gamma.vercel.app");
-    expect(projeto!.repositorio).toBe("https://github.com/Migliatti/kepler-lab");
-    expect(projeto!.estudoDeCaso.decisoes.length).toBeGreaterThan(0);
-    naoVazio(projeto!.estudoDeCaso.problema);
-    naoVazio(projeto!.estudoDeCaso.resultado);
-    naoVazio(projeto!.estudoDeCaso.aprendizado);
-  });
-});
-
 describe.each(locales)("grimoire em %s", (lang) => {
   const grimoire = () => {
     const projeto = listarDestaques(lang).find((p) => p.id === "grimoire");
@@ -324,6 +295,10 @@ describe.each(locales)("labreserve em %s", (lang) => {
     expect(projeto).toBeDefined();
     return projeto!;
   };
+
+  it("usa TypeScript no LabReserve", () => {
+    expect(labreserve().stack).toContain("TypeScript");
+  });
 
   it("é Projeto em destaque sem Demo, com repositório e Estudo de caso completo", () => {
     const projeto = labreserve();

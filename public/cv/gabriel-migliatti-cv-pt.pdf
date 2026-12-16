@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 4078 >>
+<< /Length 3773 >>
 stream
 BT /F2 20 Tf 45 772.0 Td (Gabriel Migliatti) Tj ET
 BT /F1 11 Tf 45 752.3 Td (Analista de implementa\347\343o e helpdesk, com automa\347\343o e desenvolvimento como diferencial) Tj ET
@@ -39,25 +39,22 @@ BT /F1 10 Tf 65 443.8 Td (comercial.) Tj ET
 BT /F1 10 Tf 55 429.3 Td (\225  Mapeamento de falhas no fluxo de relacionamento com clientes e proposta de melhoria adotada pela) Tj ET
 BT /F1 10 Tf 65 416.8 Td (equipe.) Tj ET
 BT /F2 12 Tf 45 387.8 Td (Projetos em destaque) Tj ET
-BT /F2 10 Tf 45 369.3 Td (Kepler Lab | React, Vite, Three.js, JavaScript) Tj ET
-BT /F1 10 Tf 45 354.8 Td (Experi\352ncia web 3D para explorar a Via L\341ctea, com 22 destinos astron\364micos e conte\372do cient\355fico curado.) Tj ET
-BT /F1 10 Tf 45 340.3 Td (https://github.com/Migliatti/kepler-lab) Tj ET
-BT /F2 10 Tf 45 321.8 Td (LabReserve | TypeScript, React, SQLite) Tj ET
-BT /F1 10 Tf 45 307.3 Td (Sistema web para consultar disponibilidade e reservar laborat\363rios e equipamentos, com testes) Tj ET
-BT /F1 10 Tf 45 294.8 Td (automatizados.) Tj ET
-BT /F1 10 Tf 45 280.3 Td (https://github.com/Migliatti/labreserve) Tj ET
-BT /F2 10 Tf 45 261.8 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
-BT /F1 10 Tf 45 247.3 Td (Cat\341logo open source de skills e workflows reutiliz\341veis para agentes de IA, instal\341vel em Claude Code e) Tj ET
-BT /F1 10 Tf 45 234.8 Td (Codex.) Tj ET
-BT /F1 10 Tf 45 220.3 Td (https://github.com/Migliatti/grimoire) Tj ET
-BT /F2 12 Tf 45 191.3 Td (Compet\352ncias t\351cnicas) Tj ET
-BT /F1 10 Tf 45 176.8 Td (Desenvolvimento: Python, TypeScript, JavaScript, React, Node.js, HTML5, SQL, PostgreSQL, APIs REST, JSON,) Tj ET
-BT /F1 10 Tf 45 164.3 Td (HTTP) Tj ET
-BT /F1 10 Tf 45 149.8 Td (Ferramentas: Git/GitHub, Docker, Linux, Windows, PowerShell, Vercel, Microsoft 365) Tj ET
-BT /F1 10 Tf 45 135.3 Td (Pr\341ticas: Testes automatizados, Documenta\347\343o t\351cnica, Automa\347\343o, Agentes de IA, Diagn\363stico de incidentes) Tj ET
-BT /F2 12 Tf 45 106.3 Td (Forma\347\343o) Tj ET
-BT /F1 10 Tf 45 91.8 Td (Ci\352ncia da Computa\347\343o | Universidade Cruzeiro do Sul \(previs\343o de conclus\343o: Jun/2030\)) Tj ET
-BT /F1 10 Tf 45 77.3 Td (Ingl\352s intermedi\341rio, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): leitura t\351cnica e comunica\347\343o) Tj ET
+BT /F2 10 Tf 45 369.3 Td (LabReserve | TypeScript, React, SQLite) Tj ET
+BT /F1 10 Tf 45 354.8 Td (Sistema web para consultar disponibilidade e reservar laborat\363rios e equipamentos, com testes) Tj ET
+BT /F1 10 Tf 45 342.3 Td (automatizados.) Tj ET
+BT /F1 10 Tf 45 327.8 Td (https://github.com/Migliatti/labreserve) Tj ET
+BT /F2 10 Tf 45 309.3 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
+BT /F1 10 Tf 45 294.8 Td (Cat\341logo open source de skills e workflows reutiliz\341veis para agentes de IA, instal\341vel em Claude Code e) Tj ET
+BT /F1 10 Tf 45 282.3 Td (Codex.) Tj ET
+BT /F1 10 Tf 45 267.8 Td (https://github.com/Migliatti/grimoire) Tj ET
+BT /F2 12 Tf 45 238.8 Td (Compet\352ncias t\351cnicas) Tj ET
+BT /F1 10 Tf 45 224.3 Td (Desenvolvimento: Python, TypeScript, JavaScript, React, Node.js, HTML5, SQL, PostgreSQL, APIs REST, JSON,) Tj ET
+BT /F1 10 Tf 45 211.8 Td (HTTP) Tj ET
+BT /F1 10 Tf 45 197.3 Td (Ferramentas: Git/GitHub, Docker, Linux, Windows, PowerShell, Vercel, Microsoft 365) Tj ET
+BT /F1 10 Tf 45 182.8 Td (Pr\341ticas: Testes automatizados, Documenta\347\343o t\351cnica, Automa\347\343o, Agentes de IA, Diagn\363stico de incidentes) Tj ET
+BT /F2 12 Tf 45 153.8 Td (Forma\347\343o) Tj ET
+BT /F1 10 Tf 45 139.3 Td (Ci\352ncia da Computa\347\343o | Universidade Cruzeiro do Sul \(previs\343o de conclus\343o: Jun/2030\)) Tj ET
+BT /F1 10 Tf 45 124.8 Td (Ingl\352s intermedi\341rio, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): leitura t\351cnica e comunica\347\343o) Tj ET
 endstream
 endobj
 6 0 obj
@@ -74,10 +71,10 @@ xref
 0000000129 00000 n 
 0000000226 00000 n 
 0000000328 00000 n 
-0000004458 00000 n 
-0000004594 00000 n 
+0000004153 00000 n 
+0000004289 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-4675
+4370
 %%EOF

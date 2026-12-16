@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 // volta ao botão.
 const AZUL = "rgb(102, 164, 245)";
 
-for (const path of ["/pt", "/en", "/pt/projetos/kepler-lab"]) {
+for (const path of ["/pt", "/en", "/pt/projetos/labreserve"]) {
   test.describe(`menu hambúrguer ${path}`, () => {
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
