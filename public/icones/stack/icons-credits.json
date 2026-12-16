@@ -117,5 +117,41 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://vitejs.dev/"
+  },
+  {
+    "file": "bun.svg",
+    "icon": "material-icon-theme:bun",
+    "name": "Bun",
+    "kind": "colour",
+    "source": "material-extensions/vscode-material-icon-theme@5.41.0",
+    "author": "Material Extensions",
+    "licence": "MIT",
+    "url": "https://github.com/material-extensions/vscode-material-icon-theme",
+    "trademark": true,
+    "markUrl": "https://bun.sh/"
+  },
+  {
+    "file": "nestjs.svg",
+    "icon": "material-icon-theme:nest",
+    "name": "NestJS",
+    "kind": "colour",
+    "source": "material-extensions/vscode-material-icon-theme@5.41.0",
+    "author": "Material Extensions",
+    "licence": "MIT",
+    "url": "https://github.com/material-extensions/vscode-material-icon-theme",
+    "trademark": true,
+    "markUrl": "https://nestjs.com/"
+  },
+  {
+    "file": "docker.svg",
+    "icon": "material-icon-theme:docker",
+    "name": "Docker",
+    "kind": "colour",
+    "source": "material-extensions/vscode-material-icon-theme@5.41.0",
+    "author": "Material Extensions",
+    "licence": "MIT",
+    "url": "https://github.com/material-extensions/vscode-material-icon-theme",
+    "trademark": true,
+    "markUrl": "https://www.docker.com/"
   }
 ]

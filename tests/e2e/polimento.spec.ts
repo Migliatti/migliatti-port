@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 for (const path of ["/pt", "/en"]) {
   test.describe(`polimento ${path}`, () => {
     test("o estudo de caso não exibe aviso de rascunho", async ({ page }) => {
-      await page.goto(`${path}/projetos/kepler-lab`);
+      await page.goto(`${path}/projetos/labreserve`);
       await expect(page.getByTestId("rascunho")).toHaveCount(0);
     });
 

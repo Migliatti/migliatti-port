@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 // HUD de dados: só dados verificáveis, só na Vitrine (issue #55; fora da barra fixa).
@@ -6,6 +6,13 @@ import { expect, test, type Page } from "@playwright/test";
 const PROJETOS = readdirSync("content/projetos", { withFileTypes: true }).filter(
   (d) => d.isDirectory(),
 ).length;
+const DESTAQUES = readdirSync("content/projetos", { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .filter(
+    (d) =>
+      JSON.parse(readFileSync(`content/projetos/${d.name}/projeto.json`, "utf8")).tipo ===
+      "destaque",
+  ).length;
 
 const homes = [
   { path: "/pt", rotuloProjetos: "projetos", hora: "hora sp" },
@@ -29,7 +36,7 @@ for (const home of homes) {
         await page.goto(home.path);
 
         await expect(dado(page, "build", "projetos")).toHaveText(`[${PROJETOS}]`);
-        await expect(dado(page, "build", "destaques")).toHaveText("[3]");
+        await expect(dado(page, "build", "destaques")).toHaveText(`[${DESTAQUES}]`);
         await expect(dado(page, "build", "stack")).toHaveText(/^\[\d+\]$/);
         await expect(dado(page, "build", "data")).toHaveText(
           /^\[(\d{4}-\d{2}-\d{2}|indisponível|unavailable)\]$/,

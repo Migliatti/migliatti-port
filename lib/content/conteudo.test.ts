@@ -17,16 +17,14 @@ import {
   type Projeto,
 } from "./index";
 
-const DESTAQUES = ["kepler-lab", "labreserve", "grimoire"];
+const DESTAQUES = ["labreserve", "grimoire", "backend-challenge"];
 const OUTROS = [
-  "rubicon-archive",
   "n8n-support-triage",
   "relogio-do-lead",
   "ong-maos-que-transformam",
   "qa-playwright-demo",
   "atendimento-sp156-dados",
 ];
-const COM_DEMO = ["kepler-lab", "rubicon-archive"];
 
 function naoVazio(valor: string) {
   expect(valor.trim()).not.toBe("");
@@ -111,12 +109,11 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("só kepler-lab e rubicon-archive têm Demo", () => {
+  it("nenhum projeto tem Demo", () => {
     const comDemo = todosOsProjetos(lang)
       .filter((p) => p.demo !== undefined)
-      .map((p) => p.id)
-      .sort();
-    expect(comDemo).toEqual([...COM_DEMO].sort());
+      .map((p) => p.id);
+    expect(comDemo).toEqual([]);
   });
 
   it("todo projeto sem Demo tem ao menos uma Evidência", () => {
@@ -127,14 +124,9 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("lista 6 Outros projetos, com links de repositório e Demo onde há", () => {
+  it("lista 5 Outros projetos, com links de repositório", () => {
     const outros = listarOutrosProjetos(lang);
-    expect(outros).toHaveLength(6);
-    const rubicon = outros.find((p) => p.id === "rubicon-archive")!;
-    expect(rubicon.demo).toBe("https://rubicon-archive.vercel.app");
-    expect(rubicon.repositorio).toBe(
-      "https://github.com/Migliatti/rubicon-archive",
-    );
+    expect(outros).toHaveLength(5);
     const relogio = outros.find((p) => p.id === "relogio-do-lead")!;
     expect(relogio.repositorio).toBe(
       "https://github.com/Migliatti/relogio-do-lead",
@@ -148,7 +140,7 @@ describe.each(locales)("conteúdo em %s", (lang) => {
   });
 
   it("obtém projeto por identificador e devolve undefined para desconhecido", () => {
-    expect(obterProjeto("kepler-lab", lang)?.tipo).toBe("destaque");
+    expect(obterProjeto("labreserve", lang)?.tipo).toBe("destaque");
     expect(obterProjeto("nao-existe", lang)).toBeUndefined();
   });
 
@@ -245,27 +237,6 @@ describe.each(locales)("SEO da home em %s", (lang) => {
   });
 });
 
-describe.each(locales)("kepler-lab em %s", (lang) => {
-  it("usa JavaScript no Kepler sem retirar TypeScript do LabReserve", () => {
-    const kepler = listarDestaques(lang).find((p) => p.id === "kepler-lab")!;
-    expect(kepler.stack).toContain("JavaScript");
-    expect(kepler.stack).not.toContain("TypeScript");
-    expect(kepler.estudoDeCaso.decisoes.join(" ")).not.toMatch(/TypeScript|tipagem estrita|strict typing/);
-    expect(listarDestaques(lang).find((p) => p.id === "labreserve")!.stack).toContain("TypeScript");
-  });
-
-  it("é Projeto em destaque com Demo, repositório e Estudo de caso completo", () => {
-    const projeto = listarDestaques(lang).find((p) => p.id === "kepler-lab");
-    expect(projeto).toBeDefined();
-    expect(projeto!.demo).toBe("https://kepler-lab-gamma.vercel.app");
-    expect(projeto!.repositorio).toBe("https://github.com/Migliatti/kepler-lab");
-    expect(projeto!.estudoDeCaso.decisoes.length).toBeGreaterThan(0);
-    naoVazio(projeto!.estudoDeCaso.problema);
-    naoVazio(projeto!.estudoDeCaso.resultado);
-    naoVazio(projeto!.estudoDeCaso.aprendizado);
-  });
-});
-
 describe.each(locales)("grimoire em %s", (lang) => {
   const grimoire = () => {
     const projeto = listarDestaques(lang).find((p) => p.id === "grimoire");
@@ -325,6 +296,10 @@ describe.each(locales)("labreserve em %s", (lang) => {
     return projeto!;
   };
 
+  it("usa TypeScript no LabReserve", () => {
+    expect(labreserve().stack).toContain("TypeScript");
+  });
+
   it("é Projeto em destaque sem Demo, com repositório e Estudo de caso completo", () => {
     const projeto = labreserve();
     expect(projeto.demo).toBeUndefined();
@@ -377,14 +352,67 @@ describe.each(locales)("labreserve em %s", (lang) => {
   });
 });
 
+describe.each(locales)("backend-challenge em %s", (lang) => {
+  const REPOSITORIO = "https://github.com/Migliatti/backend-challenge";
+  const backend = () => {
+    const projeto = listarDestaques(lang).find((p) => p.id === "backend-challenge");
+    expect(projeto).toBeDefined();
+    return projeto!;
+  };
+
+  it("é Projeto em destaque sem Demo, com repositório e Estudo de caso completo", () => {
+    const projeto = backend();
+    expect(projeto.demo).toBeUndefined();
+    expect(projeto.repositorio).toBe(REPOSITORIO);
+    expect(projeto.estudoDeCaso.decisoes.length).toBeGreaterThan(0);
+    naoVazio(projeto.estudoDeCaso.problema);
+    naoVazio(projeto.estudoDeCaso.resultado);
+    naoVazio(projeto.estudoDeCaso.aprendizado);
+  });
+
+  it("lista a stack real do repositório", () => {
+    expect(backend().stack).toEqual(expect.arrayContaining(["TypeScript", "Bun", "NestJS"]));
+  });
+
+  it("diz que foi feito com apoio de IA, como os outros cards de estudo", () => {
+    expect(backend().resumo).toMatch(lang === "pt" ? /apoio de IA/ : /AI assistance/);
+  });
+
+  it("aponta só para o repositório do desafio, sem citar outra origem", () => {
+    const { evidencias, estudoDeCaso } = backend();
+    for (const { url } of evidencias) expect(url.startsWith(REPOSITORIO), url).toBe(true);
+    for (const { url } of estudoDeCaso.usoDeIA.links) expect(url.startsWith(`${REPOSITORIO}/blob/`), url).toBe(true);
+  });
+
+  it("não tem Ilustração nem captura, e não traz números de carga", () => {
+    const { evidencias, estudoDeCaso } = backend();
+    expect(evidencias.map((e) => e.tipo)).not.toContain("ilustracao");
+    expect(evidencias.map((e) => e.tipo)).not.toContain("captura");
+    expect(JSON.stringify(estudoDeCaso)).not.toMatch(/\brps\b|req\/s|\bp95\b|\bp99\b/i);
+  });
+
+  it("tem trechos reais do código e a suíte de concorrência do repositório", () => {
+    const evidencias = backend().evidencias;
+    const codigos = evidencias.filter((e) => e.tipo === "codigo");
+    expect(codigos.length).toBeGreaterThan(0);
+    for (const codigo of codigos) {
+      naoVazio(codigo.trecho ?? "");
+      expect(codigo.url.startsWith(`${REPOSITORIO}/blob/`)).toBe(true);
+    }
+    const testes = evidencias.filter((e) => e.tipo === "testes");
+    expect(testes.length).toBeGreaterThan(0);
+    for (const teste of testes) linkValido(teste.url);
+    expect(evidencias.find((e) => e.tipo === "repositorio")?.url).toBe(REPOSITORIO);
+  });
+});
+
 describe.each(locales)("estatísticas do conteúdo em %s", (lang) => {
-  it("conta projetos, destaques, itens de stack distintos, demos e repositórios", () => {
+  it("conta projetos, destaques, itens de stack distintos e repositórios", () => {
     const projetos = todosOsProjetos(lang);
     expect(estatisticasDoConteudo(lang)).toEqual({
       projetos: DESTAQUES.length + OUTROS.length,
       destaques: DESTAQUES.length,
       tecnologias: new Set(projetos.flatMap((p) => p.stack)).size,
-      comDemo: projetos.filter((p) => p.demo).length,
       comRepositorio: projetos.filter((p) => p.repositorio).length,
     });
   });

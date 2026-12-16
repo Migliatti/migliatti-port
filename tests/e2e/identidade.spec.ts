@@ -111,7 +111,7 @@ for (const path of paths) {
       for (const [nome, seletor] of [
         ["primário", "a.botao-primario"],
         ["secundário", "a.botao-secundario"],
-        ["do cartão", '[data-testid="projeto-card-kepler-lab"] a.botao'],
+        ["do cartão", '[data-testid="projeto-card-labreserve"] a.botao'],
       ] as const) {
         test(`botão ${nome} tem foco visível e contrastado no tema ${tema}`, async ({
           page,
@@ -145,7 +145,7 @@ for (const path of paths) {
       page,
     }) => {
       await page.goto(path);
-      const card = page.getByTestId("projeto-card-kepler-lab");
+      const card = page.getByTestId("projeto-card-labreserve");
       await expect(card.locator(".chip").first()).toBeVisible();
       await expect(card.locator("a.botao").first()).toBeVisible();
       await expect(
@@ -176,7 +176,7 @@ for (const path of paths) {
   });
 }
 
-for (const path of ["/pt/projetos/kepler-lab", "/en/projetos/kepler-lab"]) {
+for (const path of ["/pt/projetos/labreserve", "/en/projetos/labreserve"]) {
   test(`estudo de caso usa o tema escuro grafite ${path}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(path);
@@ -196,7 +196,7 @@ for (const path of ["/pt/projetos/kepler-lab", "/en/projetos/kepler-lab"]) {
 test("estudo de caso usa a fonte de títulos e chips na stack", async ({
   page,
 }) => {
-  await page.goto("/pt/projetos/kepler-lab");
+  await page.goto("/pt/projetos/labreserve");
   const h1 = await page
     .locator("h1")
     .first()
@@ -358,7 +358,7 @@ for (const path of paths) {
 }
 
 test.describe("taste-skill (ADR 0008)", () => {
-  for (const path of ["/pt", "/en/projetos/kepler-lab"]) {
+  for (const path of ["/pt", "/en/projetos/labreserve"]) {
     test(`declara tipo de página, raio e botões ${path}`, async ({ page }) => {
       await page.goto(path);
       const html = page.locator("html");
@@ -372,7 +372,7 @@ test.describe("taste-skill (ADR 0008)", () => {
 
   test("títulos em peso 400 com espaçamento -0.03em", async ({ page }) => {
     await page.goto("/pt");
-    for (const seletor of ["h1", ".secao-titulo", '[data-testid="projeto-card-kepler-lab"] h3']) {
+    for (const seletor of ["h1", ".secao-titulo", '[data-testid="projeto-card-labreserve"] h3']) {
       const r = await page.locator(seletor).first().evaluate((n) => {
         const css = getComputedStyle(n);
         return { peso: css.fontWeight, espaco: parseFloat(css.letterSpacing) / parseFloat(css.fontSize) };

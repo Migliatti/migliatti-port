@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// ADR 0005, P2: o azul é acento da UI (foco, hover de link, "Ver demo" e item
+// ADR 0005, P2: o azul é acento da UI (foco, hover de link e item
 // ativo da barra); texto corrido segue neutro. ADR 0008: o azul passa a marcar
 // a ação primária e a pílula neutra vira o estilo secundário.
 const AZUL = "rgb(102, 164, 245)";
@@ -8,18 +8,10 @@ const SOBRE_AZUL = "rgb(23, 23, 23)";
 
 for (const path of ["/pt", "/en"]) {
   test.describe(`azul na UI ${path}`, () => {
-    test("o link do demo é azul, com sublinhado azul", async ({ page }) => {
-      await page.goto(path);
-      const demo = page.locator("a.link-demo").first();
-      await expect(demo).toBeVisible();
-      await expect(demo).toHaveCSS("color", AZUL);
-      await expect(demo).toHaveCSS("text-decoration-color", AZUL);
-    });
-
     test("o sublinhado dos links vira azul no hover", async ({ page }) => {
       await page.goto(path);
       const link = page
-        .locator('[data-projeto="rubicon-archive"]')
+        .locator('[data-projeto="relogio-do-lead"]')
         .getByRole("link", { name: /Reposit|Repository/ });
       await link.scrollIntoViewIfNeeded();
       await expect(link).not.toHaveCSS("text-decoration-color", AZUL);

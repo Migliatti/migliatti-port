@@ -13,11 +13,11 @@ A frase que diz quem Gabriel é profissionalmente: "Analista de implementação 
 _Avoid_: Slogan, bio
 
 **Projeto em destaque**:
-Projeto com página própria de estudo de caso. São três: `kepler-lab`, `labreserve` e `grimoire`.
+Projeto com página própria de estudo de caso. São três: `labreserve`, `grimoire` e `backend-challenge`.
 _Avoid_: Projeto principal, featured
 
 **Outro projeto**:
-Projeto listado com uma linha e link, sem estudo de caso: `rubicon-archive`, `relogio-do-lead` (automação em n8n, pouco desenvolvida) e o site da ONG "Mãos que Transformam".
+Projeto listado com uma linha e link, sem estudo de caso: `relogio-do-lead` (automação em n8n, pouco desenvolvida) e o site da ONG "Mãos que Transformam".
 _Avoid_: Projeto secundário
 
 **Estudo de caso**:
@@ -25,7 +25,7 @@ Página de um projeto em destaque que conta o problema, as decisões, a stack, o
 _Avoid_: Detalhe do projeto, case
 
 **Demo**:
-Versão do projeto publicada online e navegável. Só `kepler-lab` e `rubicon-archive` têm.
+Versão do projeto publicada online e navegável. Nenhum projeto tem hoje.
 _Avoid_: Preview, deploy
 
 **Evidência**:

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const [lang, rotulo] of [["pt", "Voltar ao topo"], ["en", "Back to top"]]) {
-  for (const caminho of [`/${lang}`, `/${lang}/projetos/kepler-lab`]) {
+  for (const caminho of [`/${lang}`, `/${lang}/projetos/labreserve`]) {
     test(`rodapé identifica o autor e volta ao topo em ${caminho}`, async ({ page }) => {
       await page.goto(caminho);
       const rodape = page.getByRole("contentinfo");

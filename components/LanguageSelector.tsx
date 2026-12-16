@@ -3,7 +3,7 @@ import { getDictionary, locales, type Locale } from "@/lib/dictionary";
 
 type Props = {
   current: Locale;
-  /** Trecho da rota depois do idioma (ex.: `/projetos/kepler-lab`). */
+  /** Trecho da rota depois do idioma (ex.: `/projetos/labreserve`). */
   caminho?: string;
 };
 

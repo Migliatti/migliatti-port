@@ -46,7 +46,7 @@ for (const home of homes) {
         // Cada Projeto em destaque é um capítulo (pinned-chapters, ADR 0008):
         // ilha elevada com contagem e Evidência visual, todos com a mesma
         // largura, um depois do outro na ordem do conteúdo.
-        const cartao = page.getByTestId("projeto-card-kepler-lab");
+        const cartao = page.getByTestId("projeto-card-labreserve");
         await expect(cartao).toBeVisible();
         expect(
           await cartao.evaluate((n) => getComputedStyle(n).borderLeftWidth),
@@ -58,9 +58,9 @@ for (const home of homes) {
         expect(
           await capitulos.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
         ).toEqual([
-          "projeto-card-kepler-lab",
           "projeto-card-labreserve",
           "projeto-card-grimoire",
+          "projeto-card-backend-challenge",
         ]);
         const larguras = await capitulos.evaluateAll((els) =>
           els.map((el) => Math.round(el.getBoundingClientRect().width)),

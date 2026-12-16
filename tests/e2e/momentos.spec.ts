@@ -5,14 +5,13 @@ import { expect, test, type Page } from "@playwright/test";
 // Projetos em destaque e counter-rolls em "Em números". Os valores esperados
 // são contados direto de content/, como o build faz.
 
-type ProjetoJson = { tipo: string; demo?: string; repositorio?: string; stack: string[] };
+type ProjetoJson = { tipo: string; repositorio?: string; stack: string[] };
 const projetos: ProjetoJson[] = readdirSync("content/projetos", { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => JSON.parse(readFileSync(`content/projetos/${d.name}/projeto.json`, "utf8")));
 const ESPERADO: Record<string, string> = {
   estudos: String(projetos.filter((p) => p.tipo === "destaque").length),
   tecnologias: String(new Set(projetos.flatMap((p) => p.stack)).size),
-  demos: String(projetos.filter((p) => p.demo).length),
 };
 
 const capitulos = (page: Page) => page.getByTestId("capitulos");
@@ -38,15 +37,21 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "vivo");
-      const primeiro = page.getByTestId("projeto-card-kepler-lab");
+      const primeiro = page.getByTestId("projeto-card-labreserve");
       await expect(primeiro).toHaveCSS("position", "sticky");
 
       // Rola até o segundo capítulo cobrir o primeiro: o primeiro fica parado sob a barra.
+      // Com dois capítulos, a fixação dura só até o segundo cobrir o primeiro por
+      // inteiro (o limite da lista), então a rolagem vai até esse ponto.
       const topoDaLista = await capitulos(page).evaluate(
         (n) => n.getBoundingClientRect().top + window.scrollY,
       );
       const fixo = await primeiro.evaluate((n) => parseFloat(getComputedStyle(n).top));
-      await page.evaluate((y) => window.scrollTo(0, y), topoDaLista - fixo + 900);
+      const { altura, vao } = await primeiro.evaluate((n) => ({
+        altura: (n as HTMLElement).offsetHeight,
+        vao: parseFloat(getComputedStyle(n.parentElement!).rowGap) || 0,
+      }));
+      await page.evaluate((y) => window.scrollTo(0, y), topoDaLista - fixo + altura + vao);
       await expect
         .poll(() => primeiro.evaluate((n) => Math.round(n.getBoundingClientRect().top)))
         .toBe(Math.round(fixo));
@@ -68,7 +73,7 @@ for (const path of ["/pt", "/en"]) {
         const el = document.elementFromPoint(720, y + 200);
         return el?.closest("[data-testid^='projeto-card-']")?.getAttribute("data-testid");
       }, fixo);
-      expect(noTopo).toBe("projeto-card-labreserve");
+      expect(noTopo).toBe("projeto-card-grimoire");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
       ).toBe(false);
@@ -78,7 +83,7 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "vivo");
-      const repoDoSegundo = page.getByTestId("projeto-card-labreserve").getByRole("link").first();
+      const repoDoSegundo = page.getByTestId("projeto-card-grimoire").getByRole("link").first();
       await repoDoSegundo.focus();
       await page.keyboard.press("Shift+Tab");
       const focado = page.locator(":focus");
@@ -98,7 +103,7 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
-      await expect(page.getByTestId("projeto-card-kepler-lab")).not.toHaveCSS("position", "sticky");
+      await expect(page.getByTestId("projeto-card-labreserve")).not.toHaveCSS("position", "sticky");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
       ).toBe(false);
@@ -134,11 +139,14 @@ for (const path of ["/pt", "/en"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(path);
       await expect(capitulos(page)).toHaveAttribute("data-capitulos", "parado");
-      for (const id of ["kepler-lab", "labreserve", "grimoire"]) {
+      for (const id of ["labreserve", "grimoire", "backend-challenge"]) {
         const capitulo = page.getByTestId(`projeto-card-${id}`);
         await expect(capitulo).toBeVisible();
         await expect(capitulo).not.toHaveCSS("position", "sticky");
-        await expect(capitulo.locator('[data-slot="evidencia"] figure')).toHaveCount(1);
+        // Sem Evidência visual própria, o capítulo não tem figura: o código fica no estudo.
+        if (id !== "backend-challenge") {
+          await expect(capitulo.locator('[data-slot="evidencia"] figure')).toHaveCount(1);
+        }
         await expect(capitulo.locator(`a[href$="/projetos/${id}"]`)).toBeVisible();
       }
     });
@@ -149,6 +157,7 @@ for (const path of ["/pt", "/en"]) {
       await page.goto(path);
       const secao = page.getByTestId("numeros");
       await expect(secao).toHaveAttribute("data-moment", "counter-rolls");
+      await expect(secao.locator("[data-numero]")).toHaveCount(2);
       const contador = secao.locator('[data-numero="tecnologias"] .contador');
       await expect(contador).toHaveAttribute("data-estado", "pronto");
       // Antes de entrar na tela já mostra o valor final, nunca zeros.

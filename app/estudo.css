@@ -338,8 +338,28 @@
 /* Stack: ícone real da tecnologia num ladrilho claro, nome ao lado. */
 .estudo-stack {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+}
+
+/* Duas colunas só quando cabe o nome ao lado do ícone; o último ímpar ocupa a linha. */
+@media (min-width: 30rem) {
+  .estudo-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .estudo-stack > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Quatro colunas cabem todas as stacks dos estudos (até quatro tecnologias). */
+@media (min-width: 48rem) {
+  .estudo-stack {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .estudo-stack > li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
 
 .estudo-stack > li {

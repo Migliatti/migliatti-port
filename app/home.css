@@ -329,7 +329,7 @@
 
 @media (min-width: 48rem) {
   .numeros-lista {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }
 }
@@ -392,10 +392,9 @@
   .outros-lista {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
-
-  /* O projeto com captura fica à esquerda, os outros três empilhados à direita. */
-  .outros-lista > li:has(.outro-projeto-evidencia) {
-    grid-row: span 3;
+  /* Com número ímpar de cartões, o último ocupa as duas colunas e não fica sozinho. */
+  .outros-lista > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
