@@ -21,7 +21,6 @@ const DESTAQUES = ["labreserve", "grimoire", "backend-challenge"];
 const OUTROS = [
   "n8n-support-triage",
   "relogio-do-lead",
-  "ong-maos-que-transformam",
   "qa-playwright-demo",
   "atendimento-sp156-dados",
 ];
@@ -124,9 +123,9 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("lista 5 Outros projetos, com links de repositório", () => {
+  it("lista 4 Outros projetos, com links de repositório", () => {
     const outros = listarOutrosProjetos(lang);
-    expect(outros).toHaveLength(5);
+    expect(outros).toHaveLength(4);
     const relogio = outros.find((p) => p.id === "relogio-do-lead")!;
     expect(relogio.repositorio).toBe(
       "https://github.com/Migliatti/relogio-do-lead",

@@ -41,11 +41,11 @@ for (const home of homes) {
       );
     });
 
-    test("lista os 5 Outros projetos com links, sem Demo", async ({ page }) => {
+    test("lista os 4 Outros projetos com links, sem Demo", async ({ page }) => {
       await page.goto(home.path);
 
       const itens = page.getByTestId("outro-projeto");
-      await expect(itens).toHaveCount(5);
+      await expect(itens).toHaveCount(4);
 
       await expect(page.locator('[data-projeto="sciencily"]')).toHaveCount(0);
       await expect(page.getByTestId("em-desenvolvimento")).toHaveCount(0);
@@ -53,7 +53,6 @@ for (const home of homes) {
       for (const id of [
         "n8n-support-triage",
         "relogio-do-lead",
-        "ong-maos-que-transformam",
         "qa-playwright-demo",
         "atendimento-sp156-dados",
       ]) {
