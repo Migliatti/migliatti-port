@@ -10,7 +10,7 @@
       "Gate de validação com typecheck, lint, build, testes e E2E antes de declarar algo pronto."
     ],
     "resultado": "Sistema local com consulta de disponibilidade, reservas com detecção de conflito de horário, filtros, cancelamento e histórico de eventos.",
-    "aprendizado": "Aprendi a usar testes, plano e revisão para manter o controle sobre código produzido com agentes de IA.",
+    "aprendizado": "Usei testes, plano e revisões feitas por agentes para controlar o código produzido com IA.",
     "usoDeIA": {
       "texto": "Construído com agentes de IA. O CLAUDE.md fixa a arquitetura, as regras de negócio que precisam continuar valendo, o trabalho test-first e o gate completo (typecheck, lint, build, testes e E2E). O AGENT_ISSUES.md é o quadro persistente de handoff entre sessões. A entrega da interface passou por uma autoauditoria e por duas revisões independentes e cegas, em paralelo, registradas em docs/verification/; foi aprovada na sexta rodada.",
       "links": [

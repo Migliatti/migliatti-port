@@ -10,7 +10,7 @@
       "Validation gate with typecheck, lint, build, tests and E2E before calling anything done."
     ],
     "resultado": "Local system with availability search, bookings with schedule conflict detection, filters, cancellation and event history.",
-    "aprendizado": "I learned to use tests, planning and review to stay in control of code written with AI agents.",
+    "aprendizado": "I used tests, a plan and agent-run reviews to control the code produced with AI.",
     "usoDeIA": {
       "texto": "Built with AI agents. CLAUDE.md pins down the architecture, the business rules that must stay true, test-first work and the full gate (typecheck, lint, build, tests and E2E). AGENT_ISSUES.md is the persistent handoff board between sessions. The UI delivery went through a self-audit and two independent, blind reviews run in parallel, recorded under docs/verification/; it was approved in the sixth round.",
       "links": [
