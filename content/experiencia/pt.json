@@ -5,7 +5,7 @@
     "periodo": "Jun/2025 – Atual",
     "atividades": [
       "Suporte técnico e diagnóstico de incidentes em Windows, Microsoft 365, acesso remoto, redes e softwares corporativos.",
-      "Automação e padronização de rotinas administrativas com PowerShell, documentação técnica e procedimentos reutilizáveis.",
+      "Scripts PowerShell escritos por IA para rotinas administrativas; documentação técnica e procedimentos reutilizáveis.",
       "Análise de logs e falhas recorrentes: eventos do Windows, autenticação, e-mail corporativo e integrações de software.",
       "Mapeamento de equipamentos, licenças e ativos de TI, com base de controle em Excel e identificação de ferramentas subutilizadas."
     ]
