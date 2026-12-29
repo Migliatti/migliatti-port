@@ -1,7 +1,7 @@
 // Ícones reais das tecnologias da stack, em cor, servidos de `public/icones/stack/`.
 //
 // Os arquivos vieram de `scripts/icons.mjs` da taste-skill (conjunto `logos`,
-// gilbarbara/logos, CC0; créditos em `public/icones/stack/icons-credits.json`).
+// gilbarbara/logos, CC0; os de n8n e Node.js, da API do Iconify; créditos em `public/icones/stack/icons-credits.json`).
 // Nada é buscado em runtime: a página só aponta para o arquivo local. Uma
 // tecnologia sem ícone aqui aparece só com o nome; nunca um desenho feito à mão.
 
@@ -27,6 +27,8 @@ const ICONES: Record<string, IconeDaStack> = {
   Bun: { src: "/icones/stack/bun.svg", largura: 40, altura: 40 },
   NestJS: { src: "/icones/stack/nestjs.svg", largura: 40, altura: 40 },
   "Docker Compose": { src: "/icones/stack/docker.svg", largura: 40, altura: 40 },
+  "Node.js": { src: "/icones/stack/nodejs-icon.svg", largura: 36, altura: 40 },
+  n8n: { src: "/icones/stack/n8n-icon.svg", largura: 40, altura: 21, forma: "paisagem" },
   SQLite: { src: "/icones/stack/sqlite.svg", largura: 40, altura: 18, forma: "larga" },
   Python: { src: "/icones/stack/python.svg", largura: 40, altura: 40 },
   Markdown: { src: "/icones/stack/md.svg", largura: 40, altura: 40 },

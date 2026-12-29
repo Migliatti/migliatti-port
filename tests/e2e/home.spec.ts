@@ -8,6 +8,9 @@ const homes = [
       "Gabriel Migliatti | Automação de processos com IA, com base em suporte e implantação de TI",
     posicionamento:
       "Automação de processos com IA, com base em suporte e implantação de TI",
+    busca: "Busco estágio ou vaga júnior em automação e operações com IA. Remoto ou híbrido em São Paulo.",
+    missao: "A máquina repete. Eu confiro.",
+    semIA: "Esta versão usa regras simples, sem IA.",
     selectorLabel: "Idioma",
     current: "PT",
     repositorio: "Repositório",
@@ -21,6 +24,9 @@ const homes = [
       "Gabriel Migliatti | Process automation with AI, built on IT support and implementation work",
     posicionamento:
       "Process automation with AI, built on IT support and implementation work",
+    busca: "Looking for an internship or junior role in automation and AI operations. Remote or hybrid in São Paulo.",
+    missao: "The machine repeats. I check.",
+    semIA: "This version uses simple rules, no AI.",
     selectorLabel: "Language",
     current: "EN",
     repositorio: "Repository",
@@ -39,6 +45,17 @@ for (const home of homes) {
       await expect(page.getByTestId("posicionamento")).toHaveText(
         home.posicionamento,
       );
+      await expect(page.getByTestId("busca-da-hero")).toHaveText(home.busca);
+      await expect(page.locator(".hero-missao")).toHaveText(home.missao);
+    });
+
+    test("a triagem avisa que não usa IA e leva ao Estudo de caso", async ({ page }) => {
+      await page.goto(home.path);
+      const triagem = page.getByTestId("triagem");
+      await expect(triagem).toContainText(home.semIA);
+      await triagem.locator(`a[href="${home.path}/projetos/n8n-support-triage"]`).click();
+      await expect(page).toHaveURL(`${home.path}/projetos/n8n-support-triage`);
+      await expect(page.locator(".estudo-hero")).toContainText(home.semIA);
     });
 
     test("lista a triagem e os 3 Outros projetos com links, sem Demo", async ({ page }) => {
@@ -52,7 +69,7 @@ for (const home of homes) {
 
       for (const id of [
         "n8n-support-triage",
-        "relogio-do-lead",
+        "labreserve",
         "qa-playwright-demo",
         "atendimento-sp156-dados",
       ]) {
@@ -69,8 +86,8 @@ for (const home of homes) {
       expect(resposta?.status()).toBe(404);
     });
 
-    test("Outro projeto não tem página de Estudo de caso (404)", async ({ page }) => {
-      const resposta = await page.goto(`${home.path}/projetos/relogio-do-lead`);
+    test("Outro projeto sem Estudo de caso não tem página (404)", async ({ page }) => {
+      const resposta = await page.goto(`${home.path}/projetos/qa-playwright-demo`);
       expect(resposta?.status()).toBe(404);
     });
 

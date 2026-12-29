@@ -153,5 +153,29 @@
     "url": "https://github.com/material-extensions/vscode-material-icon-theme",
     "trademark": true,
     "markUrl": "https://www.docker.com/"
+  },
+  {
+    "file": "n8n-icon.svg",
+    "icon": "logos:n8n-icon",
+    "name": "n8n",
+    "kind": "colour",
+    "source": "gilbarbara/logos (api.iconify.design)",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://n8n.io/"
+  },
+  {
+    "file": "nodejs-icon.svg",
+    "icon": "logos:nodejs-icon",
+    "name": "Node.js",
+    "kind": "colour",
+    "source": "gilbarbara/logos (api.iconify.design)",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://nodejs.org/"
   }
 ]

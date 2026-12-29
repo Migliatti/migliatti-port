@@ -1,6 +1,6 @@
 {
-  "ordem": 5,
-  "tipo": "outro",
+  "ordem": 1,
+  "tipo": "destaque",
   "estado": "concluido",
   "stack": [
     "JavaScript",
@@ -15,6 +15,33 @@
         "pt": "Workflow, README e licença MIT no GitHub",
         "en": "Workflow, README and MIT license on GitHub"
       }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/triage.js#L27-L36",
+      "trecho": "// Category: first matching rule wins, order matters.\nconst rules = [\n  { category: 'access', words: ['senha', 'password', 'login', 'acesso', 'access', 'bloquead', 'locked', 'mfa'] },\n  { category: 'network', words: ['wi-fi', 'wifi', 'rede', 'network', 'vpn', 'internet', 'lento', 'slow'] },\n  { category: 'email', words: ['e-mail', 'email', 'outlook', 'teams', 'calendar', 'agenda'] },\n  { category: 'hardware', words: ['impressora', 'printer', 'monitor', 'teclado', 'mouse', 'bateria', 'battery', 'tela quebrada', 'não liga', 'does not turn on'] },\n  { category: 'software', words: ['instalar', 'install', 'erro', 'error', 'travando', 'crash', 'atualiza', 'update', 'licença', 'license'] },\n];\nconst matched = rules.find((rule) => has(rule.words));\nconst category = matched ? matched.category : 'other';",
+      "legenda": {
+        "pt": "Regra do assunto: vale a primeira lista que tiver uma palavra do chamado",
+        "en": "Subject rule: the first list that has a word from the ticket wins"
+      }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/triage.js#L38-L46",
+      "trecho": "// Priority: impact words raise it. Everything else is normal.\nlet priority = 'normal';\nif (has(['todos', 'everyone', 'toda a equipe', 'whole team', 'fora do ar', 'down', 'parado', 'outage'])) {\n  priority = 'critical';\n} else if (has(['urgente', 'urgent', 'hoje', 'today', 'reunião', 'meeting', 'prazo', 'deadline', 'não consigo trabalhar', 'cannot work'])) {\n  priority = 'high';\n}\n\nconst slaHours = { critical: 1, high: 4, normal: 24 }[priority];",
+      "legenda": {
+        "pt": "Regra da urgência e do prazo: palavras de impacto sobem a prioridade",
+        "en": "Urgency and deadline rule: impact words raise the priority"
+      }
+    },
+    {
+      "tipo": "testes",
+      "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/tests/triage.test.mjs",
+      "legenda": {
+        "pt": "Saída real do teste, que roda o código exato do workflow.json contra 5 chamados de exemplo e confere as conexões. Executado em 29/12/2026 no commit ee1fb7c, Node 24.21.0.",
+        "en": "Real output of the test, which runs the exact code in workflow.json against 5 sample tickets and checks the connections. Run on 2026-12-29 at commit ee1fb7c, Node 24.21.0."
+      },
+      "saida": "$ node tests/triage.test.mjs\nok   critical outage\nok   high access\nok   normal software\nok   other\nok   invalid\nok   connections"
     }
   ]
 }

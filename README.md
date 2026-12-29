@@ -29,11 +29,11 @@ content/home/{pt,en}.json            nome, Posicionamento, título e descrição
 content/experiencia/{pt,en}.json     Experiência profissional
 content/competencias/{pt,en}.json    competências agrupadas
 content/projetos/<id>/projeto.json   tipo, estado, stack, repositório, Demo, Evidências
-content/projetos/<id>/{pt,en}.json   título, resumo e Estudo de caso (só destaques)
+content/projetos/<id>/{pt,en}.json   título, resumo, prova e Estudo de caso (obrigatórios em destaque)
 ```
 
 As páginas leem tudo pelo módulo `lib/content` (`listarDestaques`,
-`listarOutrosProjetos`, `obterProjeto`, `obterTextosHome`...), nunca pelo
+`listarOutrosProjetos`, `listarEstudosDeCaso`, `obterProjeto`, `obterTextosHome`...), nunca pelo
 sistema de arquivos. O módulo valida o conteúdo inteiro e `npm run build`
 falha listando o que estiver faltando (idioma ausente, campo ou link vazio,
-Estudo de caso fora de um destaque, projeto sem Demo e sem Evidência).
+destaque sem Estudo de caso, projeto sem Demo e sem Evidência).

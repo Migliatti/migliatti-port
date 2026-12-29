@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { locales } from "../dictionary";
 import {
   listarDestaques,
+  listarEstudosDeCaso,
   listarOutrosProjetos,
   obterCompetencias,
   obterExperiencia,
@@ -16,10 +17,9 @@ import {
   type Projeto,
 } from "./index";
 
-const DESTAQUES = ["backend-challenge", "grimoire", "labreserve"];
+const DESTAQUES = ["n8n-support-triage", "relogio-do-lead", "grimoire", "backend-challenge"];
 const OUTROS = [
-  "n8n-support-triage",
-  "relogio-do-lead",
+  "labreserve",
   "qa-playwright-demo",
   "atendimento-sp156-dados",
 ];
@@ -50,7 +50,7 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     naoVazio(home.descricao);
   });
 
-  it("lista os três Projetos em destaque, na ordem", () => {
+  it("lista os Projetos em destaque, na ordem", () => {
     expect(listarDestaques(lang).map((p) => p.id)).toEqual(DESTAQUES);
   });
 
@@ -80,22 +80,21 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("só os Projetos em destaque têm Estudo de caso, e completo", () => {
-    for (const projeto of listarDestaques(lang)) {
+  it("os destaques e o LabReserve têm Estudo de caso, e completo", () => {
+    expect(listarEstudosDeCaso(lang).map((p) => p.id)).toEqual([...DESTAQUES, "labreserve"]);
+    for (const projeto of listarEstudosDeCaso(lang)) {
       const estudo = projeto.estudoDeCaso;
+      Object.values(projeto.prova).forEach(naoVazio);
       naoVazio(estudo.problema);
       naoVazio(estudo.resultado);
       naoVazio(estudo.aprendizado);
       expect(estudo.decisoes.length).toBeGreaterThan(0);
       estudo.decisoes.forEach(naoVazio);
     }
-    for (const projeto of listarOutrosProjetos(lang)) {
-      expect(projeto).not.toHaveProperty("estudoDeCaso");
-    }
   });
 
   it("todo Estudo de caso diz como a IA foi usada, com links para arquivos do próprio repositório", () => {
-    for (const projeto of listarDestaques(lang)) {
+    for (const projeto of listarEstudosDeCaso(lang)) {
       const { texto, links } = projeto.estudoDeCaso.usoDeIA;
       naoVazio(texto);
       expect(links.length, projeto.id).toBeGreaterThan(0);
@@ -122,15 +121,21 @@ describe.each(locales)("conteúdo em %s", (lang) => {
     }
   });
 
-  it("lista 4 Outros projetos, com links de repositório", () => {
-    const outros = listarOutrosProjetos(lang);
-    expect(outros).toHaveLength(4);
-    const relogio = outros.find((p) => p.id === "relogio-do-lead")!;
-    expect(relogio.repositorio).toBe(
-      "https://github.com/Migliatti/relogio-do-lead",
+  it("a Triagem diz que classifica por regras simples, sem IA", () => {
+    const { resumo } = obterProjeto("n8n-support-triage", lang)!;
+    expect(resumo).toContain(
+      lang === "pt" ? "Esta versão usa regras simples, sem IA." : "This version uses simple rules, no AI.",
     );
-    expect(relogio.demo).toBeUndefined();
-    expect(relogio.stack).toContain("n8n");
+    expect(resumo).toMatch(lang === "pt" ? /palavras-chave.*apoio de IA/ : /keywords.*AI assistance/);
+  });
+
+  it("o Relógio do Lead traz a mediana de 44 s, dita como simulação", () => {
+    const { prova, resumo, estudoDeCaso, evidencias } = obterProjeto("relogio-do-lead", lang)!;
+    expect([prova?.de, prova?.para]).toEqual(["6", "44"]);
+    for (const texto of [prova?.deRotulo, prova?.texto, resumo, estudoDeCaso?.resultado]) {
+      expect(texto).toMatch(/simula/i);
+    }
+    expect(evidencias.find((e) => e.tipo === "testes")?.saida).toContain("mediana: 44s");
   });
 
   it("o projeto removido não existe mais", () => {
@@ -138,7 +143,7 @@ describe.each(locales)("conteúdo em %s", (lang) => {
   });
 
   it("obtém projeto por identificador e devolve undefined para desconhecido", () => {
-    expect(obterProjeto("labreserve", lang)?.tipo).toBe("destaque");
+    expect(obterProjeto("labreserve", lang)?.tipo).toBe("outro");
     expect(obterProjeto("nao-existe", lang)).toBeUndefined();
   });
 
@@ -208,9 +213,9 @@ it("todo projeto existe em português e em inglês, com os mesmos dados comuns",
   }
 });
 
-it("o bloco de IA de cada Projeto em destaque aponta para os mesmos arquivos em PT e EN", () => {
-  for (const projetoPt of listarDestaques("pt")) {
-    const projetoEn = listarDestaques("en").find((p) => p.id === projetoPt.id)!;
+it("o bloco de IA de cada Estudo de caso aponta para os mesmos arquivos em PT e EN", () => {
+  for (const projetoPt of listarEstudosDeCaso("pt")) {
+    const projetoEn = listarEstudosDeCaso("en").find((p) => p.id === projetoPt.id)!;
     expect(projetoEn.estudoDeCaso.usoDeIA.links.map((l) => l.url)).toEqual(
       projetoPt.estudoDeCaso.usoDeIA.links.map((l) => l.url),
     );
@@ -284,7 +289,7 @@ describe.each(locales)("grimoire em %s", (lang) => {
 describe.each(locales)("labreserve em %s", (lang) => {
   const REPOSITORIO = "https://github.com/Migliatti/labreserve";
   const labreserve = () => {
-    const projeto = listarDestaques(lang).find((p) => p.id === "labreserve");
+    const projeto = listarEstudosDeCaso(lang).find((p) => p.id === "labreserve");
     expect(projeto).toBeDefined();
     return projeto!;
   };
@@ -293,7 +298,7 @@ describe.each(locales)("labreserve em %s", (lang) => {
     expect(labreserve().stack).toContain("TypeScript");
   });
 
-  it("é Projeto em destaque sem Demo, com repositório e Estudo de caso completo", () => {
+  it("é Outro projeto sem Demo, com repositório e Estudo de caso completo", () => {
     const projeto = labreserve();
     expect(projeto.demo).toBeUndefined();
     expect(projeto.repositorio).toBe(REPOSITORIO);

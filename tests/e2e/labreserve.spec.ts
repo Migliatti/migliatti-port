@@ -25,9 +25,9 @@ const idiomas = [
 
 for (const { lang, outraLang, problema, evidencias, ilustracao, verNoRepositorio, outro } of idiomas) {
   test.describe(`labreserve /${lang}`, () => {
-    test("card na home leva ao Estudo de caso e não tem Demo", async ({ page }) => {
+    test("item em Outros projetos leva ao Estudo de caso e não tem Demo", async ({ page }) => {
       await page.goto(`/${lang}`);
-      const card = page.getByTestId("projeto-card-labreserve");
+      const card = page.locator('[data-testid="outro-projeto"][data-projeto="labreserve"]');
       await expect(card).toContainText("LabReserve");
       await expect(card.getByTestId("rascunho")).toHaveCount(0);
       await expect(page.getByTestId("rascunho")).toHaveCount(0);
@@ -39,10 +39,7 @@ for (const { lang, outraLang, problema, evidencias, ilustracao, verNoRepositorio
         "https://github.com/Migliatti/labreserve",
       );
 
-      // O capítulo do meio fica sob o seguinte enquanto os capítulos estão
-      // fixados (pinned-chapters, ADR 0008): segue o link pelo teclado.
-      await card.locator(`a[href="/${lang}/projetos/labreserve"]`).focus();
-      await page.keyboard.press("Enter");
+      await card.locator(`a[href="/${lang}/projetos/labreserve"]`).click();
       await expect(page).toHaveURL(`/${lang}/projetos/labreserve`);
     });
 

@@ -1,4 +1,45 @@
 {
   "titulo": "Relógio do Lead",
-  "resumo": "Responde quem pede informação em portais de imóveis e mede quanto tempo a resposta levou. Protótipo em n8n, validado com dados de exemplo."
+  "resumo": "Responde quem pede informação em portais de imóveis e mede quanto tempo a resposta levou. Protótipo em n8n, feito com apoio de IA e validado só em simulação, com dados de exemplo.",
+  "prova": {
+    "de": "6",
+    "deRotulo": "contatos de exemplo, em simulação",
+    "para": "44",
+    "paraRotulo": "segundos de mediana até a resposta automática",
+    "texto": "Quem pergunta sobre um imóvel recebe uma resposta automática, e o corretor é avisado. É uma simulação com dados fictícios: 5 dos 6 contatos foram respondidos, e o sexto chegou com o sistema fora do ar, de propósito. Feito com apoio de IA."
+  },
+  "estudoDeCaso": {
+    "problema": "Quando alguém pergunta sobre um imóvel em um portal, o portal manda um e-mail, e esse e-mail pode ficar parado na caixa de entrada. Sem medir, ninguém sabe quanto tempo a pessoa esperou. Este protótipo pessoal responde, avisa o corretor e mede a espera, inclusive quando ele mesmo falha.",
+    "decisoes": [
+      "Dois relógios que nunca se misturam: o do sistema mede até a resposta automática, e o do corretor mede até alguém clicar no link do alerta.",
+      "O alerta ao corretor sai a qualquer hora. A cobrança (segundo corretor aos 10 minutos, dono aos 30) espera o horário comercial.",
+      "O sistema lê só uma cópia do e-mail do portal. Se ele cair, o e-mail original continua chegando ao corretor como antes.",
+      "Contato que chega durante uma queda conta contra a promessa no relatório e não é respondido com atraso depois.",
+      "As regras ficam em código testado, e o n8n só cuida de agendar, enviar e tentar de novo.",
+      "A hora entra como um dado, e não é lida do computador. Assim dá para testar um contato das 2h41 sem esperar a madrugada."
+    ],
+    "resultado": "Na simulação, a mediana até a resposta automática foi de 44 segundos, e o pior caso, de 372. Dos 6 contatos, 4 foram respondidos dentro dos 5 minutos prometidos, 1 passou do prazo e 1 ficou sem resposta, porque chegou durante a queda simulada. A mediana considera os 5 respondidos. Os horários vêm do roteiro de exemplo, então o número mostra que a conta funciona, e não a velocidade em uso real. A imobiliária é fictícia, e a simulação roda sem o n8n: o fluxo está exportado no repositório.",
+    "aprendizado": "Medir só o que deu certo esconde a falha. Quando o contato perdido entra na conta, o resultado cai de 83,3% para 66,7% dentro do prazo, e o relatório passa a mostrar o que precisa de conserto.",
+    "usoDeIA": {
+      "texto": "O protótipo foi feito em uma única sessão com o Claude Code, registrada no HORAS.md. A IA não participa do funcionamento: quem decide são regras escritas no código. Para conferir o que ela produziu, há 48 testes, e o comando de demonstração falha se algum número do README não se repetir.",
+      "links": [
+        {
+          "rotulo": "HORAS.md: registro da sessão feita com o Claude Code",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/HORAS.md"
+        },
+        {
+          "rotulo": "motor.js: as regras dos dois relógios",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/src/dominio/motor.js"
+        },
+        {
+          "rotulo": "Testes do que acontece quando o sistema cai",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/testes/degradacao.test.js"
+        },
+        {
+          "rotulo": "roteiro.js: os horários usados na simulação",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/exemplo/roteiro.js"
+        }
+      ]
+    }
+  }
 }

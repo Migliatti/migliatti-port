@@ -2,7 +2,7 @@
 // Os termos seguem o CONTEXT.md.
 
 export const tiposDeProjeto = ["destaque", "outro"] as const;
-/** `destaque` = Projeto em destaque (tem Estudo de caso); `outro` = Outro projeto. */
+/** `destaque` = Projeto em destaque (sempre tem Estudo de caso); `outro` = Outro projeto (pode ter). */
 export type TipoDeProjeto = (typeof tiposDeProjeto)[number];
 
 export const estadosDeProjeto = ["concluido", "em-desenvolvimento", "evolucao-constante", "abandonado"] as const;
@@ -110,11 +110,17 @@ export type ProjetoEmDestaque = ProjetoBase & {
   estudoDeCaso: EstudoDeCaso;
 };
 
+/** A prova e o Estudo de caso vêm juntos, ou nenhum dos dois (ADR 0015). */
 export type OutroProjeto = ProjetoBase & {
   tipo: "outro";
+  prova?: Prova;
+  estudoDeCaso?: EstudoDeCaso;
 };
 
 export type Projeto = ProjetoEmDestaque | OutroProjeto;
+
+/** Projeto com página de Estudo de caso, em destaque ou não. */
+export type ProjetoComEstudo = Projeto & { prova: Prova; estudoDeCaso: EstudoDeCaso };
 
 export type TextosHome = {
   nome: string;

@@ -1,15 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { listarDestaques } from "@/lib/content";
+import { listarEstudosDeCaso } from "@/lib/content";
 import { iconeDaStack } from "@/lib/icones-da-stack";
 
 const stacks = [
-  ...new Set(listarDestaques("pt").flatMap((projeto) => projeto.stack)),
+  ...new Set(listarEstudosDeCaso("pt").flatMap((projeto) => projeto.stack)),
 ];
 
 describe("ícones reais da stack (Estudo de caso)", () => {
-  it("toda tecnologia dos destaques tem um ícone local", () => {
+  it("toda tecnologia dos Estudos de caso tem um ícone local", () => {
     const sem = stacks.filter((nome) => !iconeDaStack(nome));
     expect(sem).toEqual([]);
   });

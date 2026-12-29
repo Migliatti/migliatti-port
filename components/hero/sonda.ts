@@ -126,6 +126,7 @@ export function iniciarSonda(quadro: HTMLElement): PecaAnimada {
   const tela = quadro.querySelector("canvas")!;
   const c = tela.getContext("2d")!;
   const cena = quadro.closest<HTMLElement>(".hero")!;
+  const acoes = cena.querySelector<HTMLElement>(".hero-acoes")!;
   const rotulos = [...quadro.querySelectorAll<HTMLElement>("li")];
   // O CSS só alonga a cena nestas mesmas condições (app/home.css).
   const parado = movimentoReduzido() || !matchMedia("(scripting: enabled)").matches;
@@ -139,6 +140,8 @@ export function iniciarSonda(quadro: HTMLElement): PecaAnimada {
   const letras = desenharLetras();
   const sombra = new Float32Array(LADO_DA_SOMBRA ** 2);
   let W = 0, H = 0;
+  /** Fim do texto da abertura, em px a partir do topo da cena. */
+  let fimDoTexto = 0;
   /** Lado do ponto calculado, em px; no celular 1, senão o detalhe some. */
   let pixel = 2;
   // Planos do quadro: fundura (1 / distância), luz direta, luz difusa e tipo.
@@ -380,7 +383,9 @@ export function iniciarSonda(quadro: HTMLElement): PecaAnimada {
     const base = cel ? Math.min(W / 9.8, H / 15) : Math.min(W / 18.5, H / 11.6);
     const escala = base * mist(mist(1, cel ? 0.92 : 1.5, centro), cel ? 0.85 : 1.12, fim);
     const cx = W * (cel ? 0.5 : mist(mist(0.7, 0.5, centro), 0.73, fim));
-    const alturaCel = mist(mist(parado ? 0.5 : 0.78, 0.45, centro), 0.36, fim);
+    // No celular a sonda começa abaixo do texto; ela alcança uns 5,6 `base` acima do centro.
+    const inicioCel = parado ? 0.5 : Math.max(0.78, (fimDoTexto + 5.6 * base) / H);
+    const alturaCel = mist(mist(inicioCel, 0.45, centro), 0.36, fim);
     const cy = H * ((cel ? alturaCel : mist(mist(0.55, 0.52, centro), 0.47, fim)) + 0.015);
     const giro = mist(-0.35, -0.74, lim(p / 0.75)) - fim * 0.12 + Math.sin(tempo * 0.4) * 0.07 * cheio;
     const incl = mist(0.42, 0.2, centro) + fim * 0.1;
@@ -488,6 +493,7 @@ export function iniciarSonda(quadro: HTMLElement): PecaAnimada {
     W = tela.clientWidth;
     H = tela.clientHeight;
     if (!W || !H) return;
+    fimDoTexto = acoes.getBoundingClientRect().bottom - cena.getBoundingClientRect().top;
     pixel = estreito.matches ? 1 : 2;
     LM = Math.ceil(W / pixel);
     AM = Math.ceil(H / pixel);
@@ -516,6 +522,8 @@ export function iniciarSonda(quadro: HTMLElement): PecaAnimada {
 
   const observador = new ResizeObserver(ajustar);
   observador.observe(tela);
+  // O texto muda de altura quando a fonte chega.
+  observador.observe(acoes.parentElement!);
   if (!parado) window.addEventListener("scroll", medir, { passive: true });
   ajustar();
   retomar();

@@ -1,4 +1,41 @@
 {
   "titulo": "Support ticket triage",
-  "resumo": "Support tickets arrive written in every possible way. This n8n workflow reads the text and decides the subject, the urgency and how soon someone must reply. Built with AI assistance and tested on n8n 2.48.5."
+  "resumo": "Support tickets arrive written in every possible way. This n8n workflow reads the text and decides the subject, the urgency and how soon someone must reply. This version uses simple rules, no AI. It looks for keywords in the text. The code was built with AI assistance and tested on n8n 2.48.5.",
+  "prova": {
+    "de": "1",
+    "deRotulo": "ticket in free text",
+    "para": "3",
+    "paraRotulo": "decisions: subject, urgency and deadline",
+    "texto": "An n8n workflow that reads the ticket, looks for keywords and says what it is about, how urgent it is and when to reply by. Personal project, built with AI assistance."
+  },
+  "estudoDeCaso": {
+    "problema": "People who ask support for help write however they can. Someone has to read each ticket to find out the subject, what is urgent and who to help first. This personal project tests how much of that first read fits into simple rules.",
+    "decisoes": [
+      "Keywords instead of AI for the classification: the rule is the same for every ticket, and the demo on the home page shows which words decided it.",
+      "Lists in Portuguese and English at the top of a single file. To change the rule, change the list.",
+      "For the subject, the first matching rule wins. Urgency is decided separately, by impact words: critical gets a reply in 1 hour, high in 4 and normal in 24.",
+      "An incomplete request comes back with the list of what is missing, instead of becoming a bad ticket.",
+      "No external service and no password: the workflow can be imported into n8n and tested.",
+      "The test runs the code inside the exported workflow, not a copy of it."
+    ],
+    "resultado": "The workflow receives the request, checks the fields, classifies it and returns a record with number, subject, urgency, deadline and a first reply. It was tested end to end on n8n 2.48.5, on a local install. The limits are in the README: it does not understand context and can get unusual wording wrong, it does not store tickets and it has no authentication, so it needs protection before real use.",
+    "aprendizado": "A simple rule is easy to explain and to test, but it only gets right the words someone thought of. That is where comparing it with an AI version makes sense, using the same examples.",
+    "usoDeIA": {
+      "texto": "AI wrote the code, and the README says so. It takes no part in the classification: the keyword lists decide. The sample tickets have the expected result written down, and the test compares the workflow's answer with it.",
+      "links": [
+        {
+          "rotulo": "README.md: what the workflow does, its limits and the note on AI use",
+          "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/README.md"
+        },
+        {
+          "rotulo": "triage.js: the word lists and the rules",
+          "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/triage.js"
+        },
+        {
+          "rotulo": "Test that runs the workflow code against the examples",
+          "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/tests/triage.test.mjs"
+        }
+      ]
+    }
+  }
 }

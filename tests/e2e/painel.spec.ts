@@ -30,7 +30,7 @@ for (const path of ["/pt", "/en"]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     const linhas = page.locator(".registro");
-    // 3 destaques, o cargo anterior e a formação (ADR 0013).
+    // 3 destaques em linha (a triagem tem formato próprio), o cargo anterior e a formação (ADR 0013).
     await expect(linhas).toHaveCount(5);
     const medidas = await linhas.evaluateAll((els) =>
       els.map((el) => {
@@ -60,7 +60,7 @@ for (const path of ["/pt", "/en"]) {
 test("estudo de caso: os outros estudos são linhas inteiras clicáveis", async ({ page }) => {
   await page.goto("/pt/projetos/labreserve");
   const linhas = page.locator('[data-testid="outros-estudos"] .estudo-proximo');
-  await expect(linhas).toHaveCount(2);
+  await expect(linhas).toHaveCount(4);
   const nome = linhas.first().locator(".estudo-proximo-titulo");
   await linhas.first().hover();
   await expect(nome).toHaveCSS("color", "rgb(255, 176, 46)");

@@ -16,6 +16,7 @@ import type {
   GrupoDeCompetencias,
   OutroProjeto,
   Projeto,
+  ProjetoComEstudo,
   ProjetoEmDestaque,
   TextosHome,
 } from "./tipos";
@@ -52,6 +53,19 @@ export function listarOutrosProjetos(lang: Locale): OutroProjeto[] {
   return conteudo()[lang].projetos.filter(
     (p): p is OutroProjeto => p.tipo === "outro",
   );
+}
+
+const temEstudo = (p: Projeto | undefined): p is ProjetoComEstudo => p?.estudoDeCaso !== undefined;
+
+/** Projetos com página de Estudo de caso: os destaques e os Outros projetos que têm um. */
+export function listarEstudosDeCaso(lang: Locale): ProjetoComEstudo[] {
+  return conteudo()[lang].projetos.filter(temEstudo);
+}
+
+/** O projeto da página de Estudo de caso `id`, ou `undefined` se não houver uma. */
+export function obterEstudoDeCaso(id: string, lang: Locale): ProjetoComEstudo | undefined {
+  const projeto = obterProjeto(id, lang);
+  return temEstudo(projeto) ? projeto : undefined;
 }
 
 /** Um projeto pelo identificador estável, ou `undefined` se não existir. */

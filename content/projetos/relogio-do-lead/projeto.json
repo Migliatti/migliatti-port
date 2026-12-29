@@ -1,6 +1,6 @@
 {
-  "ordem": 6,
-  "tipo": "outro",
+  "ordem": 2,
+  "tipo": "destaque",
   "estado": "concluido",
   "stack": [
     "JavaScript",
@@ -16,6 +16,42 @@
         "pt": "Código-fonte, testes e relatório de exemplo no GitHub",
         "en": "Source code, tests and sample report on GitHub"
       }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/src/dominio/motor.js#L324-L330",
+      "trecho": "  for (const lead of Object.values(estado.leads)) {\n    if (lead.escalonamentosPendentes.length === 0) continue;\n    const devidos = lead.escalonamentosPendentes.filter((e) => e.devidoEm <= agora);\n    if (devidos.length === 0) continue;\n    // ESCALONAR respeita a janela comercial. ALERTAR não passa por aqui.\n    // Janela fechada => o degrau fica represado, não perdido.\n    if (!janelaAberta) continue;",
+      "legenda": {
+        "pt": "Cobrar o time espera o horário comercial. O alerta ao plantão não passa por aqui.",
+        "en": "Escalating to the team waits for business hours. The on-call alert does not go through here."
+      }
+    },
+    {
+      "tipo": "codigo",
+      "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/testes/degradacao.test.js#L89-L102",
+      "trecho": "test('lead degradado conta CONTRA a promessa: 1 respondido + 1 degradado = 50%', () => {\n  let estado = criarEstado();\n  const respondido = leadDemo({ id: 'ok-1', chegadaEm: t('2026-03-03T10:00:00-03:00') });\n  estado = reduzir(estado, { tipo: ACOES.CAPTURAR_LEAD, lead: respondido });\n  estado = reduzir(estado, { tipo: ACOES.RESPOSTA_ENVIADA, leadId: 'ok-1', em: t('2026-03-03T10:00:40-03:00') });\n  estado = reduzir(estado, { tipo: ACOES.FLUXO_FORA_DO_AR, em: t('2026-03-03T13:50:00-03:00') });\n  estado = reduzir(estado, { tipo: ACOES.CAPTURAR_LEAD, lead: leadDemo() });\n\n  const r = gerarRelatorio(estado);\n  assert.equal(r.totalLeads, 2);\n  assert.equal(r.relogioDoSistema.percentualDentroDoPrazo, 50, 'nunca 100%');\n  assert.equal(r.relogioDoCorretor.semMedicaoPossivel, 1);\n  assert.equal(r.degradacao.leadsDegradados, 1);\n});",
+      "legenda": {
+        "pt": "Teste que impede o relatório de esconder a falha: um contato respondido e um perdido dão 50%, nunca 100%",
+        "en": "Test that keeps the report from hiding the failure: one contact answered and one missed is 50%, never 100%"
+      }
+    },
+    {
+      "tipo": "testes",
+      "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/exemplo/metrica-esperada.json",
+      "legenda": {
+        "pt": "Trecho da saída real da simulação, executada em 29/12/2026 no commit a03c1dd, Node 24.21.0. O link leva aos números esperados, que o comando confere sozinho.",
+        "en": "Excerpt of the real simulation output, run on 2026-12-29 at commit a03c1dd, Node 24.21.0. The link leads to the expected numbers, which the command checks by itself."
+      },
+      "saida": "$ npm start\n## Relogio do SISTEMA — chegada -> resposta automatica (SLA)\n\n- mediana: 44s\n- pior caso: 372s\n- dentro dos 300s prometidos: 4 de 6 (66.7%)\n- respondidos fora do prazo: 1\n- sem resposta nenhuma: 1"
+    },
+    {
+      "tipo": "testes",
+      "url": "https://github.com/Migliatti/relogio-do-lead/tree/a03c1dd95fa15033582ffbe06d35fda74025f155/testes",
+      "legenda": {
+        "pt": "Fim da saída real dos testes (node:test), na mesma execução",
+        "en": "End of the real test output (node:test), in the same run"
+      },
+      "saida": "$ npm test\nℹ tests 48\nℹ suites 0\nℹ pass 48\nℹ fail 0"
     }
   ]
 }

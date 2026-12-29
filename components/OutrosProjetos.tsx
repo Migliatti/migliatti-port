@@ -1,13 +1,13 @@
+import Link from "next/link";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
-import { ID_DA_TRIAGEM } from "@/components/Triagem";
 import { listarOutrosProjetos } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
-/** Lista curta no fim da seção de projetos; a triagem já apareceu no topo dela. */
+/** Lista curta no fim da seção de projetos. */
 export function OutrosProjetos({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   const t = dict.outrosProjetos;
-  const projetos = listarOutrosProjetos(lang).filter((p) => p.id !== ID_DA_TRIAGEM);
+  const projetos = listarOutrosProjetos(lang);
 
   return (
     <div className="outros">
@@ -24,6 +24,11 @@ export function OutrosProjetos({ lang }: { lang: Locale }) {
               </p>
             )}
             <p>{projeto.resumo}</p>
+            {projeto.estudoDeCaso && (
+              <Link href={`/${lang}/projetos/${projeto.id}`} className="link-alvo underline underline-offset-4">
+                {dict.verEstudoDeCaso}
+              </Link>
+            )}
             <a href={projeto.repositorio} target="_blank" rel="noopener noreferrer" className="link-alvo underline underline-offset-4">
               {t.repositorio}
               <AvisoNovaAba texto={dict.abreEmNovaAba} />

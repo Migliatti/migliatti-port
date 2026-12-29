@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { obterProjeto } from "@/lib/content";
+import { obterEstudoDeCaso } from "@/lib/content";
 import { isLocale } from "@/lib/dictionary";
 import { imagemDeCompartilhamento, tamanhoDaImagem } from "@/lib/seo/imagem";
 
@@ -14,7 +14,7 @@ export default async function Image({
 }) {
   const { lang, id } = await params;
   if (!isLocale(lang)) notFound();
-  const projeto = obterProjeto(id, lang);
-  if (projeto?.tipo !== "destaque") notFound();
+  const projeto = obterEstudoDeCaso(id, lang);
+  if (!projeto) notFound();
   return imagemDeCompartilhamento(projeto.titulo, projeto.resumo);
 }
