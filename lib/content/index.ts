@@ -83,29 +83,3 @@ export function obterFormacao(lang: Locale): Formacao {
 export function obterContato(lang: Locale): CanaisDeContato {
   return conteudo()[lang].contato;
 }
-
-/** Números do conteúdo publicado, exibidos na Hero e em "Em números". Tudo é contado do conteúdo. */
-export type EstatisticasDoConteudo = {
-  /** Todos os projetos (destaques e outros). */
-  projetos: number;
-  /** Itens de stack distintos entre os projetos. */
-  tecnologias: number;
-  /** Projetos em destaque (cada um tem Estudo de caso). */
-  destaques: number;
-  /** Projetos com repositório público. */
-  comRepositorio: number;
-};
-
-/**
- * Conta projetos, itens de stack distintos, destaques e repositórios. A stack não muda com
- * o idioma, então o resultado é o mesmo em pt e en.
- */
-export function estatisticasDoConteudo(lang: Locale): EstatisticasDoConteudo {
-  const projetos = conteudo()[lang].projetos;
-  return {
-    projetos: projetos.length,
-    tecnologias: new Set(projetos.flatMap((p) => p.stack)).size,
-    destaques: projetos.filter((p) => p.tipo === "destaque").length,
-    comRepositorio: projetos.filter((p) => p.repositorio).length,
-  };
-}

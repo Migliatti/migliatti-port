@@ -5,18 +5,16 @@ type Props = {
   lang: Locale;
   nome: string;
   posicionamento: string;
-  /** Projetos com repositório público, contados do conteúdo no build. */
-  repositoriosPublicos: number;
 };
 
 /**
- * Hero: na primeira tela, o nome, o Posicionamento, um fato verificável
- * (contado do conteúdo) e duas ações. Ao rolar, a cena fica presa enquanto a
+ * Hero: na primeira tela, o nome, o Posicionamento, o que ele já
+ * automatiza hoje e duas ações. Ao rolar, a cena fica presa enquanto a
  * sonda se monta em letras de terminal e parte (ADR 0011). O texto já nasce
  * legível e sem JavaScript (ADR 0001) e entra uma vez, no carregamento
  * (`data-enter`); com movimento reduzido, a sonda aparece pronta e parada.
  */
-export function Hero({ lang, nome, posicionamento, repositoriosPublicos }: Props) {
+export function Hero({ lang, nome, posicionamento }: Props) {
   const dict = getDictionary(lang);
 
   return (
@@ -28,7 +26,6 @@ export function Hero({ lang, nome, posicionamento, repositoriosPublicos }: Props
             {posicionamento}
           </p>
           <p data-testid="fato-da-hero" className="animacao-entrada hero-fato">
-            <span className="hero-fato-numero">{repositoriosPublicos}</span>{" "}
             {dict.fatoDaHero}
           </p>
           <div className="animacao-entrada hero-acoes">

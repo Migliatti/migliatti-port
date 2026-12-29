@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
-import { EvidenciaVisual, ehEvidenciaVisual } from "@/components/EvidenciaVisual";
 import type { ProjetoEmDestaque } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
@@ -10,85 +9,68 @@ type Props = {
 };
 
 /**
- * Projetos em destaque, um por linha do painel (ADR 0012): nome, resumo, stack
- * e ações de um lado, a Evidência real do outro. Quem não tem Evidência visual
- * mostra o primeiro trecho de código do repositório.
+ * Projetos em destaque, um por linha do painel: o que o projeto muda, em dois
+ * números, e a explicação para quem não é da área (ADR 0013). Diagramas e
+ * código ficam no Estudo de caso, onde há espaço para ler.
  */
 export function ProjetosEmDestaque({ projetos, lang }: Props) {
   const dict = getDictionary(lang);
 
   return (
     <ol>
-      {projetos.map((projeto) => {
-        const visual = projeto.evidencias.find(ehEvidenciaVisual);
-        const codigo = projeto.evidencias.find((e) => e.tipo === "codigo");
-        return (
-          <li
-            key={projeto.id}
-            data-testid={`projeto-card-${projeto.id}`}
-            className="registro destaque"
-          >
-            <div className="destaque-texto">
-              <h3 className="destaque-nome">{projeto.titulo}</h3>
-              <p className="destaque-resumo">{projeto.resumo}</p>
-              <ul className="lista-mono">
-                {projeto.stack.map((item) => (
-                  <li key={item} className="chip">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="destaque-acoes">
-                <Link
-                  href={`/${lang}/projetos/${projeto.id}`}
-                  className="botao botao-secundario"
-                >
-                  {dict.verEstudoDeCaso}
-                </Link>
-                {projeto.demo && (
-                  <a
-                    href={projeto.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-demo link-alvo underline underline-offset-4"
-                  >
-                    {dict.verDemo}
-                    <AvisoNovaAba texto={dict.abreEmNovaAba} />
-                  </a>
-                )}
+      {projetos.map(({ id, titulo, prova, stack, demo, repositorio }) => (
+        <li key={id} data-testid={`projeto-card-${id}`} className="registro caso">
+          <div className="caso-prova">
+            <p className="caso-lado">
+              <span className="caso-numero">{prova.de}</span>{" "}
+              <span className="caso-rotulo">{prova.deRotulo}</span>
+            </p>
+            <svg className="caso-seta" viewBox="0 0 64 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+              <path d="M0 12h61M51 2l10 10-10 10" />
+            </svg>
+            <p className="caso-lado">
+              <span className="caso-numero">{prova.para}</span>{" "}
+              <span className="caso-rotulo">{prova.paraRotulo}</span>
+            </p>
+          </div>
+          <div className="caso-texto">
+            <h3 className="caso-nome">{titulo}</h3>
+            <p className="caso-explicacao">{prova.texto}</p>
+            <ul className="lista-mono">
+              {stack.map((item) => (
+                <li key={item} className="chip">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="caso-acoes">
+              <Link href={`/${lang}/projetos/${id}`} className="botao botao-secundario">
+                {dict.verEstudoDeCaso}
+              </Link>
+              {demo && (
                 <a
-                  href={projeto.repositorio}
+                  href={demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-alvo underline underline-offset-4"
+                  className="link-demo link-alvo underline underline-offset-4"
                 >
-                  {dict.repositorio}
+                  {dict.verDemo}
                   <AvisoNovaAba texto={dict.abreEmNovaAba} />
                 </a>
-              </div>
-            </div>
-            <div data-slot="evidencia" className="destaque-evidencia">
-              {visual ? (
-                <EvidenciaVisual
-                  evidencia={visual}
-                  demo={projeto.demo}
-                  lang={lang}
-                  prefixo={`destaque-${projeto.id}`}
-                />
-              ) : (
-                codigo && (
-                  <figure className="flex flex-col gap-3">
-                    <pre className="evidencia-codigo">
-                      <code>{codigo.trecho}</code>
-                    </pre>
-                    <figcaption className="evidencia-legenda">{codigo.legenda}</figcaption>
-                  </figure>
-                )
               )}
+              <a
+                href={repositorio}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-alvo underline underline-offset-4"
+              >
+                {dict.repositorio}
+                <AvisoNovaAba texto={dict.abreEmNovaAba} />
+              </a>
             </div>
-          </li>
-        );
-      })}
+          </div>
+        </li>
+      ))}
     </ol>
   );
 }

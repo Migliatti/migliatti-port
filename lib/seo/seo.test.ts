@@ -34,9 +34,9 @@ describe("seo", () => {
   it("lista a home e os três Estudos de caso", () => {
     expect(caminhosDoSite()).toEqual([
       "",
-      "/projetos/labreserve",
-      "/projetos/grimoire",
       "/projetos/backend-challenge",
+      "/projetos/grimoire",
+      "/projetos/labreserve",
     ]);
   });
 

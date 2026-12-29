@@ -1,6 +1,13 @@
 {
   "titulo": "Backend challenge",
   "resumo": "Technical challenge from a hiring process: a financial service that processes bets from several game providers, with per-wallet balance, append-only ledger, persistent idempotency and asynchronous processing via SQS. Built with AI assistance.",
+  "prova": {
+    "de": "50",
+    "deRotulo": "times the same bet, at once",
+    "para": "1",
+    "paraRotulo": "charge",
+    "texto": "When a system repeats a request, nobody should be charged twice. This service recognizes the repeat and charges only once. It was the technical challenge of a hiring process, built with AI assistance."
+  },
   "estudoDeCaso": {
     "problema": "Every bet changes a wallet's balance, and the same request can arrive twice, in parallel or after a failure in the middle. Without locking, idempotency and a faithful record of the ledger entries, the balance can end up wrong without the system noticing.",
     "decisoes": [

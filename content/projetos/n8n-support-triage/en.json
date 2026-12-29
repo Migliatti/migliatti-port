@@ -1,4 +1,4 @@
 {
-  "titulo": "Support triage in n8n",
-  "resumo": "n8n workflow that validates IT support requests and triages them by category, priority and SLA, using keyword rules and no data storage. Built with AI assistance and tested on n8n 2.48.5."
+  "titulo": "Support ticket triage",
+  "resumo": "Support tickets arrive written in every possible way. This n8n workflow reads the text and decides the subject, the urgency and how soon someone must reply. Built with AI assistance and tested on n8n 2.48.5."
 }

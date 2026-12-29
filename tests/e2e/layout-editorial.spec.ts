@@ -32,16 +32,16 @@ for (const home of homes) {
         await expect(hero.locator("a.botao")).toHaveCount(2);
         await expect(hero.locator("img")).toHaveCount(0);
 
-        // Cada Projeto em destaque é uma linha com Evidência, na ordem do conteúdo.
+        // Cada Projeto em destaque é uma linha com a prova em números, na ordem do conteúdo.
         const destaques = page.locator('[data-testid^="projeto-card-"]');
         expect(
           await destaques.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
         ).toEqual([
-          "projeto-card-labreserve",
-          "projeto-card-grimoire",
           "projeto-card-backend-challenge",
+          "projeto-card-grimoire",
+          "projeto-card-labreserve",
         ]);
-        await expect(destaques.locator('[data-slot="evidencia"] figure')).toHaveCount(3);
+        await expect(destaques.locator(".caso-numero")).toHaveText(["50", "1", "1", "4", "2", "1"]);
         await expect(page.getByTestId("grupo-de-competencias")).toHaveCount(3);
       });
     }
@@ -127,14 +127,14 @@ for (const home of homes) {
       });
     }
 
-    test("outras seções marcam a âncora vizinha ", async ({
+    test("Outros projetos ficam dentro da seção de projetos", async ({
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(home.path);
       const barra = page.locator("header.barra-fixa");
       const nav = barra.getByRole("navigation", { name: home.barra });
-      // "Outros projetos" e "Formação" seguem na página, fora da barra.
+      // "Outros projetos" e "Formação" são partes de uma seção, fora da barra.
       await expect(page.locator("#outros-projetos")).toBeAttached();
       await expect(page.locator("#formacao")).toBeAttached();
       await page.evaluate(() =>

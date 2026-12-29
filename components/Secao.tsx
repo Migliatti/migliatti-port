@@ -9,8 +9,6 @@ type Props = {
   testId?: string;
   /** Classe extra da seção (ex.: o layout próprio de uma seção da home). */
   classe?: string;
-  /** Momento que a seção hospeda (`data-moment`, ADR 0008). */
-  momento?: "counter-rolls";
   children: ReactNode;
 };
 
@@ -24,7 +22,6 @@ export function Secao({
   id,
   testId,
   classe,
-  momento,
   children,
 }: Props) {
   // Sem entrada própria: a página entra uma vez, pela Hero (ADR 0008, item 4).
@@ -34,7 +31,6 @@ export function Secao({
       id={id}
       aria-labelledby={idDoTitulo}
       data-testid={testId}
-      data-moment={momento}
       className={classes}
     >
       <h2 id={idDoTitulo} className="secao-titulo">

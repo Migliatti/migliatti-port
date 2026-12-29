@@ -31,11 +31,10 @@ test.describe("movimento reduzido", () => {
     ).toBe("none");
   });
 
-  test("os momentos ficam parados", async ({ page }) => {
+  test("a sonda aparece pronta e parada", async ({ page }) => {
     await aparelhoForte(page);
     await page.goto("/pt");
     await expect(page.getByTestId("hero-sonda")).toHaveAttribute("data-estado", "carregada");
-    await expect(page.locator(".contador-faixa")).toHaveCount(0);
   });
 
   test("a onda da entrada some: Hero e cabeçalho do caso entram juntos, só com fade", async ({

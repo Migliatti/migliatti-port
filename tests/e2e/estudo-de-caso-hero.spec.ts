@@ -5,14 +5,14 @@ import { expect, test, type Page } from "@playwright/test";
 // e navegação para os outros estudos de caso.
 
 const casos = [
-  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao" },
-  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao" },
   // Sem Evidência visual: a evidência é o código real, na seção Evidências.
   {
     id: "backend-challenge",
     titulos: { pt: "Backend challenge", en: "Backend challenge" },
     evidencia: null,
   },
+  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao" },
+  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao" },
 ] as const;
 
 const idiomas = [

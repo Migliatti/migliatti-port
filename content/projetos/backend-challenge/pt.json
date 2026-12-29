@@ -1,6 +1,13 @@
 {
   "titulo": "Backend challenge",
   "resumo": "Desafio técnico de processo seletivo: serviço financeiro que processa apostas de vários provedores de jogos, com saldo por wallet, ledger append-only, idempotência persistente e processamento assíncrono por SQS. Feito com apoio de IA.",
+  "prova": {
+    "de": "50",
+    "deRotulo": "vezes a mesma aposta, ao mesmo tempo",
+    "para": "1",
+    "paraRotulo": "cobrança",
+    "texto": "Quando um sistema repete um pedido, ninguém pode ser cobrado duas vezes. Este serviço reconhece a repetição e cobra uma vez só. Foi o desafio técnico de um processo seletivo, feito com apoio de IA."
+  },
   "estudoDeCaso": {
     "problema": "Cada aposta mexe no saldo de uma wallet, e o mesmo pedido pode chegar duas vezes, em paralelo ou com falha no meio. Sem lock, idempotência e um registro fiel dos lançamentos, o saldo pode ficar errado sem que o sistema perceba.",
     "decisoes": [

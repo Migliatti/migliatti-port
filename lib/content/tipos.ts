@@ -88,8 +88,18 @@ type ProjetoBase = {
   evidencias: Evidencia[];
 };
 
+/** O que o projeto muda, em dois números e uma explicação para quem não é da área. */
+export type Prova = {
+  de: string;
+  deRotulo: string;
+  para: string;
+  paraRotulo: string;
+  texto: string;
+};
+
 export type ProjetoEmDestaque = ProjetoBase & {
   tipo: "destaque";
+  prova: Prova;
   estudoDeCaso: EstudoDeCaso;
 };
 

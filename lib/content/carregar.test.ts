@@ -240,6 +240,22 @@ describe("rejeita conteúdo incompleto", () => {
     );
   });
 
+  it("Projeto em destaque sem a prova em números, ou com ela incompleta", () => {
+    editarJson("projetos/labreserve/pt.json", (d) => {
+      delete d.prova;
+    });
+    editarJson("projetos/labreserve/en.json", (d) => {
+      (d.prova as Record<string, unknown>).texto = " ";
+    });
+    const erros = errosAoCarregar();
+    expect(erros).toContainEqual(
+      expect.stringContaining('projetos/labreserve/pt.json: Projeto em destaque precisa de "prova"'),
+    );
+    expect(erros).toContainEqual(
+      expect.stringContaining('projetos/labreserve/en.json prova: campo obrigatório "texto"'),
+    );
+  });
+
   it("Projeto em destaque sem Estudo de caso", () => {
     editarJson("projetos/labreserve/en.json", (d) => {
       delete d.estudoDeCaso;

@@ -5,7 +5,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { locales } from "../dictionary";
 import {
-  estatisticasDoConteudo,
   listarDestaques,
   listarOutrosProjetos,
   obterCompetencias,
@@ -17,7 +16,7 @@ import {
   type Projeto,
 } from "./index";
 
-const DESTAQUES = ["labreserve", "grimoire", "backend-challenge"];
+const DESTAQUES = ["backend-challenge", "grimoire", "labreserve"];
 const OUTROS = [
   "n8n-support-triage",
   "relogio-do-lead",
@@ -166,7 +165,9 @@ describe.each(locales)("conteúdo em %s", (lang) => {
   it("a Experiência profissional traz Speedpro (sem nomear o cliente) e Aloha011", () => {
     const empresas = obterExperiencia(lang).map((c) => c.empresa);
     expect(empresas[0]).toContain("Speedpro");
-    expect(empresas[0]).toMatch(/engenharia e arquitetura|engineering and architecture/);
+    expect(empresas[0]).toMatch(/cliente corporativo|corporate client/);
+    // Nem o cliente nem o setor dele aparecem (CONTEXT.md).
+    expect(empresas[0]).not.toMatch(/engenharia|engineering/);
     expect(empresas[1]).toContain("Aloha011");
   });
 
@@ -218,10 +219,10 @@ it("o bloco de IA de cada Projeto em destaque aponta para os mesmos arquivos em 
 
 it("a home em cada idioma traz o Posicionamento", () => {
   expect(obterTextosHome("pt").posicionamento).toBe(
-    "Analista de implementação e helpdesk, com automação e desenvolvimento como diferencial",
+    "Automação de processos com IA, com base em suporte e implantação de TI",
   );
   expect(obterTextosHome("en").posicionamento).toBe(
-    "Implementation and helpdesk analyst, with automation and development as a differentiator",
+    "Process automation with AI, built on IT support and implementation work",
   );
 });
 
@@ -403,20 +404,4 @@ describe.each(locales)("backend-challenge em %s", (lang) => {
     for (const teste of testes) linkValido(teste.url);
     expect(evidencias.find((e) => e.tipo === "repositorio")?.url).toBe(REPOSITORIO);
   });
-});
-
-describe.each(locales)("estatísticas do conteúdo em %s", (lang) => {
-  it("conta projetos, destaques, itens de stack distintos e repositórios", () => {
-    const projetos = todosOsProjetos(lang);
-    expect(estatisticasDoConteudo(lang)).toEqual({
-      projetos: DESTAQUES.length + OUTROS.length,
-      destaques: DESTAQUES.length,
-      tecnologias: new Set(projetos.flatMap((p) => p.stack)).size,
-      comRepositorio: projetos.filter((p) => p.repositorio).length,
-    });
-  });
-});
-
-it("as estatísticas não mudam com o idioma", () => {
-  expect(estatisticasDoConteudo("pt")).toEqual(estatisticasDoConteudo("en"));
 });

@@ -1,13 +1,14 @@
 [
   {
     "cargo": "Analista de Implementação e Helpdesk",
-    "empresa": "Speedpro Consultoria (prestador PJ), alocado em empresa de engenharia e arquitetura",
+    "empresa": "Speedpro Consultoria (prestador PJ), alocado em cliente corporativo",
     "periodo": "Jun/2025 – Atual",
     "atividades": [
-      "Suporte técnico e diagnóstico de incidentes em Windows, Microsoft 365, acesso remoto, redes e softwares corporativos.",
-      "Scripts PowerShell escritos por IA para rotinas administrativas; documentação técnica e procedimentos reutilizáveis.",
-      "Análise de logs e falhas recorrentes: eventos do Windows, autenticação, e-mail corporativo e integrações de software.",
-      "Mapeamento de equipamentos, licenças e ativos de TI, com base de controle em Excel e identificação de ferramentas subutilizadas."
+      "Automatizo com um agente de IA no navegador correções de problemas que antes eu fazia manualmente, e reviso o resultado.",
+      "Uso IA para escrever scripts PowerShell de apoio às rotinas de suporte.",
+      "Diagnostico incidentes em Windows, Microsoft 365, acesso remoto, redes e softwares corporativos.",
+      "Analiso logs e falhas que se repetem e documento a solução.",
+      "Controlo equipamentos, licenças e ativos de TI em planilha."
     ]
   },
   {
@@ -15,8 +16,8 @@
     "empresa": "Aloha011 – Varejo de Moda",
     "periodo": "Abr/2024 – Fev/2025",
     "atividades": [
-      "Monitoramento de indicadores em Google Sheets, análise de desvios e reportes para apoio à decisão comercial.",
-      "Mapeamento de falhas no fluxo de relacionamento com clientes e proposta de melhoria adotada pela equipe."
+      "Acompanhei os indicadores de vendas em Google Sheets e expliquei os desvios.",
+      "Mapeei falhas no relacionamento com clientes e propus uma melhoria que a equipe adotou."
     ]
   }
 ]

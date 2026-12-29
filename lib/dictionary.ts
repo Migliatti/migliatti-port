@@ -2,6 +2,8 @@
 // O conteúdo em si (Posicionamento, projetos, experiência...) vem do módulo
 // de conteúdo em `lib/content`.
 
+import type { Assunto, Urgencia } from "./triagem";
+
 export const locales = ["pt", "en"] as const;
 
 export type Locale = (typeof locales)[number];
@@ -33,17 +35,25 @@ export type Dictionary = {
   /** Rótulos dos botões do hero. */
   falarComigo: string;
   verProjetos: string;
-  /** Fato verificável da Hero: vem depois do número de repositórios públicos. */
+  /** Fato da Hero: o que ele já automatiza hoje, em uma frase. */
   fatoDaHero: string;
   /** Sonda da Hero: o que cada peça representa, na ordem da montagem, e a frase final. */
   sonda: { pecas: { nome: string; descricao: string }[]; missao: string };
-  /** Seção "Em números" (counter-rolls): título e rótulo de cada número. */
-  numeros: {
-    titulo: string;
-    /** De onde vêm os números (uma linha, abaixo do título). */
-    nota: string;
-    estudos: string;
-    tecnologias: string;
+  /** Triagem de chamados que roda na página (lib/triagem.ts). */
+  triagem: {
+    convite: string;
+    campo: string;
+    exemplos: { nome: string; texto: string }[];
+    rotuloDosExemplos: string;
+    assunto: string;
+    urgencia: string;
+    prazo: string;
+    assuntos: Record<Assunto, string>;
+    urgencias: Record<Urgencia, string>;
+    horas: (n: number) => string;
+    palavras: string;
+    semPalavras: string;
+    curto: string;
   };
   /** Linha do fechamento (Contato), sob o título. */
   linhaDoFechamento: string;
@@ -101,27 +111,41 @@ const dictionaries: Record<Locale, Dictionary> = {
     navegacaoDasSecoes: "Seções",
     menu: "Menu",
     pularParaConteudo: "Pular para o conteúdo",
-    projetosEmDestaque: "Projetos em destaque",
+    projetosEmDestaque: "Projetos",
     verEstudoDeCaso: "Ler estudo de caso",
     verDemo: "Ver demo",
     falarComigo: "Falar comigo",
     verProjetos: "Ver projetos",
-    fatoDaHero: "projetos com repositório público no GitHub",
+    fatoDaHero: "No suporte de TI, um agente de IA já faz correções que eu fazia à mão. Eu reviso o resultado.",
     sonda: {
       pecas: [
-        { nome: "Implementação", descricao: "A estrutura onde tudo se encaixa." },
-        { nome: "IA", descricao: "O computador de bordo." },
-        { nome: "Automação", descricao: "O anel que mantém a sonda trabalhando sozinha." },
+        { nome: "Implementação", descricao: "Entender como o trabalho é feito hoje, antes de mudar." },
+        { nome: "IA", descricao: "Fazer a parte repetitiva, com uma pessoa revisando." },
+        { nome: "Automação", descricao: "Deixar rodando e avisar quando algo falha." },
       ],
       missao: "Bem montada, ela segue viagem sozinha.",
     },
-    numeros: {
-      titulo: "Em números",
-      nota: "Contados do conteúdo deste site a cada build, não digitados à mão.",
-      estudos: "estudos de caso publicados",
-      tecnologias: "tecnologias distintas nas stacks dos projetos",
+    triagem: {
+      convite: "Teste aqui: escolha um exemplo ou escreva um chamado. É a mesma regra do projeto, rodando no seu navegador. Nada do que você digita é enviado.",
+      campo: "Texto do chamado",
+      rotuloDosExemplos: "Exemplos",
+      exemplos: [
+        { nome: "Sem internet", texto: "Sem internet. A rede está fora do ar e todos estão parados no escritório." },
+        { nome: "Conta bloqueada", texto: "Conta bloqueada. Preciso entrar hoje na reunião e minha senha foi bloqueada, é urgente." },
+        { nome: "Instalar programa", texto: "Quero instalar o programa de planilhas no meu notebook quando possível." },
+        { nome: "Cadeira nova", texto: "Gostaria de saber como solicitar uma cadeira nova para a mesa." },
+      ],
+      assunto: "Assunto",
+      urgencia: "Urgência",
+      prazo: "Responder em até",
+      assuntos: { access: "Acesso", network: "Rede", email: "E-mail", hardware: "Equipamento", software: "Programa", other: "Outro" },
+      urgencias: { critical: "Crítica", high: "Alta", normal: "Normal" },
+      horas: (n) => (n === 1 ? "1 hora" : `${n} horas`),
+      palavras: "Palavras que decidiram",
+      semPalavras: "nenhuma conhecida, então vai para a fila normal",
+      curto: "Escreva pelo menos 10 caracteres para o chamado ser classificado.",
     },
-    linhaDoFechamento: "O e-mail é o caminho mais curto até mim. LinkedIn, GitHub e o CV em PDF estão logo abaixo.",
+    linhaDoFechamento: "Tem trabalho repetitivo demais no seu processo? Me escreve contando como ele é feito hoje.",
     colunasDoRodape: { secoes: "Nesta página", canais: "Canais" },
     repositorio: "Repositório",
     voltar: "Voltar para a home",
@@ -141,7 +165,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     avisoRascunho: "Rascunho: texto ainda em revisão.",
     secoes: {
       experiencia: "Experiência profissional",
-      competencias: "Competências técnicas",
+      competencias: "Competências",
       formacao: "Formação",
     },
     barra: {
@@ -165,27 +189,41 @@ const dictionaries: Record<Locale, Dictionary> = {
     navegacaoDasSecoes: "Sections",
     menu: "Menu",
     pularParaConteudo: "Skip to content",
-    projetosEmDestaque: "Featured projects",
+    projetosEmDestaque: "Projects",
     verEstudoDeCaso: "Read case study",
     verDemo: "View demo",
     falarComigo: "Talk to me",
     verProjetos: "See projects",
-    fatoDaHero: "projects with a public repository on GitHub",
+    fatoDaHero: "In IT support, an AI agent already makes fixes I used to do by hand. I review the result.",
     sonda: {
       pecas: [
-        { nome: "Implementation", descricao: "The frame everything fits into." },
-        { nome: "AI", descricao: "The onboard computer." },
-        { nome: "Automation", descricao: "The ring that keeps the probe working on its own." },
+        { nome: "Implementation", descricao: "Understand how the work is done today, before changing it." },
+        { nome: "AI", descricao: "Do the repetitive part, with a person reviewing." },
+        { nome: "Automation", descricao: "Keep it running and flag it when something fails." },
       ],
       missao: "Built well, it travels on by itself.",
     },
-    numeros: {
-      titulo: "In numbers",
-      nota: "Counted from this site's content on every build, not typed by hand.",
-      estudos: "published case studies",
-      tecnologias: "distinct technologies across the project stacks",
+    triagem: {
+      convite: "Try it here: pick an example or write a ticket. It is the project's own rule, running in your browser. Nothing you type is sent.",
+      campo: "Ticket text",
+      rotuloDosExemplos: "Examples",
+      exemplos: [
+        { nome: "No internet", texto: "No internet. The network is down and the whole team is stuck at the office." },
+        { nome: "Locked account", texto: "Account locked. I need to join a meeting today and my password was locked, it's urgent." },
+        { nome: "Install a program", texto: "I would like to install the spreadsheet program on my laptop when possible." },
+        { nome: "New chair", texto: "I would like to know how to request a new chair for my desk." },
+      ],
+      assunto: "Subject",
+      urgencia: "Urgency",
+      prazo: "Reply within",
+      assuntos: { access: "Access", network: "Network", email: "Email", hardware: "Hardware", software: "Software", other: "Other" },
+      urgencias: { critical: "Critical", high: "High", normal: "Normal" },
+      horas: (n) => (n === 1 ? "1 hour" : `${n} hours`),
+      palavras: "Words that decided it",
+      semPalavras: "none it knows, so it joins the normal queue",
+      curto: "Write at least 10 characters for the ticket to be classified.",
     },
-    linhaDoFechamento: "Email is the shortest way to reach me. LinkedIn, GitHub and the PDF CV are right below.",
+    linhaDoFechamento: "Too much repetitive work in your process? Write to me and tell me how it is done today.",
     colunasDoRodape: { secoes: "On this page", canais: "Channels" },
     repositorio: "Repository",
     voltar: "Back to home",
@@ -205,7 +243,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     avisoRascunho: "Draft: text still under review.",
     secoes: {
       experiencia: "Work experience",
-      competencias: "Technical skills",
+      competencias: "Skills",
       formacao: "Education",
     },
     barra: {

@@ -1,6 +1,13 @@
 {
   "titulo": "LabReserve",
   "resumo": "Web system to check availability and book labs and equipment, with automated tests.",
+  "prova": {
+    "de": "2",
+    "deRotulo": "requests for the same slot",
+    "para": "1",
+    "paraRotulo": "confirmed booking",
+    "texto": "A system for booking labs and equipment. When two requests land on the same slot, the second is refused right away. Cancelling a booking frees the slot again."
+  },
   "estudoDeCaso": {
     "problema": "Booking labs and equipment without a central system leads to schedule conflicts and manual control. The project also tested how to build a working app with AI agents following a plan, tests and review.",
     "decisoes": [
