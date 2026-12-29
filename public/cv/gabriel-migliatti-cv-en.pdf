@@ -12,49 +12,47 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 3881 >>
+<< /Length 3708 >>
 stream
 BT /F2 20 Tf 45 772.0 Td (Gabriel Migliatti) Tj ET
-BT /F1 11 Tf 45 752.3 Td (Implementation and helpdesk analyst, with automation and development as a differentiator) Tj ET
+BT /F1 11 Tf 45 752.3 Td (Process automation with AI, built on IT support and implementation work) Tj ET
 BT /F1 10 Tf 45 735.8 Td (Open to 100% remote work, including international companies. Also open to freelance projects.) Tj ET
 BT /F1 10 Tf 45 715.3 Td (S\343o Paulo, SP  \225  gabriel.migliatti@icloud.com) Tj ET
 BT /F1 10 Tf 45 700.8 Td (LinkedIn: https://www.linkedin.com/in/gabriel-migliatti) Tj ET
 BT /F1 10 Tf 45 686.3 Td (GitHub: https://github.com/Migliatti) Tj ET
 BT /F2 12 Tf 45 657.3 Td (Work experience) Tj ET
-BT /F2 10 Tf 45 638.8 Td (Implementation and Helpdesk Analyst | Speedpro Consultoria \(PJ contractor\), assigned to an engineering and) Tj ET
-BT /F2 10 Tf 45 626.3 Td (architecture company) Tj ET
-BT /F1 10 Tf 45 611.8 Td (Jun 2025 \226 Present) Tj ET
-BT /F1 10 Tf 55 597.3 Td (\225  Technical support and incident diagnosis for Windows, Microsoft 365, remote access, networks and) Tj ET
-BT /F1 10 Tf 65 584.8 Td (business software.) Tj ET
-BT /F1 10 Tf 55 570.3 Td (\225  Automation and standardization of administrative routines with PowerShell, technical documentation and) Tj ET
-BT /F1 10 Tf 65 557.8 Td (reusable procedures.) Tj ET
-BT /F1 10 Tf 55 543.3 Td (\225  Analysis of logs and recurring failures: Windows events, authentication, corporate email and software) Tj ET
-BT /F1 10 Tf 65 530.8 Td (integrations.) Tj ET
-BT /F1 10 Tf 55 516.3 Td (\225  Inventory of equipment, licenses and IT assets, with an Excel control base and detection of underused) Tj ET
-BT /F1 10 Tf 65 503.8 Td (tools.) Tj ET
-BT /F2 10 Tf 45 485.3 Td (Performance Analyst | Aloha011 \226 Fashion Retail) Tj ET
-BT /F1 10 Tf 45 470.8 Td (Apr 2024 \226 Feb 2025) Tj ET
-BT /F1 10 Tf 55 456.3 Td (\225  Tracking of metrics in Google Sheets, analysis of deviations and reports to support sales decisions.) Tj ET
-BT /F1 10 Tf 55 441.8 Td (\225  Mapping of failures in the customer relationship flow and an improvement proposal adopted by the team.) Tj ET
-BT /F2 12 Tf 45 412.8 Td (Featured projects) Tj ET
-BT /F2 10 Tf 45 394.3 Td (LabReserve | TypeScript, React, SQLite) Tj ET
-BT /F1 10 Tf 45 379.8 Td (Web system to check availability and book labs and equipment, with automated tests.) Tj ET
-BT /F1 10 Tf 45 365.3 Td (https://github.com/Migliatti/labreserve) Tj ET
-BT /F2 10 Tf 45 346.8 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
-BT /F1 10 Tf 45 332.3 Td (Open source catalog of reusable skills and workflows for AI agents, installable in Claude Code and Codex.) Tj ET
-BT /F1 10 Tf 45 317.8 Td (https://github.com/Migliatti/grimoire) Tj ET
-BT /F2 10 Tf 45 299.3 Td (Backend challenge: wagering processor | TypeScript, Bun, NestJS, Docker Compose) Tj ET
-BT /F1 10 Tf 45 284.8 Td (Technical challenge from a hiring process: a financial service that processes bets from several game) Tj ET
-BT /F1 10 Tf 45 272.3 Td (providers, with per-wallet balance, append-only ledger, persistent idempotency and asynchronous processing) Tj ET
-BT /F1 10 Tf 45 259.8 Td (via SQS. Built with AI assistance.) Tj ET
-BT /F1 10 Tf 45 245.3 Td (https://github.com/Migliatti/backend-challenge) Tj ET
-BT /F2 12 Tf 45 216.3 Td (Technical skills) Tj ET
-BT /F1 10 Tf 45 201.8 Td (Development: Python, TypeScript, JavaScript, React, Node.js, HTML5, SQL, PostgreSQL, REST APIs, JSON, HTTP) Tj ET
-BT /F1 10 Tf 45 187.3 Td (Tools: Git/GitHub, Docker, Linux, Windows, PowerShell, Vercel, Microsoft 365) Tj ET
-BT /F1 10 Tf 45 172.8 Td (Practices: Automated testing, Technical documentation, Automation, AI agents, Incident diagnosis) Tj ET
-BT /F2 12 Tf 45 143.8 Td (Education) Tj ET
-BT /F1 10 Tf 45 129.3 Td (Computer Science | Universidade Cruzeiro do Sul \(expected graduation: Jun 2030\)) Tj ET
-BT /F1 10 Tf 45 114.8 Td (Intermediate English, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): technical reading and communication) Tj ET
+BT /F2 10 Tf 45 638.8 Td (Implementation and Helpdesk Analyst | Speedpro Consultoria \(PJ contractor\), assigned to a corporate client) Tj ET
+BT /F1 10 Tf 45 624.3 Td (Jun 2025 \226 Present) Tj ET
+BT /F1 10 Tf 55 609.8 Td (\225  I use an AI agent in the browser to automate fixes I used to do by hand, and I review the result.) Tj ET
+BT /F1 10 Tf 55 595.3 Td (\225  I use AI to write PowerShell scripts that support helpdesk routines.) Tj ET
+BT /F1 10 Tf 55 580.8 Td (\225  I diagnose incidents in Windows, Microsoft 365, remote access, networks and business software.) Tj ET
+BT /F1 10 Tf 55 566.3 Td (\225  I analyze logs and recurring failures and document the solution.) Tj ET
+BT /F1 10 Tf 55 551.8 Td (\225  I track equipment, licenses and IT assets in a spreadsheet.) Tj ET
+BT /F2 10 Tf 45 533.3 Td (Performance Analyst | Aloha011 \226 Fashion Retail) Tj ET
+BT /F1 10 Tf 45 518.8 Td (Apr 2024 \226 Feb 2025) Tj ET
+BT /F1 10 Tf 55 504.3 Td (\225  I tracked sales metrics in Google Sheets and explained the deviations.) Tj ET
+BT /F1 10 Tf 55 489.8 Td (\225  I mapped failures in customer relationships and proposed an improvement the team adopted.) Tj ET
+BT /F2 12 Tf 45 460.8 Td (Featured projects) Tj ET
+BT /F2 10 Tf 45 442.3 Td (Backend challenge | TypeScript, Bun, NestJS, Docker Compose) Tj ET
+BT /F1 10 Tf 45 427.8 Td (Technical challenge from a hiring process: a financial service that processes bets from several game) Tj ET
+BT /F1 10 Tf 45 415.3 Td (providers, with per-wallet balance, append-only ledger, persistent idempotency and asynchronous processing) Tj ET
+BT /F1 10 Tf 45 402.8 Td (via SQS. Built with AI assistance.) Tj ET
+BT /F1 10 Tf 45 388.3 Td (https://github.com/Migliatti/backend-challenge) Tj ET
+BT /F2 10 Tf 45 369.8 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
+BT /F1 10 Tf 45 355.3 Td (Open source catalog of reusable skills and workflows for AI agents, installable in Claude Code and Codex.) Tj ET
+BT /F1 10 Tf 45 340.8 Td (https://github.com/Migliatti/grimoire) Tj ET
+BT /F2 10 Tf 45 322.3 Td (LabReserve | TypeScript, React, SQLite) Tj ET
+BT /F1 10 Tf 45 307.8 Td (Web system to check availability and book labs and equipment, with automated tests.) Tj ET
+BT /F1 10 Tf 45 293.3 Td (https://github.com/Migliatti/labreserve) Tj ET
+BT /F2 12 Tf 45 264.3 Td (Technical skills) Tj ET
+BT /F1 10 Tf 45 249.8 Td (At work: Windows, Microsoft 365, Networks and remote access, Incident diagnosis, Technical documentation,) Tj ET
+BT /F1 10 Tf 45 237.3 Td (AI agent in the browser, AI-written PowerShell, Google Sheets) Tj ET
+BT /F1 10 Tf 45 222.8 Td (In projects, with AI assistance: TypeScript, JavaScript, React, NestJS, Docker, Playwright, Claude Code,) Tj ET
+BT /F1 10 Tf 45 210.3 Td (Codex) Tj ET
+BT /F1 10 Tf 45 195.8 Td (Studying now: Python, SQL, n8n, APIs, HTTP and JSON, Git and GitHub) Tj ET
+BT /F2 12 Tf 45 166.8 Td (Education) Tj ET
+BT /F1 10 Tf 45 152.3 Td (Computer Science | Universidade Cruzeiro do Sul \(expected graduation: Jun 2030\)) Tj ET
+BT /F1 10 Tf 45 137.8 Td (Intermediate English, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): technical reading and communication) Tj ET
 endstream
 endobj
 6 0 obj
@@ -71,10 +69,10 @@ xref
 0000000126 00000 n 
 0000000223 00000 n 
 0000000325 00000 n 
-0000004258 00000 n 
-0000004394 00000 n 
+0000004085 00000 n 
+0000004221 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-4475
+4302
 %%EOF

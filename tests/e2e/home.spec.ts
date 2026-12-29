@@ -5,9 +5,9 @@ const homes = [
     path: "/pt",
     htmlLang: "pt-BR",
     title:
-      "Gabriel Migliatti | Analista de implementação e helpdesk, com automação e desenvolvimento como diferencial",
+      "Gabriel Migliatti | Automação de processos com IA, com base em suporte e implantação de TI",
     posicionamento:
-      "Analista de implementação e helpdesk, com automação e desenvolvimento como diferencial",
+      "Automação de processos com IA, com base em suporte e implantação de TI",
     selectorLabel: "Idioma",
     current: "PT",
     repositorio: "Repositório",
@@ -18,9 +18,9 @@ const homes = [
     path: "/en",
     htmlLang: "en",
     title:
-      "Gabriel Migliatti | Implementation and helpdesk analyst, with automation and development as a differentiator",
+      "Gabriel Migliatti | Process automation with AI, built on IT support and implementation work",
     posicionamento:
-      "Implementation and helpdesk analyst, with automation and development as a differentiator",
+      "Process automation with AI, built on IT support and implementation work",
     selectorLabel: "Language",
     current: "EN",
     repositorio: "Repository",
@@ -41,11 +41,11 @@ for (const home of homes) {
       );
     });
 
-    test("lista os 4 Outros projetos com links, sem Demo", async ({ page }) => {
+    test("lista a triagem e os 3 Outros projetos com links, sem Demo", async ({ page }) => {
       await page.goto(home.path);
 
       const itens = page.getByTestId("outro-projeto");
-      await expect(itens).toHaveCount(4);
+      await expect(itens).toHaveCount(3);
 
       await expect(page.locator('[data-projeto="sciencily"]')).toHaveCount(0);
       await expect(page.getByTestId("em-desenvolvimento")).toHaveCount(0);

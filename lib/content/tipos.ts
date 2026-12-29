@@ -18,11 +18,20 @@ export const tiposDeEvidencia = [
 ] as const;
 export type TipoDeEvidencia = (typeof tiposDeEvidencia)[number];
 
+/** Desenhos em HTML de components/Desenho.tsx. */
+export const desenhos = [
+  "grimoire-catalogo",
+  "grimoire-empacotamento",
+  "labreserve-arquitetura",
+  "labreserve-fluxo-de-reserva",
+] as const;
+export type NomeDoDesenho = (typeof desenhos)[number];
+
 /**
  * O que substitui o Demo quando não há um.
  *
- * - `ilustracao`: imagem desenhada por nós (não é captura de tela). `url` é um
- *   caminho local em `/ilustracoes/` e `alt` é obrigatório.
+ * - `ilustracao`: desenho feito por nós (não é captura de tela). `desenho` diz
+ *   qual (components/Desenho.tsx), no lugar da `url`, e `alt` é obrigatório.
  * - `captura`/`gif`: imagem do projeto rodando, com URL local ou http(s),
  *   `alt` e dimensões originais (`largura`/`altura`) obrigatórios.
  * - `codigo`: `trecho` é o código exibido; `url` leva ao arquivo no repositório.
@@ -35,14 +44,12 @@ export type Evidencia = {
    * idioma. Evidência visual não tem legenda: o que a imagem mostra vai no `alt`.
    */
   legenda?: string;
-  url: string;
+  /** Obrigatória em toda Evidência, menos em `ilustracao`. */
+  url?: string;
+  /** Obrigatório em `ilustracao`. */
+  desenho?: NomeDoDesenho;
   /** Texto alternativo por idioma (obrigatório em toda Evidência visual). */
   alt?: string;
-  /**
-   * Texto alternativo do diagrama compacto dos cartões (só em `ilustracao`,
-   * opcional, por idioma). Sem ele, o cartão usa `alt`.
-   */
-  altCompacto?: string;
   /** Dimensões originais em pixels (obrigatórias em `captura` e `gif`). */
   largura?: number;
   altura?: number;
@@ -88,8 +95,18 @@ type ProjetoBase = {
   evidencias: Evidencia[];
 };
 
+/** O que o projeto muda, em dois números e uma explicação para quem não é da área. */
+export type Prova = {
+  de: string;
+  deRotulo: string;
+  para: string;
+  paraRotulo: string;
+  texto: string;
+};
+
 export type ProjetoEmDestaque = ProjetoBase & {
   tipo: "destaque";
+  prova: Prova;
   estudoDeCaso: EstudoDeCaso;
 };
 

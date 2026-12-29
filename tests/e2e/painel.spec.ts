@@ -24,14 +24,14 @@ for (const path of ["/pt", "/en", "/pt/projetos/labreserve", "/pt/projetos/grimo
 }
 
 for (const path of ["/pt", "/en"]) {
-  test(`home ${path}: projetos, cargos e competências são linhas com nome e conteúdo lado a lado`, async ({
+  test(`home ${path}: estudos de caso, cargo anterior e formação são linhas com dois lados`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     const linhas = page.locator(".registro");
-    // 3 destaques, 4 outros projetos, 2 cargos, 3 grupos e a formação.
-    await expect(linhas).toHaveCount(13);
+    // 3 destaques, o cargo anterior e a formação (ADR 0013).
+    await expect(linhas).toHaveCount(5);
     const medidas = await linhas.evaluateAll((els) =>
       els.map((el) => {
         const [a, b] = [...el.children].map((c) => c.getBoundingClientRect());

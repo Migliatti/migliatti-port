@@ -1,55 +1,42 @@
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
+import { ID_DA_TRIAGEM } from "@/components/Triagem";
 import { listarOutrosProjetos } from "@/lib/content";
-import { Secao } from "@/components/Secao";
 import { getDictionary, type Locale } from "@/lib/dictionary";
-import { EvidenciaVisual, ehEvidenciaVisual } from "@/components/EvidenciaVisual";
 
+/** Lista curta no fim da seção de projetos; a triagem já apareceu no topo dela. */
 export function OutrosProjetos({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   const t = dict.outrosProjetos;
-  const projetos = listarOutrosProjetos(lang);
+  const projetos = listarOutrosProjetos(lang).filter((p) => p.id !== ID_DA_TRIAGEM);
 
   return (
-    <Secao idDoTitulo="outros-projetos" titulo={t.titulo}>
-      <ul>
+    <div className="outros">
+      <h3 id="outros-projetos" className="registro-nome">
+        {t.titulo}
+      </h3>
+      <ul className="outros-lista">
         {projetos.map((projeto) => (
-          <li
-            key={projeto.id}
-            data-testid="outro-projeto"
-            data-projeto={projeto.id}
-            className="registro"
-          >
-            <div>
-              <h3 className="registro-nome">{projeto.titulo}</h3>
-              {projeto.estado === "em-desenvolvimento" && (
-                <p data-testid="em-desenvolvimento" className="chip chip-aviso">
-                  {t.emDesenvolvimento}
-                </p>
-              )}
-            </div>
-            <div className="outro-corpo">
-              <p>{projeto.resumo}</p>
-              <p className="outro-links">
-                <a href={projeto.repositorio} target="_blank" rel="noopener noreferrer" className="link-alvo underline">
-                  {t.repositorio}
-                  <AvisoNovaAba texto={dict.abreEmNovaAba} />
-                </a>
-                {projeto.demo && (
-                  <a href={projeto.demo} target="_blank" rel="noopener noreferrer" className="link-demo link-alvo underline">
-                    {t.demo}
-                    <AvisoNovaAba texto={dict.abreEmNovaAba} />
-                  </a>
-                )}
+          <li key={projeto.id} data-testid="outro-projeto" data-projeto={projeto.id} className="outro">
+            <h4 className="outro-nome">{projeto.titulo}</h4>
+            {projeto.estado === "em-desenvolvimento" && (
+              <p data-testid="em-desenvolvimento" className="chip chip-aviso">
+                {t.emDesenvolvimento}
               </p>
-              {projeto.evidencias.filter(ehEvidenciaVisual).map((evidencia, i) => (
-                <div key={evidencia.url} className="outro-projeto-evidencia">
-                  <EvidenciaVisual demo={projeto.demo} evidencia={evidencia} lang={lang} prefixo={`outro-${projeto.id}-${i}`} compacta />
-                </div>
-              ))}
-            </div>
+            )}
+            <p>{projeto.resumo}</p>
+            <a href={projeto.repositorio} target="_blank" rel="noopener noreferrer" className="link-alvo underline underline-offset-4">
+              {t.repositorio}
+              <AvisoNovaAba texto={dict.abreEmNovaAba} />
+            </a>
+            {projeto.demo && (
+              <a href={projeto.demo} target="_blank" rel="noopener noreferrer" className="link-demo link-alvo underline underline-offset-4">
+                {t.demo}
+                <AvisoNovaAba texto={dict.abreEmNovaAba} />
+              </a>
+            )}
           </li>
         ))}
       </ul>
-    </Secao>
+    </div>
   );
 }

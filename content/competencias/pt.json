@@ -1,40 +1,38 @@
 [
   {
-    "nome": "Desenvolvimento",
+    "nome": "No trabalho",
     "itens": [
-      "Python",
+      "Windows",
+      "Microsoft 365",
+      "Redes e acesso remoto",
+      "Diagnóstico de incidentes",
+      "Documentação técnica",
+      "Agente de IA no navegador",
+      "PowerShell escrito por IA",
+      "Google Sheets"
+    ]
+  },
+  {
+    "nome": "Em projetos, com apoio de IA",
+    "itens": [
       "TypeScript",
       "JavaScript",
       "React",
-      "Node.js",
-      "HTML5",
-      "SQL",
-      "PostgreSQL",
-      "APIs REST",
-      "JSON",
-      "HTTP"
-    ]
-  },
-  {
-    "nome": "Ferramentas",
-    "itens": [
-      "Git/GitHub",
+      "NestJS",
       "Docker",
-      "Linux",
-      "Windows",
-      "PowerShell",
-      "Vercel",
-      "Microsoft 365"
+      "Playwright",
+      "Claude Code",
+      "Codex"
     ]
   },
   {
-    "nome": "Práticas",
+    "nome": "Estudando agora",
     "itens": [
-      "Testes automatizados",
-      "Documentação técnica",
-      "Automação",
-      "Agentes de IA",
-      "Diagnóstico de incidentes"
+      "Python",
+      "SQL",
+      "n8n",
+      "APIs, HTTP e JSON",
+      "Git e GitHub"
     ]
   }
 ]

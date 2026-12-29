@@ -9,15 +9,23 @@ O site inteiro, publicado em português e inglês, cujo objetivo é gerar contat
 _Avoid_: Página, landing
 
 **Posicionamento**:
-A frase que diz quem Gabriel é profissionalmente: "Analista de implementação e helpdesk, com automação e desenvolvimento como diferencial". Não traz nível; implementação e helpdesk são o substantivo, e automação e desenvolvimento são o diferencial. Atualizada em 18/11/2026.
+A frase que diz quem Gabriel é profissionalmente: "Automação de processos com IA, com base em suporte e implantação de TI". Não traz nível; automação com IA é o que ele faz, e suporte e implantação são a experiência de trabalho que sustenta isso. Atualizada em 29/12/2026 (`docs/adr/0013-conteudo-e-ordem-da-home.md`).
 _Avoid_: Slogan, bio
 
 **Projeto em destaque**:
-Projeto com página própria de estudo de caso. São três: `labreserve`, `grimoire` e `backend-challenge`.
+Projeto com página própria de estudo de caso. São três: `backend-challenge`, `grimoire` e `labreserve`. Aparece com a **Prova** na home, na abertura do **Estudo de caso** e na lista de outros estudos.
 _Avoid_: Projeto principal, featured
 
+**Prova**:
+O que um projeto em destaque muda, em dois números (antes e depois) e uma explicação para quem não é da área. Os números saem do estudo de caso ou do repositório.
+_Avoid_: Métrica, resultado
+
+**Triagem**:
+O projeto `n8n-support-triage`, que abre a seção de projetos com a regra dele rodando na página (`lib/triagem.ts`). É um **Outro projeto**: não tem estudo de caso.
+_Avoid_: Demo, simulador
+
 **Outro projeto**:
-Projeto listado com uma linha e link, sem estudo de caso: `relogio-do-lead` (automação em n8n, pouco desenvolvida) e o site da ONG "Mãos que Transformam".
+Projeto sem estudo de caso, com resumo e link: `n8n-support-triage` (a **Triagem**), `relogio-do-lead`, `qa-playwright-demo` e `atendimento-sp156-dados`.
 _Avoid_: Projeto secundário
 
 **Estudo de caso**:
@@ -49,7 +57,7 @@ Animação curta (até ~800ms, em CSS) que acontece uma vez por página, no carr
 _Avoid_: Efeito, transição de página
 
 **Experiência profissional**:
-Seção curta com os cargos da Speedpro (alocado em empresa de engenharia e arquitetura) e da Aloha011, focada em automação e diagnóstico. Não nomear o cliente onde o Gabriel está alocado (confidencialidade do contrato).
+Seção curta com os cargos da Speedpro (alocado em cliente corporativo) e da Aloha011, focada em automação e diagnóstico. Não nomear o cliente onde o Gabriel está alocado, nem o setor dele (confidencialidade do contrato).
 _Avoid_: Trabalhos, histórico
 
 **Canal de contato**:

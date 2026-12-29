@@ -1,40 +1,38 @@
 [
   {
-    "nome": "Development",
+    "nome": "At work",
     "itens": [
-      "Python",
+      "Windows",
+      "Microsoft 365",
+      "Networks and remote access",
+      "Incident diagnosis",
+      "Technical documentation",
+      "AI agent in the browser",
+      "AI-written PowerShell",
+      "Google Sheets"
+    ]
+  },
+  {
+    "nome": "In projects, with AI assistance",
+    "itens": [
       "TypeScript",
       "JavaScript",
       "React",
-      "Node.js",
-      "HTML5",
-      "SQL",
-      "PostgreSQL",
-      "REST APIs",
-      "JSON",
-      "HTTP"
-    ]
-  },
-  {
-    "nome": "Tools",
-    "itens": [
-      "Git/GitHub",
+      "NestJS",
       "Docker",
-      "Linux",
-      "Windows",
-      "PowerShell",
-      "Vercel",
-      "Microsoft 365"
+      "Playwright",
+      "Claude Code",
+      "Codex"
     ]
   },
   {
-    "nome": "Practices",
+    "nome": "Studying now",
     "itens": [
-      "Automated testing",
-      "Technical documentation",
-      "Automation",
-      "AI agents",
-      "Incident diagnosis"
+      "Python",
+      "SQL",
+      "n8n",
+      "APIs, HTTP and JSON",
+      "Git and GitHub"
     ]
   }
 ]

@@ -7,7 +7,7 @@ for (const path of ["/pt", "/en"]) {
     }) => {
       await page.goto(path);
       const secoes = page.locator("main .secao-titulo");
-      expect(await secoes.count()).toBe(6);
+      expect(await secoes.count()).toBe(4);
 
       const info = await secoes.evaluateAll((nos) =>
         nos.map((n) => {
@@ -26,7 +26,7 @@ for (const path of ["/pt", "/en"]) {
       }
       // Nada de nó extra no DOM: o nome acessível da seção segue sendo o título.
       await expect(
-        page.getByRole("region", { name: /Projetos em destaque|Featured projects/ }),
+        page.getByRole("region", { name: /^(Projetos|Projects)$/ }),
       ).toBeVisible();
     });
 
@@ -81,7 +81,7 @@ for (const path of ["/pt", "/en"]) {
             const escalas = await page.locator("main .secao-titulo").evaluateAll((nos) =>
               nos.map((n) => new DOMMatrix(getComputedStyle(n, "::after").transform).a),
             );
-            return escalas.length === 6 && escalas.every((e) => e > 0.99);
+            return escalas.length === 4 && escalas.every((e) => e > 0.99);
           })
           .toBe(true);
       });

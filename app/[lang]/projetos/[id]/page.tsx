@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import Link from "next/link";
+import { Prova } from "@/components/Prova";
 import { Rodape } from "@/components/Rodape";
 import { notFound } from "next/navigation";
 import { BarraFixa } from "@/components/BarraFixa";
@@ -116,6 +117,7 @@ export default async function EstudoDeCasoPage({
             <h1 className="estudo-titulo">{projeto.titulo}</h1>
           </div>
           <div className="estudo-hero-texto">
+            <Prova prova={projeto.prova} />
             <p className="estudo-resumo">{projeto.resumo}</p>
             <div className="estudo-acoes">
               {projeto.demo && (
@@ -138,25 +140,10 @@ export default async function EstudoDeCasoPage({
               >
                 {dict.repositorio}
               <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
+              <p className="registro-dado estudo-estado" data-estado={projeto.estado}>
+                {t.estados[projeto.estado]}
+              </p>
             </div>
-            <dl className="estudo-fatos">
-              <div>
-                <dt>{t.estado}</dt>
-                <dd>
-                  <span className="estudo-estado" data-estado={projeto.estado}>
-                    {t.estados[projeto.estado]}
-                  </span>
-                </dd>
-              </div>
-              <div>
-                <dt>{dict.stack}</dt>
-                <dd>{t.tecnologias(projeto.stack.length)}</dd>
-              </div>
-              <div>
-                <dt>{t.demo}</dt>
-                <dd>{projeto.demo ? t.demoPublicado : t.semDemo}</dd>
-              </div>
-            </dl>
           </div>
           {principal && (
             <div
@@ -167,14 +154,13 @@ export default async function EstudoDeCasoPage({
                 demo={projeto.demo}
                 evidencia={principal}
                 lang={lang}
-                prefixo={`ilustracao-${indicePrincipal}`}
                 prioritaria
               />
             </div>
           )}
         </div>
         <Secao idDoTitulo="problema" titulo={dict.problema}>
-          <p className="estudo-enunciado">{estudo.problema}</p>
+          <p className="estudo-abertura">{estudo.problema}</p>
         </Secao>
         <Secao idDoTitulo="decisoes" titulo={dict.decisoes}>
           <ul className="estudo-decisoes">
@@ -193,14 +179,15 @@ export default async function EstudoDeCasoPage({
             ))}
           </ul>
         </Secao>
-        <Secao idDoTitulo="resultado" titulo={dict.resultado}>
-          <p className="estudo-enunciado">{estudo.resultado}</p>
-        </Secao>
-        <Secao idDoTitulo="aprendizado" titulo={dict.aprendizado}>
-          <p className="estudo-enunciado">{estudo.aprendizado}</p>
-        </Secao>
+        <div className="estudo-dupla">
+          <Secao idDoTitulo="resultado" titulo={dict.resultado}>
+            <p className="estudo-enunciado">{estudo.resultado}</p>
+          </Secao>
+          <Secao idDoTitulo="aprendizado" titulo={dict.aprendizado}>
+            <p className="estudo-enunciado">{estudo.aprendizado}</p>
+          </Secao>
+        </div>
         <Secao
-         
           idDoTitulo="uso-de-ia"
           titulo={dict.usoDeIA}
           testId="uso-de-ia"
@@ -237,7 +224,6 @@ export default async function EstudoDeCasoPage({
                       demo={projeto.demo}
                       evidencia={evidencia}
                       lang={lang}
-                      prefixo={`ilustracao-${i}`}
                     />
                   )}
                   {evidencia.tipo === "codigo" && (
@@ -302,11 +288,12 @@ export default async function EstudoDeCasoPage({
             {outros.map((outro) => (
               <li key={outro.id}>
                 <Link href={`/${lang}/projetos/${outro.id}`} className="registro estudo-proximo">
-                  <span className="estudo-proximo-titulo">{outro.titulo}</span>
-                  <span className="estudo-proximo-resumo">{outro.resumo}</span>
-                  <span className="botao botao-secundario estudo-proximo-acao">
-                    {t.lerEstudo}
-                  </span>
+                  <Prova prova={outro.prova} />
+                  <div className="estudo-proximo-texto">
+                    <p className="estudo-proximo-titulo">{outro.titulo}</p>
+                    <p>{outro.prova.texto}</p>
+                    <span className="botao botao-secundario">{t.lerEstudo}</span>
+                  </div>
                 </Link>
               </li>
             ))}

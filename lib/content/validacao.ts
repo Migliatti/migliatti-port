@@ -57,7 +57,7 @@ export function link(
 
 const CAMINHO_LOCAL = /^\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|jpg|jpeg|webp|gif)$/;
 
-/** Caminho de arquivo público do próprio site (ex.: `/ilustracoes/x.svg`). */
+/** Caminho de arquivo público do próprio site (ex.: `/capturas/x.png`). */
 export function caminhoLocal(
   obj: Record<string, unknown>,
   campo: string,
@@ -67,7 +67,7 @@ export function caminhoLocal(
   const valor = texto(obj, campo, onde, erros);
   if (valor !== "" && !CAMINHO_LOCAL.test(valor)) {
     erros.push(
-      `${onde}: "${campo}" não é um caminho local válido (ex.: "/ilustracoes/nome.svg"): "${valor}"`,
+      `${onde}: "${campo}" não é um caminho local válido (ex.: "/capturas/nome.png"): "${valor}"`,
     );
   }
   return valor;

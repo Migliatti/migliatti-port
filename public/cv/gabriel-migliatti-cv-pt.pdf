@@ -12,54 +12,49 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 4316 >>
+<< /Length 3978 >>
 stream
 BT /F2 20 Tf 45 772.0 Td (Gabriel Migliatti) Tj ET
-BT /F1 11 Tf 45 752.3 Td (Analista de implementa\347\343o e helpdesk, com automa\347\343o e desenvolvimento como diferencial) Tj ET
+BT /F1 11 Tf 45 752.3 Td (Automa\347\343o de processos com IA, com base em suporte e implanta\347\343o de TI) Tj ET
 BT /F1 10 Tf 45 735.8 Td (Aberto a trabalho 100% remoto, inclusive em empresas do exterior. Tamb\351m aberto a projetos freelance.) Tj ET
 BT /F1 10 Tf 45 715.3 Td (S\343o Paulo, SP  \225  gabriel.migliatti@icloud.com) Tj ET
 BT /F1 10 Tf 45 700.8 Td (LinkedIn: https://www.linkedin.com/in/gabriel-migliatti) Tj ET
 BT /F1 10 Tf 45 686.3 Td (GitHub: https://github.com/Migliatti) Tj ET
 BT /F2 12 Tf 45 657.3 Td (Experi\352ncia profissional) Tj ET
-BT /F2 10 Tf 45 638.8 Td (Analista de Implementa\347\343o e Helpdesk | Speedpro Consultoria \(prestador PJ\), alocado em empresa de) Tj ET
-BT /F2 10 Tf 45 626.3 Td (engenharia e arquitetura) Tj ET
-BT /F1 10 Tf 45 611.8 Td (Jun/2025 \226 Atual) Tj ET
-BT /F1 10 Tf 55 597.3 Td (\225  Suporte t\351cnico e diagn\363stico de incidentes em Windows, Microsoft 365, acesso remoto, redes e) Tj ET
-BT /F1 10 Tf 65 584.8 Td (softwares corporativos.) Tj ET
-BT /F1 10 Tf 55 570.3 Td (\225  Automa\347\343o e padroniza\347\343o de rotinas administrativas com PowerShell, documenta\347\343o t\351cnica e) Tj ET
-BT /F1 10 Tf 65 557.8 Td (procedimentos reutiliz\341veis.) Tj ET
-BT /F1 10 Tf 55 543.3 Td (\225  An\341lise de logs e falhas recorrentes: eventos do Windows, autentica\347\343o, e-mail corporativo e) Tj ET
-BT /F1 10 Tf 65 530.8 Td (integra\347\365es de software.) Tj ET
-BT /F1 10 Tf 55 516.3 Td (\225  Mapeamento de equipamentos, licen\347as e ativos de TI, com base de controle em Excel e identifica\347\343o de) Tj ET
-BT /F1 10 Tf 65 503.8 Td (ferramentas subutilizadas.) Tj ET
-BT /F2 10 Tf 45 485.3 Td (Analista de Performance | Aloha011 \226 Varejo de Moda) Tj ET
-BT /F1 10 Tf 45 470.8 Td (Abr/2024 \226 Fev/2025) Tj ET
-BT /F1 10 Tf 55 456.3 Td (\225  Monitoramento de indicadores em Google Sheets, an\341lise de desvios e reportes para apoio \340 decis\343o) Tj ET
-BT /F1 10 Tf 65 443.8 Td (comercial.) Tj ET
-BT /F1 10 Tf 55 429.3 Td (\225  Mapeamento de falhas no fluxo de relacionamento com clientes e proposta de melhoria adotada pela) Tj ET
-BT /F1 10 Tf 65 416.8 Td (equipe.) Tj ET
-BT /F2 12 Tf 45 387.8 Td (Projetos em destaque) Tj ET
-BT /F2 10 Tf 45 369.3 Td (LabReserve | TypeScript, React, SQLite) Tj ET
-BT /F1 10 Tf 45 354.8 Td (Sistema web para consultar disponibilidade e reservar laborat\363rios e equipamentos, com testes) Tj ET
-BT /F1 10 Tf 45 342.3 Td (automatizados.) Tj ET
-BT /F1 10 Tf 45 327.8 Td (https://github.com/Migliatti/labreserve) Tj ET
-BT /F2 10 Tf 45 309.3 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
-BT /F1 10 Tf 45 294.8 Td (Cat\341logo open source de skills e workflows reutiliz\341veis para agentes de IA, instal\341vel em Claude Code e) Tj ET
-BT /F1 10 Tf 45 282.3 Td (Codex.) Tj ET
-BT /F1 10 Tf 45 267.8 Td (https://github.com/Migliatti/grimoire) Tj ET
-BT /F2 10 Tf 45 249.3 Td (Backend challenge: processador de apostas | TypeScript, Bun, NestJS, Docker Compose) Tj ET
-BT /F1 10 Tf 45 234.8 Td (Desafio t\351cnico de processo seletivo: servi\347o financeiro que processa apostas de v\341rios provedores de) Tj ET
-BT /F1 10 Tf 45 222.3 Td (jogos, com saldo por wallet, ledger append-only, idempot\352ncia persistente e processamento ass\355ncrono por) Tj ET
-BT /F1 10 Tf 45 209.8 Td (SQS. Feito com apoio de IA.) Tj ET
-BT /F1 10 Tf 45 195.3 Td (https://github.com/Migliatti/backend-challenge) Tj ET
-BT /F2 12 Tf 45 166.3 Td (Compet\352ncias t\351cnicas) Tj ET
-BT /F1 10 Tf 45 151.8 Td (Desenvolvimento: Python, TypeScript, JavaScript, React, Node.js, HTML5, SQL, PostgreSQL, APIs REST, JSON,) Tj ET
-BT /F1 10 Tf 45 139.3 Td (HTTP) Tj ET
-BT /F1 10 Tf 45 124.8 Td (Ferramentas: Git/GitHub, Docker, Linux, Windows, PowerShell, Vercel, Microsoft 365) Tj ET
-BT /F1 10 Tf 45 110.3 Td (Pr\341ticas: Testes automatizados, Documenta\347\343o t\351cnica, Automa\347\343o, Agentes de IA, Diagn\363stico de incidentes) Tj ET
-BT /F2 12 Tf 45 81.3 Td (Forma\347\343o) Tj ET
-BT /F1 10 Tf 45 66.8 Td (Ci\352ncia da Computa\347\343o | Universidade Cruzeiro do Sul \(previs\343o de conclus\343o: Jun/2030\)) Tj ET
-BT /F1 10 Tf 45 52.3 Td (Ingl\352s intermedi\341rio, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): leitura t\351cnica e comunica\347\343o) Tj ET
+BT /F2 10 Tf 45 638.8 Td (Analista de Implementa\347\343o e Helpdesk | Speedpro Consultoria \(prestador PJ\), alocado em cliente corporativo) Tj ET
+BT /F1 10 Tf 45 624.3 Td (Jun/2025 \226 Atual) Tj ET
+BT /F1 10 Tf 55 609.8 Td (\225  Automatizo com um agente de IA no navegador corre\347\365es de problemas que antes eu fazia manualmente, e) Tj ET
+BT /F1 10 Tf 65 597.3 Td (reviso o resultado.) Tj ET
+BT /F1 10 Tf 55 582.8 Td (\225  Uso IA para escrever scripts PowerShell de apoio \340s rotinas de suporte.) Tj ET
+BT /F1 10 Tf 55 568.3 Td (\225  Diagnostico incidentes em Windows, Microsoft 365, acesso remoto, redes e softwares corporativos.) Tj ET
+BT /F1 10 Tf 55 553.8 Td (\225  Analiso logs e falhas que se repetem e documento a solu\347\343o.) Tj ET
+BT /F1 10 Tf 55 539.3 Td (\225  Controlo equipamentos, licen\347as e ativos de TI em planilha.) Tj ET
+BT /F2 10 Tf 45 520.8 Td (Analista de Performance | Aloha011 \226 Varejo de Moda) Tj ET
+BT /F1 10 Tf 45 506.3 Td (Abr/2024 \226 Fev/2025) Tj ET
+BT /F1 10 Tf 55 491.8 Td (\225  Acompanhei os indicadores de vendas em Google Sheets e expliquei os desvios.) Tj ET
+BT /F1 10 Tf 55 477.3 Td (\225  Mapeei falhas no relacionamento com clientes e propus uma melhoria que a equipe adotou.) Tj ET
+BT /F2 12 Tf 45 448.3 Td (Projetos em destaque) Tj ET
+BT /F2 10 Tf 45 429.8 Td (Backend challenge | TypeScript, Bun, NestJS, Docker Compose) Tj ET
+BT /F1 10 Tf 45 415.3 Td (Desafio t\351cnico de processo seletivo: servi\347o financeiro que processa apostas de v\341rios provedores de) Tj ET
+BT /F1 10 Tf 45 402.8 Td (jogos, com saldo por wallet, ledger append-only, idempot\352ncia persistente e processamento ass\355ncrono por) Tj ET
+BT /F1 10 Tf 45 390.3 Td (SQS. Feito com apoio de IA.) Tj ET
+BT /F1 10 Tf 45 375.8 Td (https://github.com/Migliatti/backend-challenge) Tj ET
+BT /F2 10 Tf 45 357.3 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
+BT /F1 10 Tf 45 342.8 Td (Cat\341logo open source de skills e workflows reutiliz\341veis para agentes de IA, instal\341vel em Claude Code e) Tj ET
+BT /F1 10 Tf 45 330.3 Td (Codex.) Tj ET
+BT /F1 10 Tf 45 315.8 Td (https://github.com/Migliatti/grimoire) Tj ET
+BT /F2 10 Tf 45 297.3 Td (LabReserve | TypeScript, React, SQLite) Tj ET
+BT /F1 10 Tf 45 282.8 Td (Sistema web para consultar disponibilidade e reservar laborat\363rios e equipamentos, com testes) Tj ET
+BT /F1 10 Tf 45 270.3 Td (automatizados.) Tj ET
+BT /F1 10 Tf 45 255.8 Td (https://github.com/Migliatti/labreserve) Tj ET
+BT /F2 12 Tf 45 226.8 Td (Compet\352ncias t\351cnicas) Tj ET
+BT /F1 10 Tf 45 212.3 Td (No trabalho: Windows, Microsoft 365, Redes e acesso remoto, Diagn\363stico de incidentes, Documenta\347\343o) Tj ET
+BT /F1 10 Tf 45 199.8 Td (t\351cnica, Agente de IA no navegador, PowerShell escrito por IA, Google Sheets) Tj ET
+BT /F1 10 Tf 45 185.3 Td (Em projetos, com apoio de IA: TypeScript, JavaScript, React, NestJS, Docker, Playwright, Claude Code, Codex) Tj ET
+BT /F1 10 Tf 45 170.8 Td (Estudando agora: Python, SQL, n8n, APIs, HTTP e JSON, Git e GitHub) Tj ET
+BT /F2 12 Tf 45 141.8 Td (Forma\347\343o) Tj ET
+BT /F1 10 Tf 45 127.3 Td (Ci\352ncia da Computa\347\343o | Universidade Cruzeiro do Sul \(previs\343o de conclus\343o: Jun/2030\)) Tj ET
+BT /F1 10 Tf 45 112.8 Td (Ingl\352s intermedi\341rio, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): leitura t\351cnica e comunica\347\343o) Tj ET
 endstream
 endobj
 6 0 obj
@@ -76,10 +71,10 @@ xref
 0000000129 00000 n 
 0000000226 00000 n 
 0000000328 00000 n 
-0000004696 00000 n 
-0000004832 00000 n 
+0000004358 00000 n 
+0000004494 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-4913
+4575
 %%EOF

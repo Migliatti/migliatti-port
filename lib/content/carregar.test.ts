@@ -169,36 +169,14 @@ describe("rejeita conteúdo incompleto", () => {
     expect(errosAoCarregar()).toContainEqual(expect.stringContaining('alt: campo obrigatório "en"'));
   });
 
-  it("Ilustração com altCompacto em um idioma só", () => {
+  it("Ilustração com desenho que não existe", () => {
     editarJson("projetos/grimoire/projeto.json", (d) => {
       const evidencia = (d.evidencias as Record<string, unknown>[]).find(
         (e) => e.tipo === "ilustracao",
       )!;
-      evidencia.altCompacto = { pt: "Versão compacta" };
+      evidencia.desenho = "nao-existe";
     });
-    expect(errosAoCarregar()).toContainEqual(expect.stringContaining('altCompacto: campo obrigatório "en"'));
-  });
-
-  it("Ilustração com altCompacto que não é por idioma", () => {
-    editarJson("projetos/grimoire/projeto.json", (d) => {
-      const evidencia = (d.evidencias as Record<string, unknown>[]).find(
-        (e) => e.tipo === "ilustracao",
-      )!;
-      evidencia.altCompacto = "Versão compacta";
-    });
-    expect(errosAoCarregar()).toContainEqual(expect.stringContaining('"altCompacto" deve ter um texto por idioma'));
-  });
-
-  it("Ilustração com caminho que não é local", () => {
-    editarJson("projetos/grimoire/projeto.json", (d) => {
-      const evidencia = (d.evidencias as Record<string, unknown>[]).find(
-        (e) => e.tipo === "ilustracao",
-      )!;
-      evidencia.url = "https://exemplo.com/imagem.svg";
-    });
-    expect(errosAoCarregar()).toContainEqual(
-      expect.stringContaining('"url" não é um caminho local válido'),
-    );
+    expect(errosAoCarregar()).toContainEqual(expect.stringContaining('"desenho"'));
   });
 
   it("Evidência de código sem trecho", () => {
@@ -237,6 +215,22 @@ describe("rejeita conteúdo incompleto", () => {
     });
     expect(errosAoCarregar()).toContainEqual(
       expect.stringContaining("só Projetos em destaque têm Estudo de caso"),
+    );
+  });
+
+  it("Projeto em destaque sem a prova em números, ou com ela incompleta", () => {
+    editarJson("projetos/labreserve/pt.json", (d) => {
+      delete d.prova;
+    });
+    editarJson("projetos/labreserve/en.json", (d) => {
+      (d.prova as Record<string, unknown>).texto = " ";
+    });
+    const erros = errosAoCarregar();
+    expect(erros).toContainEqual(
+      expect.stringContaining('projetos/labreserve/pt.json: Projeto em destaque precisa de "prova"'),
+    );
+    expect(erros).toContainEqual(
+      expect.stringContaining('projetos/labreserve/en.json prova: campo obrigatório "texto"'),
     );
   });
 

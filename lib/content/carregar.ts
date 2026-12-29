@@ -17,6 +17,7 @@ import path from "node:path";
 import { locales, type Locale } from "../dictionary";
 import {
   estadosDeProjeto,
+  desenhos,
   tiposDeEvidencia,
   tiposDeProjeto,
   type CanaisDeContato,
@@ -26,6 +27,7 @@ import {
   type Formacao,
   type GrupoDeCompetencias,
   type Projeto,
+  type Prova,
   type TextosHome,
   type UsoDeIA,
 } from "./tipos";
@@ -330,10 +332,14 @@ function carregarProjeto(
       const capturaOuGif = tipoDaEvidencia === "captura" || tipoDaEvidencia === "gif";
       const evidencia: Evidencia = {
         tipo: tipoDaEvidencia,
-        url: ilustracao || (capturaOuGif && typeof ev.url === "string" && ev.url.startsWith("/"))
-          ? caminhoLocal(ev, "url", local, errosComuns)
-          : link(ev, "url", local, errosComuns),
       };
+      if (ilustracao) {
+        evidencia.desenho = umDe(ev, "desenho", desenhos, local, errosComuns);
+      } else {
+        evidencia.url = capturaOuGif && typeof ev.url === "string" && ev.url.startsWith("/")
+          ? caminhoLocal(ev, "url", local, errosComuns)
+          : link(ev, "url", local, errosComuns);
+      }
       if (ilustracao || capturaOuGif) {
         // Imagem não leva legenda (só o rótulo de Ilustração): o que ela
         // mostra está no texto alternativo.
@@ -355,17 +361,6 @@ function carregarProjeto(
           erros.push(`${local}: "alt" deve ter um texto por idioma (${locales.join(", ")})`);
         }
         evidencia.alt = texto(alts, lang, `${local} alt`, erros);
-        // Opcional: descreve o diagrama compacto dos cartões. Se existir, deve
-        // ter um texto em todos os idiomas.
-        if (ilustracao && ev.altCompacto !== undefined) {
-          if (!ehObjeto(ev.altCompacto)) {
-            if (lang === locales[0]) {
-              erros.push(`${local}: "altCompacto" deve ter um texto por idioma (${locales.join(", ")})`);
-            }
-          } else {
-            evidencia.altCompacto = texto(ev.altCompacto, lang, `${local} altCompacto`, erros);
-          }
-        }
       }
       if (capturaOuGif) {
         for (const campo of ["largura", "altura"] as const) {
@@ -403,6 +398,7 @@ function carregarProjeto(
         ? {
             ...comum,
             tipo,
+            prova: textos.prova ?? { de: "", deRotulo: "", para: "", paraRotulo: "", texto: "" },
             estudoDeCaso: textos.estudoDeCaso ?? {
               problema: "",
               decisoes: [],
@@ -437,6 +433,7 @@ function carregarTextosDoProjeto(
 ): {
   titulo: string;
   resumo: string;
+  prova?: Prova;
   estudoDeCaso?: EstudoDeCaso;
   /** Se o Estudo de caso traz o bloco de IA; `undefined` se não há Estudo de caso. */
   temUsoDeIA?: boolean;
@@ -459,6 +456,18 @@ function carregarTextosDoProjeto(
     return { titulo, resumo };
   }
 
+  const provaBruta = ehObjeto(bruto.prova) ? bruto.prova : {};
+  if (!ehObjeto(bruto.prova)) erros.push(`${onde}: Projeto em destaque precisa de "prova"`);
+  const daProva = (campo: keyof Prova) =>
+    ehObjeto(bruto.prova) ? texto(provaBruta, campo, `${onde} prova`, erros) : "";
+  const prova: Prova = {
+    de: daProva("de"),
+    deRotulo: daProva("deRotulo"),
+    para: daProva("para"),
+    paraRotulo: daProva("paraRotulo"),
+    texto: daProva("texto"),
+  };
+
   const estudo = bruto.estudoDeCaso;
   if (!ehObjeto(estudo)) {
     erros.push(`${onde}: Projeto em destaque precisa de "estudoDeCaso"`);
@@ -468,6 +477,7 @@ function carregarTextosDoProjeto(
   return {
     titulo,
     resumo,
+    prova,
     estudoDeCaso: {
       problema: texto(estudo, "problema", local, erros),
       decisoes: listaDeTextos(estudo, "decisoes", local, erros),

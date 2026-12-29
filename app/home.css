@@ -68,16 +68,12 @@
   line-height: 1.45;
 }
 
-/* O fato verificável do primeiro ecrã, contado do conteúdo no build. */
+/* O que ele já automatiza hoje, em uma frase. */
 .home .hero-fato {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.4;
-}
-
-.home .hero-fato-numero {
-  color: var(--foreground);
 }
 
 .home .hero-acoes {
@@ -278,148 +274,212 @@
   }
 }
 
-/* ---------------------------------------------- Projetos em destaque --- */
+/* ---------------------------------------------------------- Triagem --- */
 
-.home .destaque {
-  padding-block: clamp(2.5rem, 5vw, 5rem);
+/* Projeto que o visitante usa na própria página (components/Triagem.tsx). */
+.triagem {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--borda);
 }
 
-.destaque-texto {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
+.triagem-cabeca {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
 }
 
-.destaque-nome {
+.triagem-nome {
+  max-width: 11ch;
   font-size: clamp(2.25rem, 4.4vw, 4rem);
   line-height: 1;
 }
 
-.destaque-resumo {
-  max-width: 44ch;
+.triagem-texto {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 44rem;
   font-size: 1.125rem;
   line-height: 1.55;
 }
 
-.destaque-acoes {
+.triagem-mesa {
+  display: grid;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  border: 1px solid var(--borda);
+  background: var(--surface);
+}
+
+.triagem-entrada,
+.triagem-saida {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.triagem-entrada {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.triagem-saida {
+  border-top: 1px solid var(--borda);
+}
+
+.triagem-rotulo {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.triagem-campo {
+  flex: 1;
+  width: 100%;
+  min-height: 10rem;
+  resize: vertical;
+  border-bottom: 1px solid var(--muted);
+  background: transparent;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.4;
+}
+
+.triagem-exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.triagem-exemplo {
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--borda);
+  text-underline-offset: 0.3em;
+  transition: color var(--mov-rapido) var(--ease-orbita);
+}
+
+.triagem-exemplo:hover,
+.triagem-exemplo[aria-pressed="true"] {
+  color: var(--ambar);
+  text-decoration-color: currentColor;
+}
+
+/* Sem JavaScript a regra não roda: fica o primeiro exemplo já classificado. */
+@media (scripting: none) {
+  .triagem-exemplos {
+    display: none;
+  }
+}
+
+.triagem-resultado {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.triagem-valor {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.triagem-motivo {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 64rem) {
+  .triagem-cabeca {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .triagem-mesa {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  /* Altura do maior resultado: trocar de exemplo não empurra a página. */
+  .triagem-saida {
+    min-height: 27rem;
+    border-top: 0;
+    border-left: 1px solid var(--borda);
+  }
+}
+
+/* ------------------------------------------------- Estudos de caso --- */
+
+.home .caso {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.caso-texto {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.caso-nome {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.caso-explicacao {
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.caso-acoes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1.75rem;
-  margin-top: 0.75rem;
 }
 
-.destaque-evidencia {
-  min-width: 0;
+/* --------------------------------------------------- Outros projetos --- */
+
+.outros {
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
 }
 
-/* O desenho cabe numa tela só, centrado no quadro. */
-.destaque-evidencia .ilustracao > svg {
-  max-height: min(36rem, 75svh);
+.outros-lista {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: 2rem;
 }
 
-.destaque-evidencia .evidencia-codigo {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-/* ------------------------------------------- Em números (contadores) --- */
-
-.numeros-nota {
-  max-width: 44ch;
-  padding-block: 2rem;
-  font-size: 1.125rem;
+.outro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
   line-height: 1.55;
 }
 
-.numeros-lista {
+.outro-nome {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+@media (min-width: 64rem) {
+  .outros-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------- Experiência --- */
+
+.cargo-atual {
   display: grid;
-  border-block: 1px solid var(--borda);
-}
-
-.numeros-item {
-  display: flex;
-  min-width: 0;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 1rem;
-  padding-block: 2rem;
-}
-
-.numeros-item + .numeros-item {
-  border-top: 1px solid var(--borda);
-}
-
-.numeros-valor {
-  font-family: var(--font-mono);
-  font-size: clamp(5rem, 11vw, 9rem);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.numeros-rotulo {
-  max-width: 26ch;
-  color: var(--muted);
-  font-size: 1.0625rem;
-  line-height: 1.45;
-}
-
-@media (min-width: 48rem) {
-  .numeros-lista {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .numeros-item + .numeros-item {
-    border-top: 0;
-    border-left: 1px solid var(--borda);
-    padding-left: clamp(1.5rem, 4vw, 4rem);
-  }
-}
-
-/* O contador (NumeroQueRola): cada coluna mostra um dígito e recorta a faixa. */
-.contador {
-  display: inline-block;
-  line-height: 1;
-}
-
-.contador-vivo {
-  display: inline-flex;
-}
-
-.contador-coluna {
-  display: inline-block;
-  height: 1em;
-  overflow: hidden;
-}
-
-.contador-faixa {
-  display: block;
-}
-
-.contador-faixa > span {
-  display: block;
-  height: 1em;
-  line-height: 1;
-}
-
-/* ----------------------------- Outros projetos, experiência --- */
-
-.outro-corpo {
-  max-width: 44rem;
-  line-height: 1.6;
-}
-
-.outro-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin-top: 0.5rem;
-}
-
-.outro-projeto-evidencia {
-  margin-top: 1rem;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--borda);
 }
 
 .cargo-cabeca {
@@ -429,11 +489,75 @@
   max-width: 28rem;
 }
 
+.cargo-principal {
+  max-width: 26ch;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
 .cargo-atividades {
   display: grid;
+  align-content: start;
   gap: 0.75rem;
   max-width: 44rem;
   line-height: 1.6;
+}
+
+@media (min-width: 64rem) {
+  .cargo-atual {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .cargo-atual > .cargo-principal {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------ Competências e Formação --- */
+
+.competencias {
+  display: grid;
+  border-bottom: 1px solid var(--borda);
+}
+
+.competencia {
+  padding-block: 2rem;
+}
+
+.competencia + .competencia {
+  border-top: 1px solid var(--borda);
+}
+
+.competencia-itens {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .competencias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .competencia {
+    padding-block: 2.5rem;
+    padding-right: 2rem;
+  }
+
+  .competencia + .competencia {
+    border-top: 0;
+    border-left: 1px solid var(--borda);
+    padding-left: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+
+.formacao-ingles {
+  max-width: 44rem;
+  margin-top: 1rem;
 }
 
 /* ------------------------------------------------------- Fechamento --- */
@@ -479,21 +603,11 @@
   font-size: 1.0625rem;
 }
 
-.fechamento-formacao {
-  margin-top: 5rem;
-  border-top: 1px solid var(--borda);
-}
-
-.fechamento-ingles {
-  max-width: 44rem;
-  margin-top: 1rem;
-}
-
 /* ------------------------------------------- Movimento reduzido --- */
 
 /*
  * ADR 0007: a sonda fica pronta e parada (sonda.ts) e o texto da Hero entra
- * junto, sem a onda; os números ficam parados (NumeroQueRola).
+ * junto, sem a onda.
  */
 @media (prefers-reduced-motion: reduce) {
   .hero-quadro[data-estado="carregada"] > .hero-tela {

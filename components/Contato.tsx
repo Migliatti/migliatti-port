@@ -1,6 +1,6 @@
 import { Secao } from "@/components/Secao";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
-import { obterContato, obterFormacao } from "@/lib/content";
+import { obterContato } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
 type Props = {
@@ -9,12 +9,10 @@ type Props = {
 
 /**
  * Fechamento da home: o título, uma linha, o e-mail grande em tipografia display como link, LinkedIn e GitHub e
- * o botão do CV público. A Formação fecha a seção como um bloco próprio
- * (região nomeada pelo seu `h3`), sem formulário nem telefone.
+ * o botão do CV público, sem formulário nem telefone.
  */
 export function Contato({ lang }: Props) {
   const contato = obterContato(lang);
-  const formacao = obterFormacao(lang);
   const t = getDictionary(lang);
 
   return (
@@ -60,24 +58,6 @@ export function Contato({ lang }: Props) {
         >
           {contato.rotuloCvPublico}
         </a>
-      </div>
-      <div
-        role="region"
-        aria-labelledby="formacao"
-        data-testid="formacao"
-        className="registro fechamento-formacao"
-      >
-        <h3 id="formacao" className="registro-nome">
-          {t.secoes.formacao}
-        </h3>
-        <div>
-          <p>{formacao.curso}</p>
-          <p>{formacao.instituicao}</p>
-          <p className="registro-dado">
-            {t.previsaoDeConclusao}: {formacao.previsao}
-          </p>
-          <p data-testid="nivel-de-ingles" className="fechamento-ingles">{formacao.ingles}</p>
-        </div>
       </div>
     </Secao>
   );

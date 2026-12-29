@@ -5,14 +5,14 @@ import { expect, test, type Page } from "@playwright/test";
 // e navegação para os outros estudos de caso.
 
 const casos = [
-  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao" },
-  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao" },
   // Sem Evidência visual: a evidência é o código real, na seção Evidências.
   {
     id: "backend-challenge",
     titulos: { pt: "Backend challenge", en: "Backend challenge" },
     evidencia: null,
   },
+  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao" },
+  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao" },
 ] as const;
 
 const idiomas = [
@@ -47,7 +47,7 @@ for (const { lang, outros, voltar } of idiomas) {
         if (caso.evidencia) {
           const visual = hero.getByTestId(caso.evidencia);
           await expect(visual).toBeVisible();
-          const caixa = (await visual.locator(".evidencia-janela, .ilustracao").boundingBox())!;
+          const caixa = (await visual.locator(".evidencia-janela, .desenho").boundingBox())!;
           expect(caixa.width).toBeGreaterThanOrEqual(320);
           expect(caixa.y + caixa.height).toBeLessThanOrEqual(900);
         }

@@ -1,4 +1,4 @@
 {
   "titulo": "Relógio do Lead",
-  "resumo": "Protótipo de automação em n8n que responde leads de portais imobiliários e mede o tempo de resposta, validado com dados de exemplo."
+  "resumo": "Responde quem pede informação em portais de imóveis e mede quanto tempo a resposta levou. Protótipo em n8n, validado com dados de exemplo."
 }

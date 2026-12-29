@@ -1,4 +1,4 @@
 {
   "titulo": "Automated tests with Playwright",
-  "resumo": "UI and API tests written with Playwright and TypeScript, run in GitHub Actions against two public practice sites (25 tests). Study project, built with AI assistance."
+  "resumo": "25 tests on two public practice sites. On one, they use the screens the way a person would. On the other, they check the system's responses (API). Study project, built with AI assistance."
 }

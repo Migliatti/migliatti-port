@@ -1,6 +1,13 @@
 {
   "titulo": "Grimoire",
   "resumo": "Open source catalog of reusable skills and workflows for AI agents, installable in Claude Code and Codex.",
+  "prova": {
+    "de": "1",
+    "deRotulo": "instruction written",
+    "para": "4",
+    "paraRotulo": "AI tools that use it",
+    "texto": "An open catalog of 15 ready-made instructions (skills) for AI agents. Each one is written once and serves Claude Code, Codex, Pi and Hermes Agent, with no copies to maintain."
+  },
   "estudoDeCaso": {
     "problema": "AI agent skills and workflows are usually tied to a single tool and copied by hand from one tool to another.",
     "decisoes": [

@@ -39,8 +39,6 @@ for (const {
       await expect(card).toContainText("Grimoire");
       await expect(card.getByTestId("rascunho")).toHaveCount(0);
       await expect(page.getByTestId("rascunho")).toHaveCount(0);
-      await expect(card.getByTestId("rotulo-ilustracao")).toHaveText(ilustracao);
-      await expect(card.getByRole("img", { name: altCatalogo })).toBeVisible();
       await expect(card.locator('a[href^="https://grimoire"]')).toHaveCount(0);
 
       await card.locator(`a[href="/${lang}/projetos/grimoire"]`).click();
@@ -70,9 +68,8 @@ for (const {
       await expect(catalogo).toBeVisible();
       await expect(empacotamento).toBeVisible();
       for (const imagem of [catalogo, empacotamento]) {
-        // SVG inline (para poder animar), com o desenho de fato dentro.
-        expect(await imagem.evaluate((el) => el.tagName.toLowerCase())).toBe("svg");
-        expect(await imagem.locator("text").count()).toBeGreaterThan(0);
+        // Desenho em HTML, com texto de verdade dentro.
+        await expect(imagem).toContainText("skills");
         expect((await imagem.boundingBox())?.width ?? 0).toBeGreaterThan(0);
       }
 

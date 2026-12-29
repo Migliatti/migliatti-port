@@ -7,9 +7,9 @@ const homes = [
   {
     path: "/pt",
     experiencia: "Experiência profissional",
-    competencias: "Competências técnicas",
+    competencias: "Competências",
     formacao: "Formação",
-    grupos: ["Desenvolvimento", "Ferramentas", "Práticas"],
+    grupos: ["No trabalho", "Em projetos, com apoio de IA", "Estudando agora"],
     curso: "Ciência da Computação",
     previsao: "Jun/2030",
     ingles: "Inglês intermediário, B1 (EF SET 44, cert.efset.org/en/jJLbqy): leitura técnica e comunicação",
@@ -17,9 +17,9 @@ const homes = [
   {
     path: "/en",
     experiencia: "Work experience",
-    competencias: "Technical skills",
+    competencias: "Skills",
     formacao: "Education",
-    grupos: ["Development", "Tools", "Practices"],
+    grupos: ["At work", "In projects, with AI assistance", "Studying now"],
     curso: "Computer Science",
     previsao: "Jun 2030",
     ingles: "Intermediate English, B1 (EF SET 44, cert.efset.org/en/jJLbqy): technical reading and communication",
@@ -36,11 +36,11 @@ for (const home of homes) {
       const cargos = secao.getByTestId("cargo");
       await expect(cargos).toHaveCount(2);
       await expect(cargos.nth(0)).toContainText("Speedpro");
-      await expect(cargos.nth(0)).toContainText(/engenharia e arquitetura|engineering and architecture/);
+      await expect(cargos.nth(0)).toContainText(/cliente corporativo|corporate client/);
       await expect(cargos.nth(1)).toContainText("Aloha011");
     });
 
-    test("mostra as competências técnicas agrupadas", async ({ page }) => {
+    test("mostra as competências pelo quanto ele as usa", async ({ page }) => {
       await page.goto(home.path);
 
       const secao = page.getByRole("region", { name: home.competencias });

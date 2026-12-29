@@ -612,29 +612,6 @@ main:focus {
 }
 
 /*
- * Ilustração dos estudos de caso: SVG inline (lib/ilustracoes.ts), que já
- * aparece parado sem JavaScript; o pulso (components/ilustracao/pulso.ts) só
- * acrescenta decoração por cima das setas e caixas que já existem.
- */
-.ilustracao {
-  overflow: hidden;
-}
-
-/* Desenho quase quadrado (`data-compacta` no <svg>): o recorte acompanha o
- * desenho em vez de ficar na largura toda, e no celular ocupa tudo. */
-.ilustracao:has(> svg[data-compacta]) {
-  width: min(100%, 34rem);
-  margin-inline: auto;
-}
-
-.ilustracao > svg {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-}
-
-/*
  * Seção: título grande e, embaixo dele, a linha fina de onde o conteúdo pende.
  * A linha é decorativa (pseudo-elementos do título), então não altera o que se
  * lê. O traço âmbar por cima dela se desenha com a rolagem: CSS puro, em pixels
@@ -721,6 +698,51 @@ main:focus {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.5;
+}
+
+/* Prova (components/Prova.tsx): número de antes, seta e número de depois, na
+   home e no estudo de caso. */
+.caso-prova {
+  display: grid;
+  /* Primeira coluna fixa: as setas ficam na mesma linha vertical. */
+  grid-template-columns: min(11rem, 40vw) auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 2vw, 2rem);
+  margin-bottom: 0.75rem;
+}
+
+.caso-lado {
+  display: contents;
+}
+
+.caso-numero {
+  grid-row: 1;
+  font-size: clamp(5rem, 9vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.caso-seta {
+  grid-row: 1;
+  grid-column: 2;
+  width: clamp(2rem, 4vw, 4rem);
+  color: var(--ambar);
+}
+
+.caso-rotulo {
+  grid-row: 2;
+  align-self: start;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.caso-lado:last-child > * {
+  grid-column: 3;
 }
 
 /* Link de volta na barra: em tela estreita só a seta fica visível. */
@@ -844,11 +866,10 @@ main:focus {
 }
 
 /*
- * Quadro da Evidência: a janela de captura, o desenho ou o trecho de código,
+ * Quadro da Evidência: a janela de captura ou o trecho de código,
  * sempre na mesma moldura de linha fina.
  */
 .evidencia-janela,
-.evidencia-diagrama,
 .evidencia-codigo {
   overflow: hidden;
   border: 1px solid var(--borda);
@@ -859,13 +880,6 @@ main:focus {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.evidencia-ilustracao-compacta > svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 20rem;
 }
 
 .evidencia-janela-barra {

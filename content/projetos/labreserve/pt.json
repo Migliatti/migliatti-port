@@ -1,6 +1,13 @@
 {
   "titulo": "LabReserve",
   "resumo": "Sistema web para consultar disponibilidade e reservar laboratórios e equipamentos, com testes automatizados.",
+  "prova": {
+    "de": "2",
+    "deRotulo": "pedidos para o mesmo horário",
+    "para": "1",
+    "paraRotulo": "reserva confirmada",
+    "texto": "Um sistema para reservar laboratórios e equipamentos. Quando dois pedidos caem no mesmo horário, o segundo é recusado na hora. Cancelar uma reserva libera o horário de novo."
+  },
   "estudoDeCaso": {
     "problema": "Reservar laboratórios e equipamentos sem um sistema central leva a conflitos de horário e controle manual. O projeto também testou como construir uma aplicação funcional com agentes de IA seguindo plano, testes e revisão.",
     "decisoes": [
