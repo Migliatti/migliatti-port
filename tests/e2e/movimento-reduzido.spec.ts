@@ -24,54 +24,36 @@ test.describe("movimento reduzido", () => {
     expect(info.transform).toBe("none");
   });
 
-  test("saída da Hero e separador ficam parados", async ({ page }) => {
+  test("o separador das seções fica parado", async ({ page }) => {
     await page.goto("/pt");
-    const nomes = await page.evaluate(() => [
-      getComputedStyle(document.querySelector(".hero-conteudo")!).animationName,
-      getComputedStyle(document.querySelector(".hero-ceu")!).animationName,
-      getComputedStyle(document.querySelector(".secao")!, "::after").animationName,
-    ]);
-    expect(nomes).toEqual(["none", "none", "none"]);
+    expect(
+      await page.locator(".secao-titulo").first().evaluate((n) => getComputedStyle(n, "::after").animationName),
+    ).toBe("none");
   });
 
-  test("peças em JavaScript não rodam laços: céu sem cintilar", async ({ page }) => {
+  test("os momentos ficam parados", async ({ page }) => {
     await aparelhoForte(page);
     await page.goto("/pt");
-    await expect(page.locator('[data-ceu="ceu-estrelado"]')).toBeAttached();
-    const animacoesDoCeu = await page
-      .locator(".hero-ceu-camada")
-      .evaluateAll((els) => els.flatMap((e) => e.getAnimations()).length);
-    expect(animacoesDoCeu).toBe(0);
-  });
-
-  test("a cena do buraco negro entra só com o fade curto, e os momentos ficam parados", async ({ page }) => {
-    await aparelhoForte(page);
-    await page.goto("/pt");
-    const cena = page.locator(".hero-buraco-negro-cena");
-    await expect(cena).toBeAttached();
-    expect(await cena.evaluate((n) => getComputedStyle(n).animationName)).toBe("entrada-reduzida");
-    await expect(page.getByTestId("capitulos")).toHaveAttribute("data-capitulos", "parado");
+    await expect(page.getByTestId("hero-sonda")).toHaveAttribute("data-estado", "carregada");
     await expect(page.locator(".contador-faixa")).toHaveCount(0);
   });
+
   test("a onda da entrada some: Hero e cabeçalho do caso entram juntos, só com fade", async ({
     page,
   }) => {
     await aparelhoForte(page);
     await page.goto("/pt");
-    await expect(page.locator(".hero-buraco-negro-cena")).toBeAttached();
     const hero = await page.evaluate(() =>
-      [".hero-nome", ".hero-posicionamento", ".hero-fato", ".hero-acoes", ".hero-buraco-negro-cena"].map(
-        (sel) => {
-          const css = getComputedStyle(document.querySelector(sel)!);
-          return { nome: css.animationName, atraso: parseFloat(css.animationDelay), transform: css.transform };
-        },
-      ),
+      [".hero-nome", ".hero-posicionamento", ".hero-fato", ".hero-acoes"].map((sel) => {
+        const css = getComputedStyle(document.querySelector(sel)!);
+        return { nome: css.animationName, atraso: parseFloat(css.animationDelay), transform: css.transform };
+      }),
     );
     for (const p of hero) {
       expect(p.nome).toBe("entrada-reduzida");
       expect(p.atraso).toBe(0);
+      expect(p.transform).toBe("none");
     }
-    for (const p of hero.slice(0, 4)) expect(p.transform).toBe("none");
 
     await page.goto("/pt/projetos/grimoire");
     const caso = await page
@@ -80,7 +62,7 @@ test.describe("movimento reduzido", () => {
     expect(caso.length).toBeGreaterThan(0);
     for (const atraso of caso) expect(atraso).toBe(0);
   });
-  test("botões e cartões linkados respondem sem se deslocar; o sublinhado aparece sem desenhar", async ({
+  test("botões e linhas linkadas respondem sem se deslocar; o sublinhado aparece sem desenhar", async ({
     page,
   }) => {
     await page.goto("/pt");

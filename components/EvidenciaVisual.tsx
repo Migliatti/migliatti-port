@@ -36,7 +36,6 @@ export function EvidenciaVisual({ evidencia, lang, prefixo, compacta = false, de
       <div className={svg !== undefined ? "evidencia-diagrama" : "evidencia-janela"}>
         {svg === undefined && (
           <div className="evidencia-janela-barra" aria-hidden="true">
-            <span className="evidencia-janela-controles"><i /><i /><i /></span>
             {demo && <span className="evidencia-janela-endereco">{new URL(demo).hostname}</span>}
           </div>
         )}
@@ -67,10 +66,8 @@ export function EvidenciaVisual({ evidencia, lang, prefixo, compacta = false, de
       </div>
       {/* Sem legenda sob a imagem: só o rótulo visível de Ilustração (CONTEXT.md, Evidência); o que ela mostra está no alt. */}
       {evidencia.tipo === "ilustracao" && (
-        <figcaption className="text-muted">
-          <span data-testid="rotulo-ilustracao" className="mr-2 rounded border border-muted/40 px-1.5 py-0.5 text-[0.8125rem] uppercase">
-            {dict.ilustracao}
-          </span>
+        <figcaption data-testid="rotulo-ilustracao" className="evidencia-legenda">
+          {dict.ilustracao}
         </figcaption>
       )}
     </figure>

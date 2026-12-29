@@ -15,7 +15,7 @@ type Props = {
 /**
  * Navegação por seção da barra fixa: só as seções com `rotuloDaBarra`. Renderiza
  * no servidor com links de âncora que funcionam sem JavaScript; depois da
- * hidratação marca a seção atual (`aria-current="location"`, pílula invertida no CSS) com
+ * hidratação marca a seção atual (`aria-current="location"`, âmbar no CSS) com
  * IntersectionObserver. Seção sem âncora própria marca a âncora do `ancora`.
  */
 export function NavegacaoDasSecoes({ rotulo, itens }: Props) {

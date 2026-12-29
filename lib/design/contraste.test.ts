@@ -31,56 +31,25 @@ describe("razaoDeContraste", () => {
   });
 });
 
-describe("tema único escuro grafite (ADR 0004)", () => {
-  it("define todos os tokens", () => {
-    for (const k of [
-      "background",
-      "surface",
-      "surface-alta",
-      "borda",
-      "foreground",
-      "muted",
-      "accent",
-      "on-accent",
-      "accent-text",
-      "estado-ok",
-      "estado-aviso",
-      "estado-erro",
-      "azul",
-      "on-azul",
-    ]) {
-      expect(t[k], k).toMatch(/^#[0-9a-fA-F]{6}$/);
-    }
-  });
-
-  it("usa a paleta do Graphite Islands", () => {
-    const esperado: Record<string, string> = {
-      background: "#171717",
-      surface: "#242424",
-      "surface-alta": "#2c2c2c",
-      borda: "#3a3a3a",
-      foreground: "#f0f0f0",
-      muted: "#a6a6a6",
-      accent: "#e6e6e6",
-      "on-accent": "#171717",
+describe("tema único do painel de bordo (ADR 0012)", () => {
+  it("usa a paleta do painel", () => {
+    expect(t).toMatchObject({
+      background: "#06080c",
+      surface: "#0d1016",
+      "surface-alta": "#141923",
+      borda: "#2b3340",
+      foreground: "#e2e7ea",
+      muted: "#98a1ab",
+      ambar: "#ffb02e",
+      "on-ambar": "#0d1016",
       "estado-ok": "#9ccc9c",
       "estado-aviso": "#e0c07a",
       "estado-erro": "#e08080",
-    };
-    for (const [k, v] of Object.entries(esperado)) expect(t[k].toLowerCase(), k).toBe(v);
+    });
   });
 
-  it("o acento principal é neutro e o azul é o segundo acento (ADR 0005)", () => {
-    expect(t["accent-text"].toLowerCase()).toBe(t.foreground.toLowerCase());
-    expect(t.azul.toLowerCase()).toBe("#66a4f5");
-    expect(t["on-azul"].toLowerCase()).toBe(t.background.toLowerCase());
-    for (const k of ["accent", "accent-text", "on-accent"]) {
-      expect(t[k].toLowerCase(), k).not.toBe(t.azul.toLowerCase());
-    }
-  });
-
-  it("a cor decorativa de reserva é o azul", () => {
-    expect(css).toMatch(/:root\s*{[^}]*--cor-decorativa:\s*var\(--azul\);/);
+  it("não sobra token do tema azul", () => {
+    expect(css).not.toMatch(/--(azul|on-azul|accent|on-accent|accent-text|cor-decorativa)\b/);
   });
 
   it("não acompanha a preferência de tema do sistema", () => {
@@ -94,35 +63,24 @@ describe("tema único escuro grafite (ADR 0004)", () => {
     ["superfície alta", () => t["surface-alta"]],
   ] as const) {
     describe(`sobre a ${nome}`, () => {
-      it("texto principal, de apoio e de acento passam AA", () => {
+      it("texto principal, de apoio e âmbar passam AA", () => {
         expect(razaoDeContraste(t.foreground, fundo())).toBeGreaterThanOrEqual(7);
         expect(razaoDeContraste(t.muted, fundo())).toBeGreaterThanOrEqual(4.5);
-        expect(razaoDeContraste(t["accent-text"], fundo())).toBeGreaterThanOrEqual(4.5);
+        expect(razaoDeContraste(t.ambar, fundo())).toBeGreaterThanOrEqual(4.5);
       });
       it("as cores de estado passam AA como texto", () => {
         for (const k of ["estado-ok", "estado-aviso", "estado-erro"]) {
           expect(razaoDeContraste(t[k], fundo()), k).toBeGreaterThanOrEqual(4.5);
         }
       });
-      it("a pílula do botão, a pílula ativa azul e o foco azul se destacam como componente (>= 3)", () => {
-        expect(razaoDeContraste(t.accent, fundo())).toBeGreaterThanOrEqual(3);
-        expect(razaoDeContraste(t.azul, fundo())).toBeGreaterThanOrEqual(3);
-      });
-      it("o azul passa AA como texto e se destaca como elemento gráfico", () => {
-        expect(razaoDeContraste(t.azul, fundo())).toBeGreaterThanOrEqual(4.5);
-      });
     });
   }
 
-  it("texto sobre a pílula do acento passa AA", () => {
-    expect(razaoDeContraste(t["on-accent"], t.accent)).toBeGreaterThanOrEqual(4.5);
+  it("texto sobre o âmbar passa AA", () => {
+    expect(razaoDeContraste(t["on-ambar"], t.ambar)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("texto sobre a pílula azul passa AA", () => {
-    expect(razaoDeContraste(t["on-azul"], t.azul)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("a borda de luz fica acima da superfície, em ordem de elevação", () => {
+  it("a linha fica acima da superfície, em ordem de elevação", () => {
     const l = (hex: string) => razaoDeContraste(hex, "#000001");
     expect(l(t.background)).toBeLessThan(l(t.surface));
     expect(l(t.surface)).toBeLessThan(l(t["surface-alta"]));
@@ -140,17 +98,14 @@ describe("tema único escuro grafite (ADR 0004)", () => {
 describe("estudo de caso (app/estudo.css)", () => {
   const estudo = readFileSync("app/estudo.css", "utf8");
 
-  it("texto e rótulos passam AA no fundo, nos cartões e na pílula de estado", () => {
-    // Fatos, índices e rótulos em muted; títulos, enunciados e estado em
-    // foreground; cartões dos outros estudos e da stack vão de surface-alta
-    // a surface.
+  it("texto e rótulos passam AA no fundo e nas superfícies", () => {
     for (const fundo of [t.background, t.surface, t["surface-alta"]]) {
       expect(razaoDeContraste(t.muted, fundo)).toBeGreaterThanOrEqual(4.5);
       expect(razaoDeContraste(t.foreground, fundo)).toBeGreaterThanOrEqual(7);
     }
   });
 
-  it("o ladrilho claro dos ícones se destaca do fundo e dos cartões (3:1)", () => {
+  it("o ladrilho claro dos ícones se destaca do fundo e das superfícies (3:1)", () => {
     const percentual = Number(
       estudo.match(/\.estudo-ladrilho\s*{[^}]*var\(--foreground\)\s+(\d+)%/)![1],
     );

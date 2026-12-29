@@ -1,6 +1,6 @@
 # Identidade grafite com ilhas
 
-Status: aceito (spec #81, issues #82 a #86 entregues); revisto em parte pelo ADR 0005 (o dourado decorativo sai; o azul é o segundo acento)
+Status: aceito (spec #81, issues #82 a #86 entregues); revisto em parte pelo ADR 0005 (o dourado decorativo sai; o azul é o segundo acento); a paleta grafite e as ilhas foram substituídas pelo ADR 0012
 
 ## Contexto
 

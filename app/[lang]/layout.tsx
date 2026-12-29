@@ -8,7 +8,7 @@ import "../globals.css";
 
 // Par "chivo" da taste-skill (ADR 0008): Chivo nos títulos e no corpo,
 // Chivo Mono em números e rótulos. Chivo é variável: uma instância serve
-// títulos (400) e corpo (400 e 500); as duas variáveis mantêm os nomes que o
+// títulos (700) e corpo (400); as duas variáveis mantêm os nomes que o
 // globals.css já usa.
 const fonteChivo = Chivo({
   subsets: ["latin"],
@@ -24,7 +24,7 @@ const fonteMono = Chivo_Mono({
 export const dynamicParams = false;
 
 export const viewport: Viewport = {
-  themeColor: "#171717",
+  themeColor: "#06080c",
 };
 
 export function generateStaticParams() {
@@ -64,8 +64,6 @@ export default async function RootLayout({
     <html
       lang={dict.htmlLang}
       data-type="software"
-      data-radius="soft"
-      data-buttons="pill"
       className={`${fonteChivo.variable} ${fonteMono.variable}`}
     >
       <body className="min-h-screen antialiased">

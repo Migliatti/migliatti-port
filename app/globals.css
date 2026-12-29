@@ -1,44 +1,28 @@
 @import "tailwindcss";
 
 /*
- * Tema único, escuro e grafite (ADR 0004, spec #81), baseado no
- * yasb-graphite-islands: o site não acompanha a preferência de tema do
- * sistema. Base grafite neutra, superfícies elevadas, destaque por pílula
- * invertida e cor reservada para sinal; contraste em
+ * Painel de bordo (ADR 0012): tema único, escuro. O fundo é o preto do espaço
+ * onde a cena da Hero termina, o texto é o cinza-claro das letras da sonda e o
+ * âmbar do motor dela é a única cor de destaque. Contraste em
  * lib/design/contraste.test.ts.
  */
 :root {
-  --background: #171717;
-  --surface: #242424;
-  --surface-alta: #2c2c2c;
-  --borda: #3a3a3a;
-  --detalhe: #333333;
-  --sombra-borda: #111111;
-  --hover: #363636;
-  --foreground: #f0f0f0;
-  --muted: #a6a6a6;
-  /* Acento neutro: pílula ativa clara com texto escuro; texto e sublinhado de
-     links seguem o texto neutro. */
-  --accent: #e6e6e6;
-  --on-accent: #171717;
-  --accent-text: #f0f0f0;
+  --background: #06080c;
+  --surface: #0d1016;
+  --surface-alta: #141923;
+  --borda: #2b3340;
+  --foreground: #e2e7ea;
+  --muted: #98a1ab;
+  /* Destaque: ação, foco, item ativo e o traço dos separadores. */
+  --ambar: #ffb02e;
+  --on-ambar: #0d1016;
   /* Cor de estado, só em sinais pontuais (nunca decoração). */
   --estado-ok: #9ccc9c;
   --estado-aviso: #e0c07a;
   --estado-erro: #e08080;
-  /* Segundo acento (ADR 0005): azul hsl(214 88% 68%), com texto escuro sobre
-     ele. Pode aparecer em UI (foco, hover, item ativo), não em texto corrido. */
-  --azul: #66a4f5;
-  --on-azul: #171717;
-  /* Cor de reserva das animações decorativas (issue #56): azul no servidor e
-     sem JS. Os módulos animados trocam por um matiz sorteado por ponto
-     (components/animacao/cor-aleatoria.ts). Nunca em texto, link, botão ou
-     borda. */
-  --cor-decorativa: var(--azul);
-  /* Buraco negro da Hero (issue #57): cor fixa, o mesmo azul do acento, mais
-     um núcleo quase branco. Só decoração. */
-  --cor-buraco-negro: var(--azul);
-  --cor-buraco-negro-nucleo: hsl(208 100% 93%);
+  /* Fundo da cena da sonda (ADR 0011), igual ao primeiro tom do céu em
+     components/hero/sonda.ts. */
+  --cor-cena: #0d1016;
   /* Movimento (ADR 0005): os mesmos valores vivem em
      components/animacao/movimento.ts; lib/design/movimento.test.ts compara. */
   --mov-toque: 140ms;
@@ -52,6 +36,10 @@
   --ease-orbita: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-ambiente: cubic-bezier(0.37, 0, 0.63, 1);
   --ease-rolagem: linear;
+  /* Margem lateral da página, a mesma da cena da Hero; em tela muito larga o
+     conteúdo para em 106rem. */
+  --margem: max(clamp(1rem, 6vw, 8rem), (100vw - 106rem) / 2);
+  --altura-barra: 4rem;
   color-scheme: dark;
 }
 
@@ -62,11 +50,8 @@
   --color-borda: var(--borda);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-accent-text: var(--accent-text);
-  --color-azul: var(--azul);
-  --color-on-azul: var(--on-azul);
+  --color-ambar: var(--ambar);
+  --color-on-ambar: var(--on-ambar);
   --color-estado-ok: var(--estado-ok);
   --color-estado-aviso: var(--estado-aviso);
   --color-estado-erro: var(--estado-erro);
@@ -75,6 +60,11 @@
      espaçamento. */
   --font-display: var(--fonte-corpo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--fonte-mono), ui-monospace, monospace;
+}
+
+.pagina {
+  min-height: 100vh;
+  padding-inline: var(--margem);
 }
 
 body {
@@ -106,8 +96,8 @@ body {
   h5,
   h6 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     text-wrap: balance;
     scroll-margin-top: calc(var(--altura-barra) + 1.5rem);
   }
@@ -117,7 +107,7 @@ body {
   }
 
   /* Links sublinhados em cinza neutro; o texto segue a cor do contexto. No
-     hover o sublinhado vira azul (ADR 0005). */
+     hover o sublinhado vira âmbar. */
   a {
     text-decoration-color: var(--muted);
   }
@@ -127,7 +117,7 @@ body {
   }
 
   a:hover {
-    text-decoration-color: var(--azul);
+    text-decoration-color: var(--ambar);
   }
 }
 
@@ -155,14 +145,9 @@ body {
   }
 }
 
-/* Animações decorativas que pintam com currentColor (corpos e constelação). */
-.cor-decorativa {
-  color: var(--cor-decorativa);
-}
-
-/* Foco visível para navegação por teclado, em azul (ADR 0005). */
+/* Foco visível para navegação por teclado. */
 :focus-visible {
-  outline: 2px solid var(--azul);
+  outline: 2px solid var(--ambar);
   outline-offset: 3px;
 }
 
@@ -186,34 +171,74 @@ main:focus {
 }
 
 /*
- * Botões (ADR 0008): pílulas de no mínimo 44px de altura. O azul marca a ação
- * primária; a pílula neutra é o estilo secundário.
+ * Botões: retos, em letra de terminal, com 44px de altura. O primário é cheio
+ * de âmbar; o secundário é o texto entre colchetes, que se afastam no hover. Os
+ * colchetes são desenho: o texto alternativo vazio os tira da leitura de tela.
  */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  border-radius: 9999px;
-  padding: 0.7rem 1.25rem;
-  font-size: 0.95rem;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
+  transition:
+    transform var(--mov-toque) var(--ease-orbita),
+    color var(--mov-rapido) var(--ease-orbita),
+    background-color var(--mov-rapido) var(--ease-orbita);
+}
+
+.botao:active {
+  transform: scale(0.97);
 }
 
 .botao-primario {
-  border: 1px solid var(--azul);
-  background: var(--azul);
-  color: var(--on-azul);
+  padding: 0.7rem 1.25rem;
+  background: var(--ambar);
+  color: var(--on-ambar);
 }
 
-/* Secundário: pílula de contorno neutro. Um só botão preenchido por vista
-   (taste-skill). */
 .botao-secundario {
-  border: 1px solid var(--accent);
-  background: transparent;
+  gap: 0.75rem;
   color: var(--foreground);
+}
+
+.botao-secundario::before,
+.botao-secundario::after {
+  color: var(--ambar);
+  transition: transform var(--mov-rapido) var(--ease-orbita);
+}
+
+.botao-secundario::before {
+  content: "[";
+  content: "[" / "";
+}
+
+.botao-secundario::after {
+  content: "]";
+  content: "]" / "";
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botao-primario:hover {
+    background: var(--foreground);
+  }
+
+  .botao-secundario:hover {
+    color: var(--ambar);
+  }
+
+  .botao-secundario:hover::before {
+    transform: translateX(-3px);
+  }
+
+  .botao-secundario:hover::after {
+    transform: translateX(3px);
+  }
 }
 
 /* Link de texto com alvo de toque de 44px (Repositório, Demo). */
@@ -223,63 +248,37 @@ main:focus {
   min-height: 2.75rem;
 }
 
-/* Link para o demo publicado: o único link de corpo em azul (ADR 0005). */
+/* Link para o demo publicado: o único link de corpo em âmbar. */
 .link-demo {
-  color: var(--azul);
-  text-decoration-color: var(--azul);
+  color: var(--ambar);
+  text-decoration-color: var(--ambar);
 }
 
+/* Tecnologia ou ferramenta: só o nome, em letra de terminal. */
 .chip {
-  display: inline-block;
-  border: 1px solid var(--borda);
-  border-radius: 9999px;
-  background: var(--surface);
-  padding: 0.2rem 0.65rem;
   color: var(--muted);
-  font-size: 0.875rem;
-}
-
-/* Sinal de estado (ADR 0004: âmbar só em sinais pontuais): "Rascunho". */
-.chip-aviso {
-  border-color: var(--estado-aviso);
-  background: transparent;
-  color: var(--estado-aviso);
   font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Sinal de estado: "Em desenvolvimento". */
+.chip-aviso {
+  color: var(--estado-aviso);
   font-size: 0.875rem;
-  line-height: 1.2;
 }
 
-/*
- * Botões (ADR 0005, refinados na fase 6 do ADR 0008): no hover o botão sobe
- * um degrau de 2px; no clique ele desce e afunda (0.97) em --mov-toque, mais
- * rápido que o hover, para responder no mesmo instante. Só transform, só com
- * ponteiro fino que passa o mouse (no toque o hover ficaria preso). O afundar
- * do clique vale em qualquer ponteiro.
- */
-.botao {
-  transition: transform var(--mov-rapido) var(--ease-orbita);
-}
-
-.botao:active {
-  transform: scale(0.97);
-  transition-duration: var(--mov-toque);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .botao:hover {
-    transform: translateY(-2px);
-  }
-
-  .botao:hover:active {
-    transform: scale(0.97);
-  }
+.lista-mono {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
 }
 
 /*
  * Sublinhado que se desenha (links de ação com alvo de 44px: Repositório,
  * Demo, LinkedIn, GitHub). O sublinhado de repouso continua sendo o
- * `text-decoration` (cinza, ou azul no demo); no hover ou no foco por teclado
- * um traço azul de 2px se desenha por cima dele, da esquerda para a direita,
+ * `text-decoration` (cinza, ou âmbar no demo); no hover ou no foco por teclado
+ * um traço âmbar de 2px se desenha por cima dele, da esquerda para a direita,
  * e se recolhe para a direita ao sair. Só transform (scaleX).
  */
 .link-alvo {
@@ -294,8 +293,7 @@ main:focus {
   /* O texto é uma linha centrada no alvo: o traço fica logo abaixo dela. */
   top: calc(50% + 0.5lh - 0.3125rem);
   height: 2px;
-  border-radius: 1px;
-  background: var(--azul);
+  background: var(--ambar);
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: right center;
@@ -344,40 +342,16 @@ main:focus {
   }
 }
 
-/* Layout editorial (docs/superpowers/specs/2026-10-01-editorial-espacial-design.md, item 3). */
-
 /*
- * Barra fixa como ilha flutuante (ADR 0004, issue #84): solta do topo e das
- * bordas, centralizada (margens laterais automáticas com largura máxima),
- * superfície elevada, borda de luz e sombra de borda. `--altura-barra` é o
- * fundo da ilha mais uma folga, e âncoras e foco descontam esse valor.
+ * Barra fixa: faixa reta de ponta a ponta, com uma linha fina embaixo. Âncoras
+ * e foco descontam `--altura-barra`.
  */
 .barra-fixa {
   position: fixed;
-  top: 0.5rem;
-  right: 0.5rem;
-  left: 0.5rem;
+  inset: 0 0 auto;
   z-index: 20;
-  max-width: 75rem;
-  margin-inline: auto;
-  border: 1px solid var(--borda);
-  border-radius: 1.25rem;
-  background: var(--surface);
-  box-shadow: 0 4px 14px var(--sombra-borda);
-}
-
-/* A ilha tem a altura de uma linha; o painel do menu abre por cima do conteúdo. */
-:root {
-  --altura-barra: 4.5rem;
-}
-
-@media (min-width: 48rem) {
-  .barra-fixa {
-    top: 0.75rem;
-    right: 1.5rem;
-    left: 1.5rem;
-    border-radius: 999px;
-  }
+  border-bottom: 1px solid var(--borda);
+  background: var(--background);
 }
 
 /*
@@ -391,7 +365,7 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 0.75rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem var(--margem);
 }
 
 .barra-hamburguer {
@@ -402,7 +376,6 @@ main:focus {
   height: 2.75rem;
   margin-left: auto;
   border: 1px solid var(--borda);
-  border-radius: 999px;
   background: transparent;
   color: var(--foreground);
   cursor: pointer;
@@ -413,13 +386,12 @@ main:focus {
 }
 
 .barra-hamburguer:hover {
-  background: var(--hover);
+  background: var(--surface-alta);
 }
 
 .barra-hamburguer[aria-expanded="true"] {
-  border-color: var(--azul);
-  background: var(--azul);
-  color: var(--on-azul);
+  border-color: var(--ambar);
+  color: var(--ambar);
 }
 
 /* Três linhas que viram um X: a do meio some, as outras duas giram. */
@@ -429,7 +401,6 @@ main:focus {
   display: block;
   width: 1.125rem;
   height: 2px;
-  border-radius: 2px;
   background: currentColor;
   transition:
     transform var(--mov-medio) var(--ease-orbita),
@@ -510,7 +481,7 @@ main:focus {
 }
 
 /*
- * Desktop (>= 48rem): nav-centre (ADR 0008). Três trilhas: a marca (ou a
+ * Desktop (>= 48rem), três trilhas: a marca (ou a
  * volta) na borda esquerda, as âncoras no eixo da página e o idioma na borda
  * direita. O painel e o miolo somem do fluxo (`display: contents`), então os
  * dois <nav> viram células da grade.
@@ -519,8 +490,12 @@ main:focus {
   .barra-grade {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 0 0.75rem;
-    padding: 0.5rem 1rem;
+    height: 100%;
+    padding-block: 0;
+  }
+
+  .barra-fixa {
+    height: 3.5rem;
   }
 
   .barra-grade > :first-child {
@@ -577,25 +552,22 @@ main:focus {
   line-height: 1.5rem;
 }
 
-/* Pílula de cada âncora; a atual é a pílula azul (azul / on-azul). */
 .barra-ancora {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  border-radius: 999px;
-  padding: 0.25rem 1rem;
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
 
 .barra-ancora:hover {
-  background: var(--hover);
   color: var(--foreground);
 }
 
+/* A seção atual: âmbar, com um traço que encosta na linha da barra. */
 .barra-ancora[aria-current="location"] {
-  background: var(--azul);
-  color: var(--on-azul);
+  color: var(--ambar);
 }
 
 @media (min-width: 48rem) {
@@ -605,135 +577,38 @@ main:focus {
   }
 
   .barra-ancora {
-    display: block;
-    min-height: 0;
-    padding: 0.25rem 0.625rem;
-    font-size: 0.875rem;
+    min-height: 3.5rem;
+    border-block: 2px solid transparent;
+    padding-inline: 0.625rem;
+  }
+
+  .barra-ancora[aria-current="location"] {
+    border-bottom-color: var(--ambar);
   }
 }
 
 @media (min-width: 64rem) {
   .barra-ancora {
-    padding-inline: 0.875rem;
+    padding-inline: 1rem;
   }
 }
 
-/* Hero em tela cheia: o texto já está no HTML e não depende de JavaScript. */
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-height: 100vh;
-  min-height: 100svh;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: calc(var(--altura-barra) + 2rem);
-  padding-bottom: 3rem;
+.barra-idioma {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
 }
 
-.hero-conteudo {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+.barra-idioma:hover {
+  color: var(--foreground);
 }
 
-.hero-nome {
-  /* Menor que antes (6.5rem) para o nome terminar antes do anel do buraco
-     negro em telas largas. */
-  font-size: clamp(3rem, 7.5vw, 5.75rem);
-  overflow-wrap: anywhere;
-}
-
-/*
- * Fundo estrelado da Hero (components/hero/ceu.ts): atrás do texto, sem
- * receber ponteiro, estendido até a borda do container (o mesmo recuo do
- * padding da página). Vazio sem JavaScript.
- */
-.hero-ceu {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  z-index: -1;
-  width: 100vw;
-  margin-left: -50vw;
-  overflow: hidden;
-  pointer-events: none;
-  color: var(--cor-decorativa);
-}
-
-.hero-ceu-camada {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  will-change: transform, opacity;
-}
-
-/*
- * Buraco negro da Hero (components/hero/buraco-negro.ts): por cima do céu e
- * atrás do texto (vem depois dele no DOM, ambos com z-index -1), sem receber
- * ponteiro, ancorado à direita para não ficar sob o nome. Vazio sem
- * JavaScript.
- */
-.hero-buraco-negro {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  z-index: -1;
-  width: 100vw;
-  margin-left: -50vw;
-  /* clip (e não hidden): a cena passa da moldura de propósito e não deve
-     contar como rolagem. */
-  overflow: clip;
-  pointer-events: none;
-  color: var(--cor-buraco-negro);
-}
-
-/*
- * Cena do buraco negro: uma caixa 2:1 em que o centro do buraco negro fica a
- * 65% da largura e 50% da altura (o viewBox das camadas vai de -520 a 280 em x),
- * ancorado a 76% da tela, um pouco acima do meio; em tela estreita a cena tem
- * 56rem e o excesso é cortado pela moldura. A luz nunca é cortada pela coluna
- * do conteúdo. Cada camada ocupa a cena inteira; a pose 3D do disco é animada
- * pelo anime.js (rotateX no plano, rotateZ na rolagem).
- */
-.hero-buraco-negro-cena {
-  position: absolute;
-  top: 42%;
-  left: calc(80% - 0.65 * max(100%, 56rem));
-  width: max(100%, 56rem);
-  aspect-ratio: 2 / 1;
-  transform: translateY(-50%);
-}
-
-.bn-camada,
-.bn-perspectiva,
-.bn-plano {
-  position: absolute;
-  inset: 0;
-  transform-origin: 65% 50%;
-}
-
-.bn-camada {
-  will-change: transform, opacity;
-}
-
-.bn-perspectiva {
-  perspective: 1400px;
-  perspective-origin: 65% 50%;
-}
-
-.bn-plano {
-  will-change: transform, opacity;
-}
-
-.bn-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.barra-idioma[aria-current] {
+  color: var(--ambar);
 }
 
 /*
@@ -760,146 +635,46 @@ main:focus {
 }
 
 /*
- * Saída da Hero ao rolar (ADR 0005): o conteúdo sobe, encolhe e esmaece
- * enquanto o fundo (céu e buraco negro) afunda mais devagar e some, em paralaxe. Linha
- * do tempo de rolagem da página, CSS puro; sem suporte a animation-timeline a
- * Hero só rola normalmente. Só transform e opacity. Os botões seguem focáveis: ao receber foco o
- * navegador rola até eles e a Hero reaparece.
- */
-@supports (animation-timeline: scroll()) {
-  .hero-conteudo {
-    animation: hero-saida-conteudo var(--ease-rolagem) both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 75vh;
-    transform-origin: 20% 60%;
-  }
-
-  .hero-ceu,
-  .hero-buraco-negro {
-    animation: hero-saida-fundo var(--ease-rolagem) both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 100vh;
-  }
-}
-
-@keyframes hero-saida-conteudo {
-  to {
-    opacity: 0;
-    transform: translateY(-14vh) scale(0.92);
-  }
-}
-
-@keyframes hero-saida-fundo {
-  to {
-    opacity: 0;
-    /* Sem scale: a moldura tem 100vw e qualquer aumento gera rolagem horizontal. */
-    transform: translateY(12vh);
-  }
-}
-
-/* Grid assimétrico: o apoio do Hero começa deslocado à direita em telas largas. */
-@media (min-width: 48rem) {
-  .hero-apoio {
-    margin-left: 12%;
-  }
-}
-
-/*
- * Fundo de pontos das seções (components/fundo): atrás do conteúdo, sem
- * receber ponteiro, cobrindo o <main> abaixo da Hero (que tem o céu próprio).
- * Os pontos são só CSS e ficam parados: nada se move porque a página rolou
- * (ADR 0008, item 4, que tirou o parallax).
- */
-.fundo-secoes {
-  position: absolute;
-  inset-inline: -1rem;
-  inset-block: 100svh 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  color: var(--foreground);
-}
-
-/* O estudo de caso não tem Hero: o fundo começa no topo. */
-.estudo > .fundo-secoes {
-  inset-block-start: 0;
-}
-
-@media (min-width: 40rem) {
-  .fundo-secoes {
-    inset-inline: -1.5rem;
-  }
-}
-
-@media (min-width: 48rem) {
-  .fundo-secoes {
-    inset-inline: -2.5rem;
-  }
-}
-
-.fundo-secoes-pontos {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle at center,
-    color-mix(in srgb, currentColor 14%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 28px 28px;
-}
-
-/*
- * Seção numerada: linha fina no topo (o separador), número em coluna estreita
- * à esquerda. O separador é um ::before decorativo, fora do fluxo e sem
- * conteúdo, então não altera o que se lê. Parado e completo por padrão; só se
- * desenha ao entrar na tela com movimento permitido (ver mais abaixo).
+ * Seção: título grande e, embaixo dele, a linha fina de onde o conteúdo pende.
+ * A linha é decorativa (pseudo-elementos do título), então não altera o que se
+ * lê. O traço âmbar por cima dela se desenha com a rolagem: CSS puro, em pixels
+ * fixos (`cover`), porque a linha tem 2px de altura e um intervalo proporcional
+ * à tela não terminaria no fim da página. Sem `animation-timeline` ele fica
+ * completo e parado.
  */
 .secao {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 1.25rem;
-  margin-top: 4rem;
-  padding-top: 1.25rem;
+  margin-top: clamp(6rem, 12vw, 10rem);
   scroll-margin-top: calc(var(--altura-barra) + 1rem);
 }
 
-.secao::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--foreground) 25%, transparent);
-  transform-origin: left center;
+.secao-titulo {
+  position: relative;
+  padding-bottom: 1.5rem;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.02;
 }
 
-/*
- * Separador que se desenha ao entrar na tela (Animação decorativa, ADR 0003):
- * CSS puro, ligada à rolagem (view timeline), sem JavaScript. A linha base
- * (::before) fica sempre completa; um traço azul discreto (::after) a
- * percorre da esquerda para a direita enquanto a seção sobe pela tela. O
- * intervalo é `cover`, porque o separador tem 1px de altura e o `entry` dele
- * duraria 1px de rolagem, e em pixels fixos: ao fim da página a última linha
- * só sobe ~236px a partir da base da tela, então um intervalo proporcional à
- * altura da tela nunca completaria em telas altas. Sem suporte a `animation-timeline` o traço fica completo e parado.
- */
-.secao::after {
+.secao-titulo::before,
+.secao-titulo::after {
   content: "";
   position: absolute;
-  inset: -0.5px 0 auto 0;
-  height: 2px;
+  inset: auto 0 0;
+  height: 1px;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--cor-decorativa) 12%, transparent),
-    color-mix(in srgb, var(--cor-decorativa) 35%, transparent)
-  );
+  background: var(--borda);
+}
+
+.secao-titulo::after {
+  right: auto;
+  width: 6rem;
+  height: 2px;
+  background: var(--ambar);
   transform-origin: left center;
 }
 
 @supports (animation-timeline: view()) {
-  .secao::after {
+  .secao-titulo::after {
     animation: separador-desenha var(--ease-rolagem) both;
     animation-timeline: view();
     animation-range: cover 0px cover 200px;
@@ -909,85 +684,44 @@ main:focus {
 @keyframes separador-desenha {
   from {
     transform: scaleX(0);
-    opacity: 0.4;
   }
   to {
     transform: scaleX(1);
-    opacity: 1;
   }
 }
 
-.secao > * {
-  grid-column: 1;
-  min-width: 0;
+/*
+ * Registro: a linha do painel. Nome à esquerda, conteúdo à direita, fio
+ * embaixo. É a única estrutura de lista do site (projetos, cargos,
+ * competências, formação).
+ */
+.registro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--borda);
+  padding-block: 2rem;
 }
 
-/* Título de seção (h2 único, em components/Secao.tsx). */
-.secao-titulo {
+@media (min-width: 64rem) {
+  .registro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.registro-nome {
   font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-@media (min-width: 40rem) {
-  .secao-titulo {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
-  }
-}
-
-.secao-numero {
+.registro-dado {
+  color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: var(--accent-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
-
-@media (min-width: 48rem) {
-  .secao {
-    /* Coluna do número estreita (era 25%): o conteúdo ocupa o resto. */
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-  }
-
-  .secao > * {
-    grid-column: 2;
-  }
-
-  .secao > .secao-numero {
-    grid-column: 1;
-    grid-row: 1;
-  }
-}
-
-/*
- * Ilha elevada (ADR 0004, issue #85): superfície com gradiente sutil (da
- * superfície à superfície de topo), borda de luz, detalhe interno (inset) e
- * sombra de borda. Só os cartões de projeto e de cargo; as seções ficam no
- * fundo plano e nada dentro de uma ilha ganha outra.
- */
-.ilha {
-  border: 1px solid var(--borda);
-  border-radius: 1.25rem;
-  background: linear-gradient(180deg, var(--surface-alta), var(--surface));
-  box-shadow:
-    inset 0 1px 0 var(--detalhe),
-    0 4px 14px var(--sombra-borda);
-  padding: 1.25rem;
-  transition: border-color var(--mov-rapido) var(--ease-orbita);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ilha.capitulo:hover {
-    border-color: var(--muted);
-  }
-}
-
-/*
- * Estudo de caso no layout editorial (issue #37): mesma barra fixa e mesmo
- * grid de seção numerada da home. O cabeçalho não ocupa a tela inteira; o
- * texto já vem no HTML e só usa as animações curtas existentes.
- */
 
 /* Link de volta na barra: em tela estreita só a seta fica visível. */
 .barra-voltar {
@@ -1016,55 +750,15 @@ main:focus {
   overflow-wrap: break-word;
 }
 
-.estudo-cabecalho {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-top: calc(var(--altura-barra) + 4rem);
-  padding-bottom: 1rem;
-}
-
-.estudo-titulo {
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
-  line-height: 1;
-  overflow-wrap: anywhere;
-}
-
-.estudo-apoio {
-  min-width: 0;
-}
-
-/* Texto corrido com medida confortável de leitura. */
-.estudo-texto {
-  max-width: 42rem;
-  line-height: 1.65;
-}
-
-.estudo-evidencia {
-  min-width: 0;
-}
-
-/* O código rola por dentro; a página nunca ganha rolagem horizontal. */
-.estudo-codigo {
-  max-width: 100%;
-  min-width: 0;
-  overflow-wrap: normal;
-}
-
-/* Espaço reservado para a Evidência (captura futura); vazio, não ocupa lugar. */
-.projeto-evidencia:empty {
-  display: none;
-}
-
 /*
- * Rodapé em colunas (footer-columns, ADR 0008), no fundo plano das páginas: a
+ * Rodapé em colunas no fundo da página: a
  * marca com o nome e o Posicionamento, as seções da home e os canais; abaixo,
  * a linha final. Duas colunas lado a lado no celular, quatro trilhas no desktop.
  */
 .rodape {
   display: grid;
   gap: 2.5rem;
-  margin-top: 4rem;
+  margin-top: clamp(5rem, 10vw, 8rem);
   padding-block: 3rem 2rem;
   border-top: 1px solid var(--borda);
   color: var(--muted);
@@ -1090,6 +784,7 @@ main:focus {
   color: var(--foreground);
   font-family: var(--font-display);
   font-size: 1.5rem;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
@@ -1097,9 +792,7 @@ main:focus {
 .rodape-coluna-titulo {
   margin-bottom: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
 }
 
 /* Cada link do rodapé tem alvo de toque de 44px. */
@@ -1137,15 +830,8 @@ main:focus {
   }
 }
 
-.nota-rascunho {
-  color: var(--estado-aviso);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-}
-
 /*
- * Marca "stack" (ADR 0008): o monograma GM empilhado, G sobre M, numa placa
- * de cantos suaves. Na barra e no rodapé; decorativa (aria-hidden).
+ * Marca: o monograma GM empilhado, G sobre M, numa placa reta. Na barra e no rodapé; decorativa (aria-hidden).
  */
 .marca-gm {
   display: inline-grid;
@@ -1153,12 +839,10 @@ main:focus {
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--borda);
-  border-radius: 0.75rem;
-  background: var(--surface-alta);
   color: var(--foreground);
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
   grid-auto-rows: 0.92em;
@@ -1169,94 +853,39 @@ main:focus {
   display: block;
 }
 
-.secao-numero {
-  font-variant-numeric: tabular-nums;
-}
-
-.competencias-grade {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.competencias-grade > * {
-  min-width: 0;
-}
-
-.contato-conteudo {
-  overflow-wrap: anywhere;
-}
-
-
-@media (min-width: 64rem) {
-  .competencias-grade {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .estudo-cabecalho {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3rem;
-    align-items: start;
-  }
-}
-
-.projeto-evidencia { min-width: 0; }
-.evidencia-imagem { display: block; width: 100%; height: auto; }
-.evidencia-ilustracao-compacta > svg { display: block; width: 100%; height: auto; max-height: 20rem; }
-.projeto-evidencia figcaption { font-size: 0.9375rem; }
-
-@media (min-width: 64rem) {
-  .estudo-grade {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
-    align-items: start;
-  }
-  .estudo-grade > .estudo-cabecalho,
-  .estudo-grade > section[aria-labelledby="evidencias"] {
-    grid-column: 1 / -1;
-  }
-  .estudo-grade > .secao {
-    min-width: 0;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .estudo-grade > .secao > * { grid-column: 1; }
-  .estudo-grade > .secao > .secao-numero { grid-row: auto; }
-}
-
-/* Capturas inteiras, com proporção original e moldura discreta de navegador. */
-.evidencia-janela {
+/*
+ * Quadro da Evidência: a janela de captura, o desenho ou o trecho de código,
+ * sempre na mesma moldura de linha fina.
+ */
+.evidencia-janela,
+.evidencia-diagrama,
+.evidencia-codigo {
   overflow: hidden;
   border: 1px solid var(--borda);
-  border-radius: 0.875rem;
-  background: var(--background);
-  box-shadow: 0 12px 28px var(--sombra-borda);
-}
-
-.evidencia-janela-barra {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 2rem;
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--borda);
   background: var(--surface);
 }
 
-.evidencia-janela-controles {
-  display: flex;
-  gap: 0.3rem;
+.evidencia-imagem {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.evidencia-janela-controles i {
-  width: 0.35rem;
-  height: 0.35rem;
-  border-radius: 50%;
-  background: var(--muted);
-  opacity: 0.65;
+.evidencia-ilustracao-compacta > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 20rem;
+}
+
+.evidencia-janela-barra {
+  min-height: 2rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--borda);
 }
 
 .evidencia-janela-endereco {
+  display: block;
   overflow: hidden;
   color: var(--muted);
   font-family: var(--font-mono);
@@ -1265,19 +894,18 @@ main:focus {
   white-space: nowrap;
 }
 
-.evidencia-diagrama {
-  display: grid;
-  align-items: center;
-  min-height: 12rem;
-  /* Sem borda nem fundo: o diagrama já mora numa ilha (nada de cartão dentro
-     de cartão). A moldura é só o recorte do próprio desenho. */
-  overflow: hidden;
-  border-radius: 0.5rem;
+.evidencia-codigo {
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
-.evidencia-visual figcaption {
-  padding-inline: 0.25rem;
-  line-height: 1.6;
+.evidencia-legenda {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 /*
@@ -1286,9 +914,9 @@ main:focus {
  * - a entrada única (animacao-entrada, animacao-titulo, cabeçalho do estudo
  *   de caso) vira um fade curto só de opacidade, sem deslocamento e sem a
  *   onda: tudo junto; o texto segue legível desde o primeiro quadro;
- * - o que acompanha a rolagem (saída da Hero, traço do separador) fica parado
+ * - o que acompanha a rolagem (cena da Hero, traço do separador) fica parado
  *   no estado de repouso;
- * - botões e cartões respondem ao hover e ao clique só com cor e borda, sem
+ * - botões e linhas linkadas respondem ao hover e ao clique só com cor, sem
  *   se deslocar; o sublinhado aparece sem se desenhar;
  * - as peças em JavaScript desenham só o quadro parado (components/animacao/movimento-reduzido.ts).
  * Feedback de estado (hover, foco, abrir o menu) continua.
@@ -1309,14 +937,13 @@ main:focus {
     animation-delay: initial;
   }
 
-  .hero-conteudo,
-  .hero-ceu,
-  .hero-buraco-negro,
-  .secao::after {
+  .secao-titulo::after {
     animation: none;
   }
 
-  .botao {
+  .botao,
+  .botao::before,
+  .botao::after {
     transform: none !important;
   }
 

@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test";
 import {
-  expectBarraIlha,
+  expectBarraFaixa,
   abrirMenu,
   esperarMenuFechado,
   expectBarraSemTransbordo,
-  expectPilulaAtiva,
   LARGURAS,
 } from "./barra-util";
 
@@ -16,7 +15,7 @@ const homes = [
 for (const home of homes) {
   test.describe(`layout editorial ${home.path}`, () => {
     for (const tema of ["light", "dark"] as const) {
-      test(`Hero ocupa a tela inteira e as seções vêm numeradas no tema ${tema}`, async ({
+      test(`a abertura ocupa a primeira tela e as seções vêm em linhas no tema ${tema}`, async ({
         page,
       }) => {
         await page.emulateMedia({ colorScheme: tema });
@@ -25,58 +24,25 @@ for (const home of homes) {
 
         const hero = page.locator("section.hero");
         const caixa = await hero.boundingBox();
-        // A abertura ocupa uma viewport; os projetos começam após a primeira dobra.
-        expect(caixa!.height).toBeCloseTo(800, 0);
+        // O texto cabe na primeira tela; a cena da sonda segue ao rolar (ADR 0011).
+        expect(caixa!.height).toBeCloseTo(3200, 0);
+        await expect(hero.locator("a.botao").last()).toBeInViewport({ ratio: 1 });
         await expect(page.locator("h1")).toBeVisible();
         await expect(page.getByTestId("posicionamento")).toBeVisible();
         await expect(hero.locator("a.botao")).toHaveCount(2);
         await expect(hero.locator("img")).toHaveCount(0);
 
-        const numeros = await page
-          .locator("main .secao > .secao-numero")
-          .allTextContents();
-        expect(numeros).toEqual(["01", "02", "03", "04", "05", "06"]);
-
-        const fonte = await page
-          .locator(".secao-numero")
-          .first()
-          .evaluate((n) => getComputedStyle(n).fontFamily);
-        expect(fonte).toContain("Chivo Mono");
-
-        // Cada Projeto em destaque é um capítulo (pinned-chapters, ADR 0008):
-        // ilha elevada com contagem e Evidência visual, todos com a mesma
-        // largura, um depois do outro na ordem do conteúdo.
-        const cartao = page.getByTestId("projeto-card-labreserve");
-        await expect(cartao).toBeVisible();
+        // Cada Projeto em destaque é uma linha com Evidência, na ordem do conteúdo.
+        const destaques = page.locator('[data-testid^="projeto-card-"]');
         expect(
-          await cartao.evaluate((n) => getComputedStyle(n).borderLeftWidth),
-        ).toBe("1px");
-        await expect(cartao.locator(".capitulo-contagem")).toHaveText(/^\d\d \/ \d\d$/);
-        await expect(cartao.locator('[data-slot="evidencia"]')).toHaveCount(1);
-
-        const capitulos = page.locator('[data-testid^="projeto-card-"]');
-        expect(
-          await capitulos.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
+          await destaques.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
         ).toEqual([
           "projeto-card-labreserve",
           "projeto-card-grimoire",
           "projeto-card-backend-challenge",
         ]);
-        const larguras = await capitulos.evaluateAll((els) =>
-          els.map((el) => Math.round(el.getBoundingClientRect().width)),
-        );
-        expect(new Set(larguras).size).toBe(1);
-
-        const grupos = await page.getByTestId("grupo-de-competencias")
-          .evaluateAll((els) => els.map((el) => {
-            const { top, left, right } = el.getBoundingClientRect();
-            return { top, left, right };
-          }));
-        expect(grupos).toHaveLength(3);
-        expect(grupos[0].top).toBeCloseTo(grupos[1].top, 0);
-        expect(grupos[1].top).toBeCloseTo(grupos[2].top, 0);
-        expect(grupos[1].left - grupos[0].right).toBeGreaterThanOrEqual(15);
-        expect(grupos[2].left - grupos[1].right).toBeGreaterThanOrEqual(15);
+        await expect(destaques.locator('[data-slot="evidencia"] figure')).toHaveCount(3);
+        await expect(page.getByTestId("grupo-de-competencias")).toHaveCount(3);
       });
     }
 
@@ -110,9 +76,8 @@ for (const home of homes) {
           await barra.evaluate((n) => n.getBoundingClientRect().bottom),
         );
 
-      // A barra continua flutuando no topo depois da rolagem.
-      await expectBarraIlha(page);
-      await expectPilulaAtiva(page, home.secao);
+      // A barra continua no topo depois da rolagem.
+      await expectBarraFaixa(page);
 
       await nav.getByRole("link", { name: /Contato|Contact/ }).click();
       await expect(nav.locator('[aria-current="location"]')).toHaveText(
@@ -121,12 +86,12 @@ for (const home of homes) {
     });
 
     for (const largura of [320, 390, 1280]) {
-      test(`barra é ilha flutuante e centralizada em ${largura}px`, async ({
+      test(`barra é faixa de ponta a ponta em ${largura}px`, async ({
         page,
       }) => {
         await page.setViewportSize({ width: largura, height: 800 });
         await page.goto(home.path);
-        await expectBarraIlha(page);
+        await expectBarraFaixa(page);
       });
 
       test(`título da seção não fica sob a barra após âncora em ${largura}px`, async ({
@@ -172,9 +137,6 @@ for (const home of homes) {
       // "Outros projetos" e "Formação" seguem na página, fora da barra.
       await expect(page.locator("#outros-projetos")).toBeAttached();
       await expect(page.locator("#formacao")).toBeAttached();
-      // Os capítulos fixados mudam de altura ao virar "vivo" (depois da
-      // hidratação): rolar antes disso deixa a seção fora da faixa de leitura.
-      await expect(page.getByTestId("capitulos")).toHaveAttribute("data-capitulos", "vivo");
       await page.evaluate(() =>
         document.getElementById("outros-projetos")!.scrollIntoView(),
       );
@@ -213,7 +175,7 @@ for (const home of homes) {
       await page.goto(home.path);
       const controles = page.locator("header.barra-fixa a");
       const total = await controles.count();
-      expect(total).toBe(7);
+      expect(total).toBe(6);
       for (let i = 0; i < total; i++) {
         const el = controles.nth(i);
         await el.focus();
@@ -228,8 +190,8 @@ for (const home of homes) {
         });
         expect(foco.estilo).not.toBe("none");
         expect(foco.largura).toBeGreaterThanOrEqual(2);
-        // Visível sobre o grafite: contorno azul, afastado do controle.
-        expect(foco.cor).toBe("rgb(102, 164, 245)");
+        // Visível sobre o fundo: contorno âmbar, afastado do controle.
+        expect(foco.cor).toBe("rgb(255, 176, 46)");
         expect(foco.deslocamento).toBeGreaterThanOrEqual(2);
       }
     });

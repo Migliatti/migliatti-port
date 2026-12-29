@@ -1,6 +1,5 @@
 import { getDictionary, type Locale } from "@/lib/dictionary";
-import { BuracoNegroDaHero } from "./hero/BuracoNegroDaHero";
-import { CeuDaHero } from "./hero/CeuDaHero";
+import { SondaDaHero } from "./hero/SondaDaHero";
 
 type Props = {
   lang: Locale;
@@ -11,21 +10,17 @@ type Props = {
 };
 
 /**
- * Hero em tela cheia (100svh): o nome em tipografia display, o Posicionamento,
- * um fato verificável (contado do conteúdo) e duas ações. O texto fica de um
- * lado e o buraco negro do outro, com o céu ao fundo, numa só cena (ADR 0008).
- * O texto já nasce legível e sem JavaScript; ver ADR 0001 e ADR 0003. A
- * entrada é única, no carregamento (`data-enter`): o texto sobe com as
- * animações de entrada e a cena do buraco negro cresce até o lugar dela
- * (app/home.css); com movimento reduzido, só um fade curto (ADR 0007).
+ * Hero: na primeira tela, o nome, o Posicionamento, um fato verificável
+ * (contado do conteúdo) e duas ações. Ao rolar, a cena fica presa enquanto a
+ * sonda se monta em letras de terminal e parte (ADR 0011). O texto já nasce
+ * legível e sem JavaScript (ADR 0001) e entra uma vez, no carregamento
+ * (`data-enter`); com movimento reduzido, a sonda aparece pronta e parada.
  */
 export function Hero({ lang, nome, posicionamento, repositoriosPublicos }: Props) {
   const dict = getDictionary(lang);
 
   return (
     <section id="inicio" aria-labelledby="hero-nome" className="hero" data-enter>
-      <CeuDaHero />
-      <BuracoNegroDaHero />
       <div className="hero-conteudo">
         <h1 id="hero-nome" className="animacao-titulo hero-nome">{nome}</h1>
         <div className="hero-apoio">
@@ -46,6 +41,8 @@ export function Hero({ lang, nome, posicionamento, repositoriosPublicos }: Props
           </div>
         </div>
       </div>
+      <SondaDaHero pecas={dict.sonda.pecas} />
+      <p className="hero-missao">{dict.sonda.missao}</p>
     </section>
   );
 }

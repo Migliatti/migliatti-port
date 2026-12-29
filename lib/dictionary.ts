@@ -35,6 +35,8 @@ export type Dictionary = {
   verProjetos: string;
   /** Fato verificável da Hero: vem depois do número de repositórios públicos. */
   fatoDaHero: string;
+  /** Sonda da Hero: o que cada peça representa, na ordem da montagem, e a frase final. */
+  sonda: { pecas: { nome: string; descricao: string }[]; missao: string };
   /** Seção "Em números" (counter-rolls): título e rótulo de cada número. */
   numeros: {
     titulo: string;
@@ -105,6 +107,14 @@ const dictionaries: Record<Locale, Dictionary> = {
     falarComigo: "Falar comigo",
     verProjetos: "Ver projetos",
     fatoDaHero: "projetos com repositório público no GitHub",
+    sonda: {
+      pecas: [
+        { nome: "Implementação", descricao: "A estrutura onde tudo se encaixa." },
+        { nome: "IA", descricao: "O computador de bordo." },
+        { nome: "Automação", descricao: "O anel que mantém a sonda trabalhando sozinha." },
+      ],
+      missao: "Bem montada, ela segue viagem sozinha.",
+    },
     numeros: {
       titulo: "Em números",
       nota: "Contados do conteúdo deste site a cada build, não digitados à mão.",
@@ -161,6 +171,14 @@ const dictionaries: Record<Locale, Dictionary> = {
     falarComigo: "Talk to me",
     verProjetos: "See projects",
     fatoDaHero: "projects with a public repository on GitHub",
+    sonda: {
+      pecas: [
+        { nome: "Implementation", descricao: "The frame everything fits into." },
+        { nome: "AI", descricao: "The onboard computer." },
+        { nome: "Automation", descricao: "The ring that keeps the probe working on its own." },
+      ],
+      missao: "Built well, it travels on by itself.",
+    },
     numeros: {
       titulo: "In numbers",
       nota: "Counted from this site's content on every build, not typed by hand.",

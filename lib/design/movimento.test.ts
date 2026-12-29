@@ -34,11 +34,6 @@ describe("tokens de movimento (ADR 0005)", () => {
     }
   });
 
-  it("o escalonamento uniforme das entradas ao rolar saiu (ADR 0008, item 4)", () => {
-    const semComentarios = css.replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(semComentarios).not.toMatch(/--mov-escalonar|\.escalonar\b|animacao-ao-rolar/);
-  });
-
   it("as curvas do anime.js aproximam as de CSS (mesmo par orbita/ambiente)", () => {
     // outExpo e inOutSine são as formas nomeadas de cubic-bezier(.16,1,.3,1) e
     // cubic-bezier(.37,0,.63,1); se uma mudar, a outra tem de mudar junto.

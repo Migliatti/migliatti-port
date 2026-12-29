@@ -6,9 +6,9 @@ import { obterCompetencias, obterExperiencia } from "@/lib/content";
 import { Secao } from "@/components/Secao";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
-type Props = { lang: Locale; numero: string };
+type Props = { lang: Locale };
 
-export function ExperienciaProfissional({ lang, numero }: Props) {
+export function ExperienciaProfissional({ lang }: Props) {
   const t = getDictionary(lang);
   const cargos = obterExperiencia(lang);
 
@@ -16,21 +16,21 @@ export function ExperienciaProfissional({ lang, numero }: Props) {
     <Secao
       idDoTitulo="experiencia"
       testId="experiencia"
-      numero={numero}
       titulo={t.secoes.experiencia}
     >
-      <ol className="cargos-lista">
+      <ol>
         {cargos.map((cargo) => (
           <li
             key={`${cargo.empresa}-${cargo.periodo}`}
             data-testid="cargo"
-            className="ilha"
+            className="registro"
           >
-            <h3 className="cargo-titulo">{cargo.cargo}</h3>
-            <p className="text-muted">
-              {cargo.empresa} · {cargo.periodo}
-            </p>
-            <ul className="mt-2 list-disc pl-5">
+            <div className="cargo-cabeca">
+              <h3 className="registro-nome">{cargo.cargo}</h3>
+              <p>{cargo.empresa}</p>
+              <p className="registro-dado">{cargo.periodo}</p>
+            </div>
+            <ul className="cargo-atividades">
               {cargo.atividades.map((atividade) => (
                 <li key={atividade}>{atividade}</li>
               ))}
@@ -42,7 +42,7 @@ export function ExperienciaProfissional({ lang, numero }: Props) {
   );
 }
 
-export function Competencias({ lang, numero }: Props) {
+export function Competencias({ lang }: Props) {
   const t = getDictionary(lang);
   const grupos = obterCompetencias(lang);
 
@@ -50,18 +50,17 @@ export function Competencias({ lang, numero }: Props) {
     <Secao
       idDoTitulo="competencias"
       testId="competencias"
-      numero={numero}
       titulo={t.secoes.competencias}
     >
-      <div className="competencias-grade">
+      <div>
         {grupos.map((grupo) => (
           <div
             key={grupo.nome}
             data-testid="grupo-de-competencias"
-            className="ilha"
+            className="registro"
           >
-            <h3 className="grupo-titulo">{grupo.nome}</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
+            <h3 className="registro-nome">{grupo.nome}</h3>
+            <ul className="lista-mono">
               {grupo.itens.map((item) => (
                 <li
                   key={item}

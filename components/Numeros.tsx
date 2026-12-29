@@ -3,14 +3,14 @@ import { Secao } from "@/components/Secao";
 import { estatisticasDoConteudo } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
-type Props = { lang: Locale; numero: string };
+type Props = { lang: Locale };
 
 /**
  * "Em números": o momento `counter-rolls` (ADR 0008). Três números contados
  * do conteúdo no build (`estatisticasDoConteudo`): nada é digitado à mão. O número vem escrito no
  * HTML com o valor final e só rola com JavaScript e movimento liberado.
  */
-export function Numeros({ lang, numero }: Props) {
+export function Numeros({ lang }: Props) {
   const t = getDictionary(lang).numeros;
   const { destaques, tecnologias } = estatisticasDoConteudo(lang);
   const itens = [
@@ -22,7 +22,6 @@ export function Numeros({ lang, numero }: Props) {
     <Secao
       idDoTitulo="numeros"
       testId="numeros"
-      numero={numero}
       titulo={t.titulo}
       classe="secao-numeros"
       momento="counter-rolls"

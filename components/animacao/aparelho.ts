@@ -1,6 +1,6 @@
-// Classificação do aparelho para as peças animadas (céu da Hero,
+// Classificação do aparelho para as peças animadas (sonda da Hero,
 // pulso das ilustrações). Módulo pequeno e sem dependências, para que os
-// chunks que não usam anime.js (o céu da Hero) não o arrastem junto.
+// chunks que não usam anime.js (a sonda da Hero) não o arrastem junto.
 // Regra em docs/adr/0003-editorial-espacial-animejs.md (item 7).
 
 /** `leve` em celular fraco; `completa` no resto. Exposta em `data-versao`. */

@@ -5,16 +5,14 @@ import { getDictionary, type Locale } from "@/lib/dictionary";
 
 type Props = {
   lang: Locale;
-  numero: string;
 };
 
 /**
- * Fechamento da home (`close-type` da taste-skill, ADR 0008): o título, uma
- * linha, o e-mail grande em tipografia display como link, LinkedIn e GitHub e
+ * Fechamento da home: o título, uma linha, o e-mail grande em tipografia display como link, LinkedIn e GitHub e
  * o botão do CV público. A Formação fecha a seção como um bloco próprio
  * (região nomeada pelo seu `h3`), sem formulário nem telefone.
  */
-export function Contato({ lang, numero }: Props) {
+export function Contato({ lang }: Props) {
   const contato = obterContato(lang);
   const formacao = obterFormacao(lang);
   const t = getDictionary(lang);
@@ -24,7 +22,6 @@ export function Contato({ lang, numero }: Props) {
       id="contato"
       idDoTitulo="contato-titulo"
       testId="contato"
-      numero={numero}
       titulo={contato.titulo}
       classe="secao-fechamento"
     >
@@ -68,18 +65,19 @@ export function Contato({ lang, numero }: Props) {
         role="region"
         aria-labelledby="formacao"
         data-testid="formacao"
-        className="fechamento-formacao"
+        className="registro fechamento-formacao"
       >
-        <h3 id="formacao" className="fechamento-formacao-titulo">
+        <h3 id="formacao" className="registro-nome">
           {t.secoes.formacao}
         </h3>
         <div>
           <p>{formacao.curso}</p>
-          <p className="text-muted">
-            {formacao.instituicao} · {t.previsaoDeConclusao}: {formacao.previsao}
+          <p>{formacao.instituicao}</p>
+          <p className="registro-dado">
+            {t.previsaoDeConclusao}: {formacao.previsao}
           </p>
+          <p data-testid="nivel-de-ingles" className="fechamento-ingles">{formacao.ingles}</p>
         </div>
-        <p data-testid="nivel-de-ingles">{formacao.ingles}</p>
       </div>
     </Secao>
   );

@@ -7,7 +7,7 @@ for (const [lang, rotulo] of [["pt", "Voltar ao topo"], ["en", "Back to top"]]) 
       const rodape = page.getByRole("contentinfo");
       await expect(rodape).toContainText("Gabriel Migliatti");
       await expect(rodape).toContainText(String(new Date().getFullYear()));
-      await expect(rodape).toHaveCSS("color", "rgb(166, 166, 166)");
+      await expect(rodape).toHaveCSS("color", "rgb(152, 161, 171)");
       await expect(rodape).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       const topo = rodape.getByRole("link", { name: rotulo });
       await topo.click();

@@ -71,7 +71,7 @@ for (const path of ["/pt", "/en"]) {
       ]);
     });
 
-    test("nada se move porque a página rolou: seções e cartões parados e legíveis", async ({
+    test("seções e cartões continuam legíveis ao rolar", async ({
       page,
     }) => {
       await page.goto(path);
@@ -84,14 +84,10 @@ for (const path of ["/pt", "/en"]) {
           const css = await el.evaluate((n) => {
             const c = getComputedStyle(n);
             return {
-              animacao: c.animationName,
-              linha: c.getPropertyValue("animation-timeline") || "auto",
               opacidade: Number(c.opacity),
               visibilidade: c.visibility,
             };
           });
-          expect(css.animacao, id).toBe("none");
-          expect(css.linha, id).toBe("auto");
           expect(css.opacidade, id).toBe(1);
           expect(css.visibilidade, id).toBe("visible");
         }

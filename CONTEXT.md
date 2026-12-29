@@ -37,11 +37,15 @@ PDF baixável pelo site, sem telefone e com cidade só como "São Paulo, SP". De
 _Avoid_: Currículo completo, CV atual
 
 **Animação decorativa**:
-Animação cuja remoção não muda o significado do conteúdo. É toda a animação do site: nenhuma peça tem animação como conteúdo (a Vitrine, com seu HUD, foi removida: `docs/adr/0009-remocao-da-vitrine.md`). Nunca esconde texto; segue as regras dos ADRs 0003, 0005 e 0007 (parada com movimento reduzido). Cor de reserva azul; os pontos do céu da Hero sorteiam o próprio matiz. Inclui o fundo de pontos tênues das seções, parado: fora da cena da Hero e dos capítulos fixados de Projetos em destaque, nada se move porque a página rolou (`docs/adr/0008-redesign-estrondoso.md`, item 4).
+Animação cuja remoção não muda o significado do conteúdo. É toda a animação do site: nenhuma peça tem animação como conteúdo (a Vitrine, com seu HUD, foi removida: `docs/adr/0009-remocao-da-vitrine.md`). Nunca esconde texto; segue as regras dos ADRs 0003, 0005 e 0007 (parada com movimento reduzido). Usa os cinzas e o âmbar do painel de bordo (`docs/adr/0012-painel-de-bordo.md`). Pode acompanhar a rolagem em qualquer parte do site (`docs/adr/0010-movimento-ligado-a-rolagem.md`).
 _Avoid_: Efeito
 
+**Sonda**:
+Desenho da abertura, feito de letras de terminal, que se monta conforme a página rola. Representa o que o Gabriel faz: a estrutura é a implementação, o computador de bordo é a IA e o anel é a automação. É Animação decorativa: os nomes das peças e a frase final são texto da página (`docs/adr/0011-abertura-em-terminal.md`).
+_Avoid_: Nave, foguete, satélite
+
 **Animação de entrada**:
-Animação curta (até ~800ms, em CSS) que acontece uma vez por página, no carregamento: a Hero da home (nome, Posicionamento, fato, ações e o buraco negro numa só onda) e o cabeçalho do estudo de caso. As seções e os cartões não têm entrada própria. Texto legível desde o primeiro quadro. Regra em `docs/adr/0001-animacao-de-entrada.md`, revista em parte por `docs/adr/0003-editorial-espacial-animejs.md` e `docs/adr/0008-redesign-estrondoso.md`.
+Animação curta (até ~800ms, em CSS) que acontece uma vez por página, no carregamento: a Hero da home (nome, Posicionamento, fato e ações numa só onda) e o cabeçalho do estudo de caso. As seções e os cartões não têm entrada própria. Texto legível desde o primeiro quadro. Regra em `docs/adr/0001-animacao-de-entrada.md`, revista em parte por `docs/adr/0003-editorial-espacial-animejs.md` e `docs/adr/0008-redesign-estrondoso.md`.
 _Avoid_: Efeito, transição de página
 
 **Experiência profissional**:

@@ -1,103 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 734" width="596" height="734" role="img" aria-labelledby="t d" data-cor-do-pulso="#66a4f5" data-compacta="">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 734" width="596" height="734" role="img" aria-labelledby="t d" data-cor-do-pulso="#ffb02e" data-compacta="">
   <title id="t">LabReserve: booking creation flow (illustration)</title>
   <desc id="d">POST /api/reservations validates the interval with TimeInterval.create (invalid: 400 INVALID_TIME_RANGE). Inside one transaction the service checks the resource (missing: 404 RESOURCE_NOT_FOUND) and looks for a conflicting CONFIRMED reservation of the same resource using newStart &lt; existingEnd and newEnd &gt; existingStart (conflict: 409 RESERVATION_CONFLICT). Otherwise it inserts the reservation and the RESERVATION_CREATED event and commits, answering 201. Any failure rolls everything back. Cancelled reservations do not block and equal limits are allowed.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#66a4f5"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffb02e"/>
     </marker>
-    <radialGradient id="fundo" cx="50%" cy="46%" r="75%">
-      <stop offset="0" stop-color="#242424"/>
-      <stop offset="1" stop-color="#171717"/>
-    </radialGradient>
-    <pattern id="grade" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28,0 L0,0 L0,28" fill="none" stroke="#66a4f5" stroke-opacity="0.13" stroke-width="1"/>
-    </pattern>
-    <filter id="brilho" x="-20%" y="-30%" width="140%" height="160%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <style>
-      .caixa { fill: #242424; stroke: #4a82d4; stroke-width: 1.5; }
-      .centro { fill: #242424; stroke: #a9cdfa; stroke-width: 2.5; }
-      .nome { font: 600 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0f0f0; }
-      .det { font: 14px ui-sans-serif, system-ui, sans-serif; fill: #a6a6a6; }
-      .rotulo { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #66a4f5; letter-spacing: 0.04em; }
-      .linha { stroke: #66a4f5; stroke-width: 1.75; fill: none; marker-end: url(#seta); }
-      .tracejada { stroke: #66a4f5; stroke-width: 1.75; fill: none; stroke-dasharray: 6 4; marker-end: url(#seta); }
-      .decisao { fill: #242424; stroke: #8dbbf8; stroke-width: 2; }
-      .ok { fill: #242424; stroke: #a9cdfa; stroke-width: 2.5; }
-      .erro { fill: #242424; stroke: #e08080; stroke-width: 1.5; }
+      .caixa { fill: #141923; stroke: #5b6675; stroke-width: 1.5; }
+      .centro { fill: #141923; stroke: #ffb02e; stroke-width: 2.5; }
+      .nome { font: 600 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e2e7ea; }
+      .det { font: 14px ui-sans-serif, system-ui, sans-serif; fill: #98a1ab; }
+      .rotulo { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #98a1ab; }
+      .linha { stroke: #ffb02e; stroke-width: 1.75; fill: none; marker-end: url(#seta); }
+      .tracejada { stroke: #ffb02e; stroke-width: 1.75; fill: none; stroke-dasharray: 6 4; marker-end: url(#seta); }
+      .decisao { fill: #141923; stroke: #98a1ab; stroke-width: 2; }
+      .ok { fill: #141923; stroke: #ffb02e; stroke-width: 2.5; }
+      .erro { fill: #141923; stroke: #e08080; stroke-width: 1.5; }
       .erro-txt { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0b0b0; }
-      .nota { font: 13px ui-sans-serif, system-ui, sans-serif; fill: #a6a6a6; }
-      .txt { font: 600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0f0f0; }
-      .transacao { fill: none; stroke: #a6a6a6; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .nota { font: 13px ui-sans-serif, system-ui, sans-serif; fill: #98a1ab; }
+      .txt { font: 600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e2e7ea; }
+      .transacao { fill: none; stroke: #98a1ab; stroke-width: 1.2; stroke-dasharray: 5 4; }
     </style>
   </defs>
-  <rect width="596" height="734" fill="url(#fundo)"/>
-  <rect width="596" height="734" fill="url(#grade)"/>
+  <rect width="596" height="734" fill="#0d1016"/>
 
-  <!-- estrelas -->
-  <g fill="#f0f0f0" aria-hidden="true">
-    <circle cx="18" cy="73" r="1.2" opacity="0.6"/>
-    <circle cx="370" cy="55" r="1" opacity="0.5"/>
-    <circle cx="566" cy="51" r="1.5" opacity="0.7"/>
-    <circle cx="572" cy="139" r="1" opacity="0.5"/>
-    <circle cx="402" cy="158" r="1.2" opacity="0.6"/>
-    <circle cx="560" cy="242" r="1.2" opacity="0.6"/>
-    <circle cx="569" cy="484" r="1.5" opacity="0.7"/>
-    <circle cx="447" cy="484" r="1" opacity="0.5"/>
-    <circle cx="411" cy="573" r="1.2" opacity="0.6"/>
-    <circle cx="536" cy="617" r="1" opacity="0.5"/>
-    <circle cx="417" cy="661" r="1.5" opacity="0.7"/>
-    <circle cx="30" cy="697" r="1.2" opacity="0.6"/>
-    <circle cx="578" cy="712" r="1" opacity="0.5"/>
-  </g>
 
-  <text x="16" y="28" class="rotulo">ILUSTRAÇÃO · ILLUSTRATION</text>
+  <text x="16" y="28" class="rotulo">Ilustração / Illustration</text>
   <text x="580" y="28" class="rotulo" text-anchor="end">src/application/lab-reserve-service.ts</text>
 
   <!-- 1. requisição -->
-  <rect x="16" y="48" width="334" height="44" rx="8" class="caixa" filter="url(#brilho)"/>
+  <rect x="16" y="48" width="334" height="44" class="caixa"/>
   <text x="32" y="75" class="txt">POST /api/reservations</text>
   <path d="M183,92 L183,116" class="linha"/>
 
   <!-- 2. intervalo -->
-  <rect x="16" y="118" width="334" height="58" rx="8" class="decisao" filter="url(#brilho)"/>
+  <rect x="16" y="118" width="334" height="58" class="decisao"/>
   <text x="32" y="144" class="txt">TimeInterval.create(startAt, endAt)</text>
   <text x="32" y="164" class="det">ISO 8601 + timezone, end &gt; start</text>
   <path d="M350,147 L382,147" class="linha"/>
-  <rect x="384" y="125" width="196" height="44" rx="8" class="erro" filter="url(#brilho)"/>
+  <rect x="384" y="125" width="196" height="44" class="erro"/>
   <text x="396" y="152" class="erro-txt">400 INVALID_TIME_RANGE</text>
   <path d="M183,176 L183,234" class="linha"/>
 
   <!-- transação -->
-  <rect x="8" y="204" width="580" height="384" rx="10" class="transacao"/>
+  <rect x="8" y="204" width="580" height="384" class="transacao"/>
   <text x="576" y="224" class="nota" text-anchor="end">BEGIN … COMMIT (ROLLBACK on any error)</text>
 
   <!-- 3. recurso -->
-  <rect x="16" y="236" width="334" height="44" rx="8" class="decisao" filter="url(#brilho)"/>
+  <rect x="16" y="236" width="334" height="44" class="decisao"/>
   <text x="32" y="263" class="txt">findResource(resourceId)</text>
   <path d="M350,258 L382,258" class="linha"/>
-  <rect x="384" y="236" width="196" height="44" rx="8" class="erro" filter="url(#brilho)"/>
+  <rect x="384" y="236" width="196" height="44" class="erro"/>
   <text x="396" y="263" class="erro-txt">404 RESOURCE_NOT_FOUND</text>
   <path d="M183,280 L183,308" class="linha"/>
 
   <!-- 4. conflito -->
-  <rect x="16" y="310" width="334" height="122" rx="8" class="decisao" filter="url(#brilho)"/>
+  <rect x="16" y="310" width="334" height="122" class="decisao"/>
   <text x="32" y="338" class="txt">findConflict(resourceId, start, end)</text>
   <text x="32" y="360" class="det">status = 'CONFIRMED'</text>
   <text x="32" y="378" class="det">(cancelled don't block)</text>
   <text x="32" y="402" class="det">newStart &lt; existingEnd &amp;&amp;</text>
   <text x="32" y="420" class="det">newEnd &gt; existingStart</text>
   <path d="M350,371 L382,371" class="linha"/>
-  <rect x="384" y="349" width="196" height="44" rx="8" class="erro" filter="url(#brilho)"/>
+  <rect x="384" y="349" width="196" height="44" class="erro"/>
   <text x="396" y="376" class="erro-txt">409 RESERVATION_CONFLICT</text>
   <text x="384" y="411" class="nota">10:00–11:00 vs 11:00–12:00</text>
   <text x="384" y="429" class="nota">equal limits: allowed</text>
   <path d="M183,432 L183,464" class="linha"/>
 
   <!-- 5. gravação -->
-  <rect x="16" y="466" width="334" height="104" rx="8" class="caixa" filter="url(#brilho)"/>
+  <rect x="16" y="466" width="334" height="104" class="caixa"/>
   <text x="32" y="494" class="txt">insertReservation(reservation)</text>
   <text x="32" y="514" class="det">status: 'CONFIRMED'</text>
   <text x="32" y="540" class="txt">insertEvent(event)</text>
@@ -105,7 +77,7 @@
   <path d="M183,570 L183,620" class="linha"/>
 
   <!-- 6. resposta -->
-  <rect x="16" y="622" width="334" height="44" rx="8" class="ok" filter="url(#brilho)"/>
+  <rect x="16" y="622" width="334" height="44" class="ok"/>
   <text x="32" y="649" class="txt">201 { "data": reservation }</text>
 
   <text x="298" y="694" class="det" text-anchor="middle">──▶ segue para · proceeds to</text>
