@@ -831,26 +831,16 @@ main:focus {
 }
 
 /*
- * Marca: o monograma GM empilhado, G sobre M, numa placa reta. Na barra e no rodapé; decorativa (aria-hidden).
+ * Marca: o orbe da sonda, o mesmo desenho do ícone do site (app/icon.svg). Na
+ * barra e no rodapé; decorativa (aria-hidden). 3rem dá 3px por bloco do desenho,
+ * e a margem negativa desconta as duas colunas vazias à esquerda dele.
  */
-.marca-gm {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--borda);
-  color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  grid-auto-rows: 0.92em;
-  align-content: center;
-}
-
-.marca-gm > span {
+.marca-orbe {
   display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-left: -0.375rem;
+  background: url("/icon.svg") center / contain no-repeat;
 }
 
 /*

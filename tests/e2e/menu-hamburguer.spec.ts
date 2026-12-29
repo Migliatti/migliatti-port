@@ -23,7 +23,7 @@ for (const path of ["/pt", "/en", "/pt/projetos/labreserve"]) {
       } else {
         const marca = page.getByTestId("barra-marca");
         await expect(marca).toBeVisible();
-        await expect(marca).toHaveText("GM");
+        await expect(marca).toHaveCSS("background-image", /\/icon\.svg/);
         const marcaDireita = await marca.evaluate((n) => n.getBoundingClientRect().right);
         const botaoEsquerda = await botao.evaluate((n) => n.getBoundingClientRect().left);
         expect(marcaDireita).toBeLessThan(botaoEsquerda);
