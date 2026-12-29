@@ -17,6 +17,7 @@ import path from "node:path";
 import { locales, type Locale } from "../dictionary";
 import {
   estadosDeProjeto,
+  desenhos,
   tiposDeEvidencia,
   tiposDeProjeto,
   type CanaisDeContato,
@@ -331,10 +332,14 @@ function carregarProjeto(
       const capturaOuGif = tipoDaEvidencia === "captura" || tipoDaEvidencia === "gif";
       const evidencia: Evidencia = {
         tipo: tipoDaEvidencia,
-        url: ilustracao || (capturaOuGif && typeof ev.url === "string" && ev.url.startsWith("/"))
-          ? caminhoLocal(ev, "url", local, errosComuns)
-          : link(ev, "url", local, errosComuns),
       };
+      if (ilustracao) {
+        evidencia.desenho = umDe(ev, "desenho", desenhos, local, errosComuns);
+      } else {
+        evidencia.url = capturaOuGif && typeof ev.url === "string" && ev.url.startsWith("/")
+          ? caminhoLocal(ev, "url", local, errosComuns)
+          : link(ev, "url", local, errosComuns);
+      }
       if (ilustracao || capturaOuGif) {
         // Imagem não leva legenda (só o rótulo de Ilustração): o que ela
         // mostra está no texto alternativo.
@@ -356,17 +361,6 @@ function carregarProjeto(
           erros.push(`${local}: "alt" deve ter um texto por idioma (${locales.join(", ")})`);
         }
         evidencia.alt = texto(alts, lang, `${local} alt`, erros);
-        // Opcional: descreve o diagrama compacto dos cartões. Se existir, deve
-        // ter um texto em todos os idiomas.
-        if (ilustracao && ev.altCompacto !== undefined) {
-          if (!ehObjeto(ev.altCompacto)) {
-            if (lang === locales[0]) {
-              erros.push(`${local}: "altCompacto" deve ter um texto por idioma (${locales.join(", ")})`);
-            }
-          } else {
-            evidencia.altCompacto = texto(ev.altCompacto, lang, `${local} altCompacto`, erros);
-          }
-        }
       }
       if (capturaOuGif) {
         for (const campo of ["largura", "altura"] as const) {

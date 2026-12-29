@@ -13,7 +13,7 @@ A frase que diz quem Gabriel é profissionalmente: "Automação de processos com
 _Avoid_: Slogan, bio
 
 **Projeto em destaque**:
-Projeto com página própria de estudo de caso. São três: `backend-challenge`, `grimoire` e `labreserve`. Na home aparece com a **Prova**.
+Projeto com página própria de estudo de caso. São três: `backend-challenge`, `grimoire` e `labreserve`. Aparece com a **Prova** na home, na abertura do **Estudo de caso** e na lista de outros estudos.
 _Avoid_: Projeto principal, featured
 
 **Prova**:

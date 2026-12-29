@@ -2,12 +2,11 @@
  * Estudo de caso, no painel de bordo (ADR 0012). Importado só pela página do
  * caso (app/[lang]/projetos/[id]/page.tsx).
  *
- * - Cabeçalho: título grande, resumo, ações e a evidência principal no mesmo
+ * - Cabeçalho: título grande, Prova, resumo, ações e a evidência principal no mesmo
  *   ecrã. Entra uma vez no carregamento (`data-enter`), com o texto legível
  *   desde o primeiro quadro (opacidade >= 0.7) e o caminho reduzido do ADR
  *   0007 no fim deste arquivo.
- * - Narrativa em seções: a linha fina no alto, o título à esquerda e o conteúdo
- *   à direita.
+ * - Seções com o mesmo título grande e linha embaixo da home (ADR 0014).
  * - Cores só pelos tokens de app/globals.css; durações e curvas só pelos
  *   tokens de movimento (lib/design/estudo-css.test.ts).
  */
@@ -18,12 +17,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 2rem;
-  padding-top: calc(var(--altura-barra) + 2.5rem);
+  /* Fundo da cena, de ponta a ponta, como na abertura da home. */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: calc(var(--altura-barra) + 2.5rem) var(--margem) 4rem;
+  border-bottom: 1px solid var(--borda);
+  background: var(--cor-cena);
 }
 
 .estudo-titulo {
   margin-top: 0.75rem;
-  font-size: clamp(2.75rem, 11vw, 8.5rem);
+  font-size: clamp(2.75rem, 11vw, 7.5rem);
   letter-spacing: -0.045em;
   line-height: 0.92;
   overflow-wrap: anywhere;
@@ -36,6 +40,11 @@
   min-width: 0;
 }
 
+/* Um degrau abaixo do nome do projeto, para não competir com ele. */
+.estudo-hero .caso-numero {
+  font-size: clamp(4rem, 6.5vw, 6.5rem);
+}
+
 .estudo-resumo {
   max-width: 34rem;
   font-size: clamp(1.125rem, 1.6vw, 1.375rem);
@@ -46,37 +55,8 @@
 .estudo-acoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-}
-
-/* Fatos do projeto: tabela curta, nome em mono à esquerda e valor à direita. */
-.estudo-fatos {
-  display: flex;
-  flex-direction: column;
-  max-width: 34rem;
-}
-
-.estudo-fatos > div {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  min-height: 3.25rem;
-  border-top: 1px solid var(--borda);
-}
-
-.estudo-fatos > div:last-child {
-  border-bottom: 1px solid var(--borda);
-}
-
-.estudo-fatos dt {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-}
-
-.estudo-fatos dd {
-  font-size: 1rem;
+  gap: 0.75rem 2rem;
 }
 
 /* Estado: o texto com uma luz de sinal (decorativa). */
@@ -113,7 +93,7 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
     column-gap: clamp(2.5rem, 5vw, 4.5rem);
-    row-gap: 2.5rem;
+    row-gap: 3.5rem;
     padding-top: calc(var(--altura-barra) + 3rem);
     padding-bottom: 3rem;
   }
@@ -130,10 +110,10 @@
     align-self: start;
   }
 
-  /* Sem Evidência visual, os fatos ocupam a coluna da direita e o cabeçalho
-     não reserva a tela inteira. */
+  /* Sem Evidência visual: a Prova de um lado e o texto do outro, como na home. */
   .estudo-hero:not(:has(.estudo-hero-visual)) {
     min-height: 0;
+    padding-bottom: 6rem;
   }
 
   .estudo-hero:not(:has(.estudo-hero-visual)) .estudo-hero-texto {
@@ -143,14 +123,8 @@
     grid-template-rows: auto 1fr;
   }
 
-  .estudo-hero:not(:has(.estudo-hero-visual)) .estudo-fatos {
-    grid-area: 1 / 2 / span 2;
-    max-width: none;
-  }
-
-  /* Desenho: a altura que sobra no ecrã manda. */
-  .estudo-hero-visual .ilustracao > svg {
-    height: clamp(18rem, calc(100svh - 30rem), 34rem);
+  .estudo-hero:not(:has(.estudo-hero-visual)) .caso-prova {
+    grid-row: 1 / -1;
   }
 }
 
@@ -159,7 +133,7 @@
  *
  *   parte                papel       começa        dura          movimento
  *   sobretítulo + título principal   0              --mov-medio   0.7→1, sobe 16px
- *   resumo, ações, fatos apoio       --mov-onda-1   --mov-medio   0.7→1, sobe 10px
+ *   Prova, resumo, ações apoio       --mov-onda-1   --mov-medio   0.7→1, sobe 10px
  *   evidência            apoio       --mov-onda-2   --mov-lento   0.7→1, sobe 24px, 0.98→1
  *
  * Tudo com --ease-orbita; o texto nunca começa abaixo de 0.7 e as ações
@@ -204,51 +178,37 @@
 
 /* ------------------------------------------------------------ seções */
 
+/* Título e linha são os da home (`.secao`); aqui só o ritmo e o respiro. */
 .estudo .secao {
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-top: 2rem;
+  margin-top: clamp(5rem, 9vw, 8rem);
 }
 
-/* A linha vai para o alto da seção (os pseudo-elementos passam a se medir por
-   `.secao`), e o título divide a largura com o conteúdo. */
-.estudo .secao-titulo {
-  position: static;
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+.estudo .secao > :not(.secao-titulo) {
+  margin-top: clamp(2rem, 3.5vw, 3rem);
 }
 
-.estudo .secao-titulo::before,
-.estudo .secao-titulo::after {
-  top: 0;
-  bottom: auto;
+/* Problema: a frase de abertura, no peso da frase do cargo atual na home. */
+.estudo-abertura {
+  max-width: 62rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.estudo-enunciado {
+  max-width: 46rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
 }
 
 @media (min-width: 64rem) {
-  .estudo .secao {
+  /* Resultado e Aprendizado lado a lado, na proporção das linhas da home. */
+  .estudo-dupla {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: clamp(2rem, 5vw, 5rem);
   }
-
-  .estudo .secao-titulo {
-    padding-bottom: 0;
-  }
-
-  /* Evidências ocupam a largura toda, abaixo do título. */
-  .estudo .secao[aria-labelledby="evidencias"] {
-    display: block;
-  }
-
-  .estudo .secao[aria-labelledby="evidencias"] > .secao-titulo {
-    padding-bottom: 2.5rem;
-  }
-}
-
-/* Uma frase por bloco, em corpo grande. */
-.estudo-enunciado {
-  max-width: 46rem;
-  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
 }
 
 .estudo-texto {
@@ -257,20 +217,31 @@
   line-height: 1.65;
 }
 
-/* Decisões: uma por linha, separadas por fio. */
+/* Decisões: duas colunas separadas por fio. */
+.estudo-decisoes {
+  display: grid;
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+
 .estudo-decisoes > li {
-  max-width: 54rem;
   border-bottom: 1px solid var(--borda);
-  padding-block: 1.25rem;
+  padding-block: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.55;
 }
 
-.estudo-decisoes > li:first-child {
-  padding-top: 0;
+.estudo .secao > .estudo-decisoes {
+  margin-top: 0.5rem;
 }
 
-/* Stack: ícone real da tecnologia num ladrilho claro, nome ao lado. */
+@media (min-width: 64rem) {
+  .estudo-decisoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Stack: ícone real da tecnologia em cinza (o âmbar é a única cor de destaque),
+   nome ao lado. */
 .estudo-stack {
   display: flex;
   flex-wrap: wrap;
@@ -303,6 +274,7 @@
   width: 60%;
   height: 60%;
   object-fit: contain;
+  filter: grayscale(1) brightness(0.6);
 }
 
 .estudo-ladrilho-paisagem > img {
@@ -320,9 +292,15 @@
 
 /* Uso de IA e links de evidência: linhas com alvo de 44px. */
 .estudo-ia {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+@media (min-width: 64rem) {
+  .estudo-ia {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
 }
 
 .estudo-links {
@@ -414,6 +392,299 @@
   letter-spacing: -0.02em;
 }
 
+/* ------------------------------------------------------------ desenhos */
+
+/*
+ * Ilustrações em HTML (components/Desenho.tsx): caixas de linha fina ligadas
+ * por setas âmbar. O arranjo segue a largura do próprio desenho, não a da tela:
+ * o mesmo serve na abertura e em Evidências.
+ */
+.desenho {
+  container-type: inline-size;
+  border: 1px solid var(--borda);
+  background: var(--surface);
+  padding: clamp(0.75rem, 2vw, 2rem);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.desenho p,
+.desenho-lista span,
+.desenho-seta span {
+  color: var(--muted);
+}
+
+.desenho .desenho-titulo,
+.desenho strong {
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.desenho-caixa {
+  min-width: 0;
+  border: 1px solid var(--muted);
+  background: var(--surface-alta);
+  padding: 0.5rem 0.625rem;
+}
+
+.desenho-caixa[data-tom="destaque"] {
+  border-color: var(--ambar);
+}
+
+.desenho-caixa[data-tom="erro"] {
+  border-color: var(--estado-erro);
+}
+
+/* Seta para baixo; a que implementa é tracejada e aponta para cima. */
+.desenho-seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.desenho-seta > i {
+  position: relative;
+  flex: none;
+  height: 2.25rem;
+  border-left: 2px solid var(--ambar);
+}
+
+.desenho-seta[data-implementa] > i {
+  border-left-style: dashed;
+  transform: rotate(180deg);
+}
+
+.desenho-seta > i::after,
+.desenho-ramos li::after,
+.desenho-passo > [data-tom="erro"]::after {
+  content: "";
+  position: absolute;
+  width: 0.75rem;
+  height: 0.625rem;
+  background: var(--ambar);
+}
+
+.desenho-seta > i::after {
+  bottom: 0;
+  left: -0.4375rem;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Catálogo: dois grupos de skills. */
+.desenho-colunas {
+  display: grid;
+  gap: 2rem;
+}
+
+.desenho-lista {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--borda);
+}
+
+.desenho-lista > li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--borda);
+  padding-block: 0.5rem;
+}
+
+.desenho-lista > li[data-tom="destaque"] {
+  color: var(--ambar);
+}
+
+/* Empacotamento: um tronco sai da caixa e se abre em ramos. */
+.desenho-ramos li {
+  --recuo: 3rem;
+  position: relative;
+  padding: 0.5rem 0 0.5rem var(--recuo);
+}
+
+.desenho-ramos li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  /* O tronco é a borda da esquerda; o ramo, a de baixo, no meio da linha. */
+  bottom: calc(50% - 1px);
+  left: 1rem;
+  width: calc(var(--recuo) - 1.5rem);
+  border: solid var(--ambar);
+  border-width: 0 0 2px 2px;
+}
+
+/* A metade de baixo do tronco, até o ramo seguinte. */
+.desenho-ramos li:not(:last-child) > .desenho-caixa::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: 1rem;
+  border-left: 2px solid var(--ambar);
+}
+
+.desenho-ramos li::after,
+.desenho-passo > [data-tom="erro"]::after {
+  width: 0.625rem;
+  height: 0.75rem;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.desenho-ramos li::after {
+  top: calc(50% - 0.375rem);
+  left: calc(var(--recuo) - 0.625rem);
+}
+
+/* Arquitetura: camadas em duas colunas, com a aplicação no meio. */
+.desenho-camadas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.5rem;
+}
+
+.desenho-camadas > .desenho-caixa:nth-child(5) {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.desenho-camadas > .desenho-seta {
+  padding-block: 0.375rem;
+}
+
+/* Fluxo: passos de cima para baixo; o erro sai para o lado. */
+.desenho-fluxo .desenho-seta {
+  width: 2rem;
+}
+
+.desenho-passo {
+  display: grid;
+  row-gap: 0.5rem;
+}
+
+/* No celular o erro fica embaixo do passo, e a linha do fluxo passa ao lado. */
+.desenho-passo:has(> [data-tom="erro"])::before {
+  content: "";
+  grid-area: 2 / 1;
+  width: 2px;
+  margin: -0.5rem 0 0 calc(1rem - 1px);
+  background: var(--ambar);
+}
+
+.desenho-passo > [data-tom="erro"] {
+  position: relative;
+  grid-area: 2 / 1;
+  align-self: center;
+  margin-left: 3rem;
+}
+
+.desenho-passo > [data-tom="erro"]::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 100%;
+  width: 2rem;
+  height: 2px;
+  background: var(--ambar);
+}
+
+.desenho-passo > [data-tom="erro"]::after {
+  top: calc(50% - 0.375rem);
+  right: 100%;
+}
+
+.desenho-transacao {
+  border: 1px dashed var(--muted);
+  padding: 0.5rem;
+}
+
+.desenho-transacao > p {
+  margin-bottom: 0.75rem;
+}
+
+@container (min-width: 27rem) {
+  .desenho-colunas,
+  .desenho-ramos,
+  .desenho-camadas,
+  .desenho-fluxo {
+    font-size: 0.875rem;
+  }
+
+  .desenho .desenho-titulo,
+  .desenho strong {
+    font-size: 1rem;
+  }
+
+  .desenho-caixa {
+    padding: 0.75rem 1rem;
+  }
+
+  .desenho-camadas {
+    column-gap: 1rem;
+  }
+
+  .desenho-transacao {
+    padding: 1rem;
+  }
+}
+
+@container (min-width: 34rem) {
+  .desenho-colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .desenho-ramos {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+  }
+
+  .desenho-ramos li {
+    --recuo: 5rem;
+  }
+
+  /* Aqui o tronco começa no primeiro ramo, e a caixa se liga a ele pelo meio. */
+  .desenho-ramos li:first-child::before {
+    top: calc(50% - 1px);
+  }
+
+  .desenho-ramos > .desenho-caixa {
+    position: relative;
+  }
+
+  .desenho-ramos > .desenho-caixa::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 100%;
+    width: calc(1rem + 2px);
+    height: 2px;
+    background: var(--ambar);
+  }
+}
+
+@container (min-width: 48rem) {
+  .desenho-passo {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 3rem;
+  }
+
+  .desenho-passo:has(> [data-tom="erro"])::before {
+    content: none;
+  }
+
+  .desenho-passo > [data-tom="erro"] {
+    grid-area: 1 / 2;
+    margin-left: 0;
+  }
+
+  .desenho-passo > [data-tom="erro"]::before {
+    width: 3rem;
+  }
+}
+
 /* ------------------------------------------------------------ fim do caso */
 
 .estudo-proximos {
@@ -421,45 +692,32 @@
 }
 
 .estudo-proximos > .secao-titulo {
-  position: relative;
-  padding-bottom: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.035em;
 }
 
-.estudo-proximos > .secao-titulo::before,
-.estudo-proximos > .secao-titulo::after {
-  top: auto;
-  bottom: 0;
-}
-
-/* A linha inteira é o link; o nome acende no hover. */
+/* A linha inteira é o link, igual à do projeto na home; o nome acende no hover. */
 .estudo-proximo {
-  align-items: center;
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
   text-decoration: none;
 }
 
-.estudo-proximo-titulo {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  transition: color var(--mov-rapido) var(--ease-orbita);
-}
-
-.estudo-proximo-resumo {
-  max-width: 44rem;
+.estudo-proximo-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 40rem;
+  font-size: 1.125rem;
   line-height: 1.55;
 }
 
-.estudo-proximo-acao {
-  justify-self: start;
-}
-
-@media (min-width: 64rem) {
-  .estudo-proximo-acao {
-    grid-column: 2;
-  }
+.estudo-proximo-titulo {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  transition: color var(--mov-rapido) var(--ease-orbita);
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -47,7 +47,7 @@ for (const { lang, outros, voltar } of idiomas) {
         if (caso.evidencia) {
           const visual = hero.getByTestId(caso.evidencia);
           await expect(visual).toBeVisible();
-          const caixa = (await visual.locator(".evidencia-janela, .ilustracao").boundingBox())!;
+          const caixa = (await visual.locator(".evidencia-janela, .desenho").boundingBox())!;
           expect(caixa.width).toBeGreaterThanOrEqual(320);
           expect(caixa.y + caixa.height).toBeLessThanOrEqual(900);
         }

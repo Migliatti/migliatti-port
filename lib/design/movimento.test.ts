@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AMBIENTE, DURACAO, EASE, EASE_CSS, ONDA } from "@/components/animacao/movimento";
+import { DURACAO, EASE_CSS, ONDA } from "@/components/animacao/movimento";
 
 const css = readFileSync("app/globals.css", "utf8");
 const raiz = css.match(/:root\s*{([^}]*)}/)![1];
@@ -31,22 +31,6 @@ describe("tokens de movimento (ADR 0005)", () => {
     const intervalos = ONDA.slice(1).map((t, i) => t - ONDA[i]);
     for (let i = 1; i < intervalos.length; i++) {
       expect(intervalos[i]).toBeLessThan(intervalos[i - 1]);
-    }
-  });
-
-  it("as curvas do anime.js aproximam as de CSS (mesmo par orbita/ambiente)", () => {
-    // outExpo e inOutSine são as formas nomeadas de cubic-bezier(.16,1,.3,1) e
-    // cubic-bezier(.37,0,.63,1); se uma mudar, a outra tem de mudar junto.
-    expect(EASE.orbita).toBe("outExpo");
-    expect(EASE.ambiente).toBe("inOutSine");
-    expect(EASE_CSS.orbita).toBe("cubic-bezier(0.16, 1, 0.3, 1)");
-    expect(EASE_CSS.ambiente).toBe("cubic-bezier(0.37, 0, 0.63, 1)");
-  });
-
-  it("os loops ambientes ficam entre 1 e 8 s", () => {
-    for (const ms of Object.values(AMBIENTE)) {
-      expect(ms).toBeGreaterThanOrEqual(1000);
-      expect(ms).toBeLessThanOrEqual(8000);
     }
   });
 

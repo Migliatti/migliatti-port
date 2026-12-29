@@ -415,50 +415,6 @@
   padding-block: clamp(2.5rem, 4.5vw, 4rem);
 }
 
-/* O que o projeto muda: número de antes, seta e número de depois. */
-.caso-prova {
-  display: grid;
-  /* Primeira coluna fixa: as setas ficam na mesma linha vertical. */
-  grid-template-columns: min(11rem, 40vw) auto minmax(0, 1fr);
-  align-content: start;
-  align-items: center;
-  gap: 0.75rem clamp(1rem, 2vw, 2rem);
-  margin-bottom: 0.75rem;
-}
-
-.caso-lado {
-  display: contents;
-}
-
-.caso-numero {
-  grid-row: 1;
-  font-size: clamp(5rem, 9vw, 9rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.85;
-  font-variant-numeric: tabular-nums;
-}
-
-.caso-seta {
-  grid-row: 1;
-  grid-column: 2;
-  width: clamp(2rem, 4vw, 4rem);
-  color: var(--ambar);
-}
-
-.caso-rotulo {
-  grid-row: 2;
-  align-self: start;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.caso-lado:last-child > * {
-  grid-column: 3;
-}
-
 .caso-texto {
   display: flex;
   min-width: 0;

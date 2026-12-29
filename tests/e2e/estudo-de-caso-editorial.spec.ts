@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { abrirMenu, expectBarraFaixa, expectBarraSemTransbordo, LARGURAS } from "./barra-util";
 
 // Estudo de caso no layout editorial (issue #37): mesma barra fixa da home,
-// seções em duas colunas, sem rolagem horizontal em 320px e 390px.
+// seções com o título em cima do conteúdo, sem rolagem horizontal em 320px e 390px.
 
 const projetos = ["labreserve", "grimoire"] as const;
 
@@ -33,7 +33,7 @@ for (const idioma of idiomas) {
 
     test.describe(`Estudo de caso editorial ${caminho}`, () => {
       for (const tema of ["light", "dark"] as const) {
-        test(`barra fixa e seções em duas colunas no tema ${tema}`, async ({ page }) => {
+        test(`barra fixa e seções empilhadas no tema ${tema}`, async ({ page }) => {
           await page.emulateMedia({ colorScheme: tema });
           await page.setViewportSize({ width: 1280, height: 800 });
           await page.goto(caminho);
@@ -53,9 +53,8 @@ for (const idioma of idiomas) {
             barra.getByRole("link", { name: idioma.outro, exact: true }),
           ).toHaveAttribute("href", `/${idioma.outraLang}/projetos/${id}`);
 
-          // Redesign (fase 4): uma ideia por bloco. Cada seção ocupa a
-          // largura toda, uma abaixo da outra, com o título numa coluna à
-          // esquerda e o conteúdo à direita.
+          // ADR 0014: cada seção ocupa a largura toda, uma abaixo da outra,
+          // com o título em cima e o conteúdo embaixo, como na home.
           const [problema, decisoes] = await page.locator("main section.secao")
             .evaluateAll((els) => els.slice(0, 2).map((el) => {
               const caixa = (s: string) => el.querySelector(s)!.getBoundingClientRect();
@@ -69,7 +68,8 @@ for (const idioma of idiomas) {
           expect(decisoes.top).toBeGreaterThan(problema.bottom);
           expect(problema.left).toBeCloseTo(decisoes.left, 0);
           expect(problema.right).toBeCloseTo(decisoes.right, 0);
-          expect(problema.conteudo.left - problema.titulo.right).toBeGreaterThanOrEqual(24);
+          expect(problema.conteudo.top).toBeGreaterThanOrEqual(problema.titulo.bottom);
+          expect(problema.conteudo.left).toBeCloseTo(problema.titulo.left, 0);
 
           const nav = barra.getByRole("navigation", { name: idioma.barra });
           await expect(nav.getByRole("link")).toHaveCount(5);

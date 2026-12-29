@@ -9,11 +9,9 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
-    "ilustracoes": "node scripts/gerar-ilustracao-labreserve.mjs"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "animejs": "^4.5.0",
     "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
@@ -24,7 +22,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@viz-js/viz": "^3.31.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",

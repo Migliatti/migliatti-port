@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
+import { Prova } from "@/components/Prova";
 import type { ProjetoEmDestaque } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
@@ -20,19 +21,7 @@ export function ProjetosEmDestaque({ projetos, lang }: Props) {
     <ol>
       {projetos.map(({ id, titulo, prova, stack, demo, repositorio }) => (
         <li key={id} data-testid={`projeto-card-${id}`} className="registro caso">
-          <div className="caso-prova">
-            <p className="caso-lado">
-              <span className="caso-numero">{prova.de}</span>{" "}
-              <span className="caso-rotulo">{prova.deRotulo}</span>
-            </p>
-            <svg className="caso-seta" viewBox="0 0 64 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-              <path d="M0 12h61M51 2l10 10-10 10" />
-            </svg>
-            <p className="caso-lado">
-              <span className="caso-numero">{prova.para}</span>{" "}
-              <span className="caso-rotulo">{prova.paraRotulo}</span>
-            </p>
-          </div>
+          <Prova prova={prova} />
           <div className="caso-texto">
             <h3 className="caso-nome">{titulo}</h3>
             <p className="caso-explicacao">{prova.texto}</p>

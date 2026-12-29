@@ -71,11 +71,11 @@ describe.each(locales)("conteúdo em %s", (lang) => {
         if (["ilustracao", "captura", "gif"].includes(evidencia.tipo)) expect(evidencia.legenda).toBeUndefined();
         else naoVazio(evidencia.legenda ?? "");
         // Evidências visuais podem ser arquivos públicos locais.
-        if (evidencia.url.startsWith("/")) {
-          naoVazio(evidencia.url);
+        if (evidencia.tipo === "ilustracao") expect(evidencia.desenho).toBeDefined();
+        else if (evidencia.url?.startsWith("/")) {
           expect(existsSync(path.join(process.cwd(), "public", evidencia.url))).toBe(true);
         }
-        else linkValido(evidencia.url);
+        else linkValido(evidencia.url ?? "");
       }
     }
   });
@@ -254,23 +254,16 @@ describe.each(locales)("grimoire em %s", (lang) => {
     naoVazio(projeto.estudoDeCaso.aprendizado);
   });
 
-  it("tem duas Ilustrações com texto alternativo e imagem existente", () => {
+  it("tem duas Ilustrações com texto alternativo", () => {
     const ilustracoes = grimoire().evidencias.filter((e) => e.tipo === "ilustracao");
-    expect(ilustracoes.map((e) => e.url)).toEqual([
-      "/ilustracoes/grimoire-catalogo.svg",
-      "/ilustracoes/grimoire-empacotamento.svg",
+    expect(ilustracoes.map((e) => e.desenho)).toEqual([
+      "grimoire-catalogo",
+      "grimoire-empacotamento",
     ]);
     for (const ilustracao of ilustracoes) {
       expect(ilustracao.legenda).toBeUndefined();
       naoVazio(ilustracao.alt ?? "");
-      expect(existsSync(path.join(process.cwd(), "public", ilustracao.url))).toBe(true);
     }
-  });
-
-  it("descreve o diagrama compacto do catálogo com texto alternativo próprio", () => {
-    const catalogo = grimoire().evidencias.find((e) => e.url === "/ilustracoes/grimoire-catalogo.svg")!;
-    naoVazio(catalogo.altCompacto ?? "");
-    expect(catalogo.altCompacto).not.toBe(catalogo.alt);
   });
 
   it("tem o resultado real dos testes e trechos de código do repositório", () => {
@@ -278,7 +271,7 @@ describe.each(locales)("grimoire em %s", (lang) => {
     const testes = evidencias.find((e) => e.tipo === "testes");
     expect(testes?.saida).toContain("Ran 41 tests");
     expect(testes?.saida).toContain("OK");
-    linkValido(testes!.url);
+    linkValido(testes!.url ?? "");
     const codigos = evidencias.filter((e) => e.tipo === "codigo");
     expect(codigos.length).toBeGreaterThan(0);
     for (const codigo of codigos) {
@@ -310,23 +303,16 @@ describe.each(locales)("labreserve em %s", (lang) => {
     naoVazio(projeto.estudoDeCaso.aprendizado);
   });
 
-  it("tem duas Ilustrações com texto alternativo e imagem existente", () => {
+  it("tem duas Ilustrações com texto alternativo", () => {
     const ilustracoes = labreserve().evidencias.filter((e) => e.tipo === "ilustracao");
-    expect(ilustracoes.map((e) => e.url)).toEqual([
-      "/ilustracoes/labreserve-arquitetura.svg",
-      "/ilustracoes/labreserve-fluxo-de-reserva.svg",
+    expect(ilustracoes.map((e) => e.desenho)).toEqual([
+      "labreserve-arquitetura",
+      "labreserve-fluxo-de-reserva",
     ]);
     for (const ilustracao of ilustracoes) {
       expect(ilustracao.legenda).toBeUndefined();
       naoVazio(ilustracao.alt ?? "");
-      expect(existsSync(path.join(process.cwd(), "public", ilustracao.url))).toBe(true);
     }
-  });
-
-  it("descreve o diagrama compacto da arquitetura com texto alternativo próprio", () => {
-    const arquitetura = labreserve().evidencias.find((e) => e.url === "/ilustracoes/labreserve-arquitetura.svg")!;
-    naoVazio(arquitetura.altCompacto ?? "");
-    expect(arquitetura.altCompacto).not.toBe(arquitetura.alt);
   });
 
   it("não apresenta nada gerado como captura ou GIF do projeto rodando", () => {
@@ -341,7 +327,7 @@ describe.each(locales)("labreserve em %s", (lang) => {
     expect(codigos.length).toBeGreaterThan(0);
     for (const codigo of codigos) {
       naoVazio(codigo.trecho ?? "");
-      expect(codigo.url.startsWith(`${REPOSITORIO}/blob/`)).toBe(true);
+      expect(codigo.url).toContain(`${REPOSITORIO}/blob/`);
     }
     const testes = evidencias.filter((e) => e.tipo === "testes");
     expect(testes.map((t) => t.saida?.split("\n")[0])).toEqual(["$ npm test", "$ npm run test:e2e"]);
@@ -380,7 +366,7 @@ describe.each(locales)("backend-challenge em %s", (lang) => {
 
   it("aponta só para o repositório do desafio, sem citar outra origem", () => {
     const { evidencias, estudoDeCaso } = backend();
-    for (const { url } of evidencias) expect(url.startsWith(REPOSITORIO), url).toBe(true);
+    for (const { url } of evidencias) expect(url?.startsWith(REPOSITORIO), url).toBe(true);
     for (const { url } of estudoDeCaso.usoDeIA.links) expect(url.startsWith(`${REPOSITORIO}/blob/`), url).toBe(true);
   });
 
@@ -397,11 +383,11 @@ describe.each(locales)("backend-challenge em %s", (lang) => {
     expect(codigos.length).toBeGreaterThan(0);
     for (const codigo of codigos) {
       naoVazio(codigo.trecho ?? "");
-      expect(codigo.url.startsWith(`${REPOSITORIO}/blob/`)).toBe(true);
+      expect(codigo.url).toContain(`${REPOSITORIO}/blob/`);
     }
     const testes = evidencias.filter((e) => e.tipo === "testes");
     expect(testes.length).toBeGreaterThan(0);
-    for (const teste of testes) linkValido(teste.url);
+    for (const teste of testes) linkValido(teste.url ?? "");
     expect(evidencias.find((e) => e.tipo === "repositorio")?.url).toBe(REPOSITORIO);
   });
 });
