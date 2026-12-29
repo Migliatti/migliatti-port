@@ -21,7 +21,7 @@ for (const path of paths) {
       expect(corpo).toContain("system-ui");
     });
 
-    test("tema único escuro grafite, igual com preferência clara ou escura", async ({
+    test("tema único escuro, igual com preferência clara ou escura", async ({
       page,
     }) => {
       for (const tema of ["dark", "light"] as const) {
@@ -34,9 +34,9 @@ for (const path of paths) {
             .backgroundColor,
         }));
         expect(cores, tema).toEqual({
-          fundo: "rgb(23, 23, 23)",
+          fundo: "rgb(6, 8, 12)",
           esquema: "dark",
-          primario: "rgb(102, 164, 245)", // --azul (ADR 0008)
+          primario: "rgb(255, 176, 46)", // --ambar (ADR 0012)
         });
       }
     });
@@ -52,7 +52,7 @@ test.describe("controles e movimento", () => {
     await expect(botao).toBeVisible();
     expect(
       await botao.evaluate((n) => getComputedStyle(n).transitionDuration),
-    ).toBe("0.2s");
+    ).toBe("0.14s, 0.2s, 0.2s"); // clique, cor e fundo
   });
 });
 
@@ -90,7 +90,7 @@ for (const path of paths) {
       await page.goto(path);
       const primario = page.locator("a.botao-primario").first();
       const secundario = page.locator("a.botao-secundario").first();
-      // ADR 0008: "Ver projetos" é a ação primária azul; "Falar comigo", a secundária.
+      // ADR 0008: "Ver projetos" é a ação primária âmbar; "Falar comigo", a secundária.
       await expect(primario).toHaveAttribute("href", "#destaques");
       await expect(secundario).toHaveAttribute("href", "#contato");
       await expect(primario).not.toBeEmpty();
@@ -132,7 +132,7 @@ for (const path of paths) {
           });
           expect(foco.estilo).not.toBe("none");
           expect(foco.largura).toBeGreaterThanOrEqual(2);
-          expect(foco.cor).toBe("rgb(102, 164, 245)"); // --azul
+          expect(foco.cor).toBe("rgb(255, 176, 46)"); // --ambar
         });
       }
     }
@@ -164,36 +164,32 @@ for (const path of paths) {
       ).toBeVisible();
     });
 
-    test("seletor de idioma marca o idioma atual com o acento", async ({
+    test("seletor de idioma marca o idioma atual em âmbar", async ({
       page,
     }) => {
       await page.goto(path);
       const atual = page.locator('nav a[aria-current="page"]').first();
       expect(
-        await atual.evaluate((n) => getComputedStyle(n).backgroundColor),
-      ).toBe("rgb(230, 230, 230)");
+        await atual.evaluate((n) => getComputedStyle(n).color),
+      ).toBe("rgb(255, 176, 46)");
     });
   });
 }
 
 for (const path of ["/pt/projetos/labreserve", "/en/projetos/labreserve"]) {
-  test(`estudo de caso usa o tema escuro grafite ${path}`, async ({ page }) => {
+  test(`estudo de caso usa o tema único escuro ${path}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(path);
     const cores = await page.evaluate(() => ({
       fundo: getComputedStyle(document.body).backgroundColor,
-      chip: getComputedStyle(document.querySelector("main .chip:not(.chip-aviso)")!).backgroundColor,
-      numero: getComputedStyle(document.querySelector(".secao-numero")!).color,
     }));
     expect(cores).toEqual({
-      fundo: "rgb(23, 23, 23)",
-      chip: "rgb(36, 36, 36)",
-      numero: "rgb(240, 240, 240)",
+      fundo: "rgb(6, 8, 12)",
     });
   });
 }
 
-test("estudo de caso usa a fonte de títulos e chips na stack", async ({
+test("estudo de caso usa a fonte de títulos", async ({
   page,
 }) => {
   await page.goto("/pt/projetos/labreserve");
@@ -202,7 +198,6 @@ test("estudo de caso usa a fonte de títulos e chips na stack", async ({
     .first()
     .evaluate((n) => getComputedStyle(n).fontFamily);
   expect(h1).toContain("Chivo");
-  await expect(page.locator("main .chip").first()).toBeVisible();
 });
 
 test.describe("auditoria de design", () => {
@@ -235,28 +230,25 @@ test.describe("correções da revisão final", () => {
     for (const d of duracoes) expect(d).toBeLessThanOrEqual(0.8);
   });
 
-  test("o botão primário é a pílula azul com texto escuro (ADR 0008)", async ({
+  test("o botão primário é âmbar com texto escuro (ADR 0012)", async ({
     page,
   }) => {
     await page.goto("/pt");
     const r = await page.evaluate(() => {
       const botao = getComputedStyle(document.querySelector("a.botao-primario")!);
       return {
-        borda: botao.borderTopColor,
-        larguraBorda: botao.borderTopWidth,
+        fundo: botao.backgroundColor,
         texto: botao.color,
       };
     });
-    expect(r.larguraBorda).toBe("1px");
-    expect(r.borda).toBe("rgb(102, 164, 245)");
-    expect(r.texto).toBe("rgb(23, 23, 23)");
+    expect(r).toEqual({ fundo: "rgb(255, 176, 46)", texto: "rgb(13, 16, 22)" });
   });
 });
 
 test.describe("movimento dos botões", () => {
   const transformar = (n: Element) => getComputedStyle(n).transform;
 
-  test("hover sobe um degrau de 2px, o clique desce e afunda (0.97)", async ({
+  test("no hover os colchetes se afastam 3px, o clique afunda (0.97)", async ({
     page,
   }) => {
     await page.goto("/pt");
@@ -264,8 +256,8 @@ test.describe("movimento dos botões", () => {
     const botao = page.locator("a.botao-secundario").first();
     await botao.hover();
     await expect
-      .poll(() => botao.evaluate(transformar))
-      .toBe("matrix(1, 0, 0, 1, 0, -2)");
+      .poll(() => botao.evaluate((n) => getComputedStyle(n, "::after").transform))
+      .toBe("matrix(1, 0, 0, 1, 3, 0)");
     await page.mouse.down();
     await expect
       .poll(() => botao.evaluate(transformar))
@@ -277,7 +269,7 @@ test.describe("movimento dos botões", () => {
     await page.mouse.up();
   });
 
-  test("o link de ação desenha o sublinhado azul no hover", async ({ page }) => {
+  test("o link de ação desenha o sublinhado âmbar no hover", async ({ page }) => {
     await page.goto("/pt");
     const link = page.locator("#contato a.link-alvo").first();
     await link.scrollIntoViewIfNeeded();
@@ -287,20 +279,11 @@ test.describe("movimento dos botões", () => {
     await link.hover();
     await expect.poll(traco).toBe(1);
     expect(await link.evaluate((n) => getComputedStyle(n, "::after").backgroundColor)).toBe(
-      "rgb(102, 164, 245)",
+      "rgb(255, 176, 46)",
     );
   });
 
-  test("o cartão linkado do estudo de caso sobe 2px no hover", async ({ page }) => {
-    await page.goto("/pt/projetos/labreserve");
-    const cartao = page.locator(".estudo-proximo").first();
-    await cartao.scrollIntoViewIfNeeded();
-    await esperarAnimacoesFinitas(page);
-    await cartao.hover();
-    await expect.poll(() => cartao.evaluate(transformar)).toBe("matrix(1, 0, 0, 1, 0, -2)");
-  });
-
-  test("a elevação por hover só vale para ponteiro com hover", async ({
+  test("o hover do botão só vale para ponteiro com hover", async ({
     page,
   }) => {
     await page.goto("/pt");
@@ -314,7 +297,7 @@ test.describe("movimento dos botões", () => {
               : pais;
           if (
             regra instanceof CSSStyleRule &&
-            regra.selectorText.includes(".botao:hover")
+            regra.selectorText.includes(".botao-secundario:hover")
           ) {
             achadas.push(pais.join(" | "));
           }
@@ -349,35 +332,20 @@ for (const path of paths) {
   });
 }
 
-test.describe("taste-skill (ADR 0008)", () => {
-  for (const path of ["/pt", "/en/projetos/labreserve"]) {
-    test(`declara tipo de página, raio e botões ${path}`, async ({ page }) => {
-      await page.goto(path);
-      const html = page.locator("html");
-      await expect(html).toHaveAttribute("data-type", "software");
-      await expect(html).toHaveAttribute("data-radius", "soft");
-      await expect(html).toHaveAttribute("data-buttons", "pill");
-      await expect(page.locator('meta[name="page-type"]')).toHaveAttribute("content", "software");
-      await expect(page.locator('meta[name="site-kind"]')).toHaveAttribute("content", "software");
+test("títulos em peso 700 e dados em Chivo Mono (ADR 0012)", async ({ page }) => {
+  await page.goto("/pt");
+  for (const seletor of [".secao-titulo", '[data-testid="projeto-card-labreserve"] h3']) {
+    const r = await page.locator(seletor).first().evaluate((n) => {
+      const css = getComputedStyle(n);
+      return { peso: css.fontWeight, espaco: parseFloat(css.letterSpacing) / parseFloat(css.fontSize) };
     });
+    expect(r.peso, seletor).toBe("700");
+    expect(r.espaco, seletor).toBeCloseTo(-0.035, 3);
   }
-
-  test("títulos em peso 400 com espaçamento -0.03em", async ({ page }) => {
-    await page.goto("/pt");
-    for (const seletor of ["h1", ".secao-titulo", '[data-testid="projeto-card-labreserve"] h3']) {
-      const r = await page.locator(seletor).first().evaluate((n) => {
-        const css = getComputedStyle(n);
-        return { peso: css.fontWeight, espaco: parseFloat(css.letterSpacing) / parseFloat(css.fontSize) };
-      });
-      expect(r.peso, seletor).toBe("400");
-      expect(r.espaco, seletor).toBeCloseTo(-0.03, 3);
-    }
-  });
-
-  test("números e rótulos em Chivo Mono", async ({ page }) => {
-    await page.goto("/pt");
+  for (const seletor of [".chip", ".botao", ".barra-ancora", ".registro-dado"]) {
     expect(
-      await page.locator(".secao-numero").first().evaluate((n) => getComputedStyle(n).fontFamily),
+      await page.locator(seletor).first().evaluate((n) => getComputedStyle(n).fontFamily),
+      seletor,
     ).toContain("Chivo Mono");
-  });
+  }
 });

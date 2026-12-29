@@ -73,7 +73,7 @@ export async function expectBarraSemTransbordo(page: Page, ancoras: number) {
   };
 
   if (ehCelular(page)) {
-    // Fechada: só o botão (e o link de volta, se houver) aparece; a ilha cabe
+    // Fechada: só o botão (e o link de volta, se houver) aparece; a faixa cabe
     // na altura reservada pelo conteúdo.
     await expect(page.getByTestId("barra-hamburguer")).toBeVisible();
     await expect(barra.locator("nav").last().getByRole("link")).toHaveCount(0);
@@ -99,18 +99,17 @@ export async function expectBarraSemTransbordo(page: Page, ancoras: number) {
   await expect(links).toHaveCount(ancoras);
   const m = await medir();
   conferir(m);
-  // O conteúdo reserva a altura da barra (ilha mais a folga do topo): o fundo da
-  // ilha nunca passa disso.
+  // O conteúdo reserva a altura da barra inteira: o fundo
+  // dela nunca passa disso.
   expect(m.fundoDaBarra).toBeLessThanOrEqual(m.altura + 1);
 }
 
 /**
- * A barra é uma ilha flutuante e centralizada: solta do topo e das bordas,
- * centrada na janela, com cantos arredondados, superfície elevada, borda de luz
- * e sombra (estilo computado, não classes).
+ * A barra é uma faixa reta: colada no topo, de ponta a ponta, fundo sólido e
+ * só a linha de baixo (estilo computado, não classes).
  */
-export async function expectBarraIlha(page: Page) {
-  const ilha = await page.locator("header.barra-fixa").evaluate((n) => {
+export async function expectBarraFaixa(page: Page) {
+  const faixa = await page.locator("header.barra-fixa").evaluate((n) => {
     const css = getComputedStyle(n);
     const r = n.getBoundingClientRect();
     return {
@@ -118,37 +117,20 @@ export async function expectBarraIlha(page: Page) {
       topo: r.top,
       esquerda: r.left,
       direita: document.documentElement.clientWidth - r.right,
-      raio: parseFloat(css.borderTopLeftRadius),
+      raio: css.borderTopLeftRadius,
       fundo: css.backgroundColor,
-      borda: css.borderTopWidth,
+      bordas: [css.borderTopWidth, css.borderBottomWidth],
       sombra: css.boxShadow,
     };
   });
-  expect(ilha.posicao).toBe("fixed");
-  expect(ilha.topo).toBeGreaterThan(0);
-  expect(ilha.esquerda).toBeGreaterThan(0);
-  expect(Math.abs(ilha.esquerda - ilha.direita)).toBeLessThanOrEqual(1);
-  expect(ilha.raio).toBeGreaterThanOrEqual(12);
-  expect(ilha.fundo).toBe("rgb(36, 36, 36)");
-  expect(ilha.borda).toBe("1px");
-  expect(ilha.sombra).not.toBe("none");
-}
-
-/** A âncora da seção atual é a pílula azul (azul / on-azul, ADR 0005). */
-export async function expectPilulaAtiva(page: Page, nome: string | RegExp) {
-  const atual = page
-    .locator("header.barra-fixa")
-    .locator('a[aria-current="location"]');
-  await expect(atual).toHaveText(nome);
-  const css = await atual.evaluate((n) => {
-    const c = getComputedStyle(n);
-    return {
-      fundo: c.backgroundColor,
-      texto: c.color,
-      raio: parseFloat(c.borderTopLeftRadius),
-    };
+  expect(faixa).toEqual({
+    posicao: "fixed",
+    topo: 0,
+    esquerda: 0,
+    direita: 0,
+    raio: "0px",
+    fundo: "rgb(6, 8, 12)",
+    bordas: ["0px", "1px"],
+    sombra: "none",
   });
-  expect(css.fundo).toBe("rgb(102, 164, 245)");
-  expect(css.texto).toBe("rgb(23, 23, 23)");
-  expect(css.raio).toBeGreaterThanOrEqual(12);
 }

@@ -4,13 +4,6 @@ import { expect, test, type Page } from "@playwright/test";
 // app/estudo.css): a página entra uma vez, numa onda com intervalos que
 // encolhem, e o texto já está legível no primeiro quadro.
 
-async function aparelhoForte(page: Page) {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 16 });
-    Object.defineProperty(navigator, "deviceMemory", { get: () => 16 });
-  });
-}
-
 /** Atraso (s), nome da animação e o primeiro quadro (opacidade, visibilidade). */
 async function partes(page: Page, seletores: string[]) {
   return page.evaluate((sels) => {
@@ -68,31 +61,6 @@ test.describe("entrada única da Hero", () => {
       expect(p.opacidade).toBeGreaterThanOrEqual(0.7);
       expect(p.visibilidade).toBe("visible");
     }
-  });
-
-  test("o buraco negro entra no passo do Posicionamento, nunca antes", async ({ page }) => {
-    await aparelhoForte(page);
-    await page.goto("/pt");
-    const cena = page.locator(".hero-buraco-negro-cena");
-    await expect(cena).toBeAttached();
-    const r = await page.evaluate(() => {
-      const nome = document
-        .querySelector(".hero-nome")!
-        .getAnimations()
-        .find((a) => (a as CSSAnimation).animationName === "animacao-titulo");
-      const el = document.querySelector(".hero-buraco-negro-cena") as HTMLElement;
-      const crescer = el
-        .getAnimations()
-        .find((a) => (a as CSSAnimation).animationName === "hero-cena-entrada");
-      if (!nome || !crescer) return null;
-      const atraso = Number(crescer.effect!.getTiming().delay ?? 0);
-      return {
-        inicioDoNome: Number(nome.startTime),
-        inicioDaCena: Number(crescer.startTime) + atraso,
-      };
-    });
-    // Se a entrada já acabou quando o módulo chegou, não há o que alinhar.
-    if (r) expect(r.inicioDaCena - r.inicioDoNome).toBeGreaterThanOrEqual(95);
   });
 });
 

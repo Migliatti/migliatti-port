@@ -94,7 +94,7 @@ describe("prepararIlustracao", () => {
     });
     expect(contar(empacotamento, 'data-conector="solido"')).toBe(4);
     // A ponta da seta (dentro do <marker>) não é conector.
-    expect(empacotamento).toMatch(/<path d="M0,0 L10,5 L0,10 z" fill="#66a4f5"\/>/);
+    expect(empacotamento).toMatch(/<path d="M0,0 L10,5 L0,10 z" fill="#ffb02e"\/>/);
 
     const catalogo = prepararIlustracao(ler("grimoire-catalogo.svg"), { prefixo: "c", alt: "x" });
     expect(contar(catalogo, "data-conector")).toBe(0);
@@ -102,15 +102,14 @@ describe("prepararIlustracao", () => {
     expect(contar(catalogo, 'data-no=""')).toBe(17);
   });
 
-  it("as ilustrações do labreserve seguem a linguagem visual azul sobre grafite (#62, #63)", () => {
+  it("as ilustrações do labreserve seguem a linguagem do painel de bordo (ADR 0012)", () => {
     for (const arquivo of ["labreserve-arquitetura.svg", "labreserve-fluxo-de-reserva.svg"]) {
       const bruto = ler(arquivo);
-      expect(bruto).toContain('data-cor-do-pulso="#66a4f5"');
-      expect(bruto).toContain("#171717");
-      expect(bruto).toContain("#242424");
-      expect(bruto).toContain("ILUSTRAÇÃO · ILLUSTRATION");
-      expect(bruto).toContain('fill="url(#grade)"');
-      expect(bruto).toContain("feGaussianBlur");
+      expect(bruto).toContain('data-cor-do-pulso="#ffb02e"');
+      expect(bruto).toContain("#0d1016");
+      expect(bruto).toContain("#141923");
+      expect(bruto).toContain("Ilustração / Illustration");
+      expect(bruto).not.toMatch(/Gradient|<pattern|<filter|\srx=/);
     }
   });
 
@@ -148,10 +147,10 @@ describe("prepararIlustracao", () => {
     for (const arquivo of compactas) {
       it(`${arquivo}: mesma linguagem visual e texto legível no tamanho do cartão`, () => {
         const bruto = readFileSync(path.join(PASTA_CARD, arquivo), "utf8");
-        expect(bruto).toContain('data-cor-do-pulso="#66a4f5"');
-        expect(bruto).toContain("#171717");
-        expect(bruto).toContain("#242424");
-        expect(bruto).toContain("ILUSTRAÇÃO · ILLUSTRATION");
+        expect(bruto).toContain('data-cor-do-pulso="#ffb02e"');
+        expect(bruto).toContain("#0d1016");
+        expect(bruto).toContain("#141923");
+        expect(bruto).toContain("Ilustração / Illustration");
         expect(bruto).toContain("<title");
         expect(bruto).toContain("<desc");
         const largura = Number(/viewBox="0 0 (\d+) /.exec(bruto)?.[1]);

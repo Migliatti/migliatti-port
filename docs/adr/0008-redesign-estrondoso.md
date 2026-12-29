@@ -1,6 +1,6 @@
 # Redesign "estrondoso"
 
-Status: proposto (aguardando aprovação do dono na branch `redesign/estrondoso`)
+Status: proposto (aguardando aprovação do dono na branch `redesign/estrondoso`); a restrição de movimento ao rolar do item 4 foi revogada pelo ADR 0010 e o item 3 (buraco negro na Hero) foi substituído pelo ADR 0011; tema, capítulos fixados e fundo de pontos foram substituídos pelo ADR 0012
 
 ## Contexto
 

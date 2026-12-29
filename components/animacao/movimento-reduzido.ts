@@ -1,5 +1,5 @@
 // Preferência de movimento reduzido (ADR 0007). Módulo pequeno e sem
-// dependências, como aparelho.ts, para caber até no chunk do céu da Hero.
+// dependências, como aparelho.ts, para caber até no chunk da sonda da Hero.
 //
 // Com `prefers-reduced-motion: reduce`, as peças animadas desenham só o
 // quadro parado de repouso: sem loops, sem rolagem e sem ponteiro. O feedback

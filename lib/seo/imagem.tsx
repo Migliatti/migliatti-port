@@ -15,22 +15,21 @@ export function imagemDeCompartilhamento(titulo: string, subtitulo: string) {
           justifyContent: "center",
           gap: 24,
           padding: 80,
-          background: "#171717",
-          color: "#f0f0f0",
+          background: "#06080c",
+          color: "#e2e7ea",
         }}
       >
         <div
           style={{
             width: 120,
             height: 10,
-            borderRadius: 9999,
-            background: "#e6e6e6",
+            background: "#ffb02e",
           }}
         />
         <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>
           {titulo}
         </div>
-        <div style={{ fontSize: 32, color: "#a6a6a6", lineHeight: 1.3 }}>
+        <div style={{ fontSize: 32, color: "#98a1ab", lineHeight: 1.3 }}>
           {subtitulo}
         </div>
       </div>

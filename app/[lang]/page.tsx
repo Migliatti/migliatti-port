@@ -1,10 +1,9 @@
 import { Rodape } from "@/components/Rodape";
 import { notFound } from "next/navigation";
 import { BarraFixa } from "@/components/BarraFixa";
-import { FundoDasSecoes } from "@/components/fundo/FundoDasSecoes";
 import { Contato } from "@/components/Contato";
 import { Competencias, ExperienciaProfissional } from "@/components/Curriculo";
-import { CapitulosDosDestaques } from "@/components/destaques/CapitulosDosDestaques";
+import { ProjetosEmDestaque } from "@/components/ProjetosEmDestaque";
 import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Hero } from "@/components/Hero";
 import { Numeros } from "@/components/Numeros";
@@ -26,7 +25,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const dict = getDictionary(lang);
   const destaques = listarDestaques(lang);
 
-  // Ordem das seções numeradas (página inteira). As com `rotuloDaBarra` viram
+  // Ordem das seções da página. As com `rotuloDaBarra` viram
   // as 5 âncoras da barra fixa; as outras ficam só na página e marcam a âncora
   // vizinha. Os ids são os dos títulos de cada seção. A Formação mora no
   // fechamento, dentro da seção de Contato (docs/redesign/PLANO.md).
@@ -38,14 +37,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     { id: "competencias", rotulo: dict.secoes.competencias, rotuloDaBarra: dict.barra.competencias },
     { id: "contato", rotulo: obterContato(lang).titulo, rotuloDaBarra: obterContato(lang).titulo },
   ];
-  const numero = (id: string) =>
-    String(secoes.findIndex((s) => s.id === id) + 1).padStart(2, "0");
 
   return (
-    <div id="topo" className="home mx-auto min-h-screen max-w-[75rem] px-4 sm:px-6 md:px-10">
+    <div id="topo" className="home pagina">
       <BarraFixa lang={lang} secoes={secoes} />
-      <main id="conteudo" tabIndex={-1} className="relative flex flex-col pb-24">
-        <FundoDasSecoes />
+      <main id="conteudo" tabIndex={-1} className="relative">
         <Hero
           lang={lang}
           nome={textos.nome}
@@ -53,20 +49,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           repositoriosPublicos={estatisticasDoConteudo(lang).comRepositorio}
         />
         <Secao
-          numero={numero("destaques")}
+         
           idDoTitulo="destaques"
           titulo={dict.projetosEmDestaque}
           testId="projetos-em-destaque"
-          classe="secao-destaques"
-          momento="pinned-chapters"
         >
-          <CapitulosDosDestaques projetos={destaques} lang={lang} />
+          <ProjetosEmDestaque projetos={destaques} lang={lang} />
         </Secao>
-        <Numeros lang={lang} numero={numero("numeros")} />
-        <OutrosProjetos lang={lang} numero={numero("outros-projetos")} />
-        <ExperienciaProfissional lang={lang} numero={numero("experiencia")} />
-        <Competencias lang={lang} numero={numero("competencias")} />
-        <Contato lang={lang} numero={numero("contato")} />
+        <Numeros lang={lang} />
+        <OutrosProjetos lang={lang} />
+        <ExperienciaProfissional lang={lang} />
+        <Competencias lang={lang} />
+        <Contato lang={lang} />
       </main>
       <Rodape lang={lang} />
     </div>

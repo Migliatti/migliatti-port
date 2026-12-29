@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { abrirMenu, expectBarraIlha, expectBarraSemTransbordo, LARGURAS } from "./barra-util";
+import { abrirMenu, expectBarraFaixa, expectBarraSemTransbordo, LARGURAS } from "./barra-util";
 
 // Estudo de caso no layout editorial (issue #37): mesma barra fixa da home,
-// seções numeradas em duas colunas, sem rolagem horizontal em 320px e 390px.
+// seções em duas colunas, sem rolagem horizontal em 320px e 390px.
 
 const projetos = ["labreserve", "grimoire"] as const;
 
@@ -33,7 +33,7 @@ for (const idioma of idiomas) {
 
     test.describe(`Estudo de caso editorial ${caminho}`, () => {
       for (const tema of ["light", "dark"] as const) {
-        test(`barra fixa e seções numeradas no tema ${tema}`, async ({ page }) => {
+        test(`barra fixa e seções em duas colunas no tema ${tema}`, async ({ page }) => {
           await page.emulateMedia({ colorScheme: tema });
           await page.setViewportSize({ width: 1280, height: 800 });
           await page.goto(caminho);
@@ -53,17 +53,9 @@ for (const idioma of idiomas) {
             barra.getByRole("link", { name: idioma.outro, exact: true }),
           ).toHaveAttribute("href", `/${idioma.outraLang}/projetos/${id}`);
 
-          const numeros = await page
-            .locator("main .secao > .secao-numero")
-            .allTextContents();
-          expect(numeros.length).toBeGreaterThanOrEqual(6);
-          expect(numeros).toEqual(
-            numeros.map((_, i) => String(i + 1).padStart(2, "0")),
-          );
-
           // Redesign (fase 4): uma ideia por bloco. Cada seção ocupa a
-          // largura toda, uma abaixo da outra, com número e título numa
-          // coluna à esquerda e o conteúdo à direita.
+          // largura toda, uma abaixo da outra, com o título numa coluna à
+          // esquerda e o conteúdo à direita.
           const [problema, decisoes] = await page.locator("main section.secao")
             .evaluateAll((els) => els.slice(0, 2).map((el) => {
               const caixa = (s: string) => el.querySelector(s)!.getBoundingClientRect();
@@ -71,7 +63,7 @@ for (const idioma of idiomas) {
               return {
                 top, bottom, left, right,
                 titulo: caixa(":scope > .secao-titulo"),
-                conteudo: caixa(":scope > :not(.secao-numero):not(.secao-titulo)"),
+                conteudo: caixa(":scope > :not(.secao-titulo)"),
               };
             }));
           expect(decisoes.top).toBeGreaterThan(problema.bottom);
@@ -90,13 +82,18 @@ for (const idioma of idiomas) {
             (n) => n.getBoundingClientRect().bottom,
           );
           expect(topoDoTitulo).toBeGreaterThanOrEqual(alturaDaBarra);
-          await expectBarraIlha(page);
+          await expectBarraFaixa(page);
 
-          // A barra continua flutuando no topo depois de rolar até o fim.
+          // A barra continua no topo depois de rolar até o fim.
           await page.evaluate(() =>
             window.scrollTo(0, document.documentElement.scrollHeight),
           );
-          await expectBarraIlha(page);
+          await expectBarraFaixa(page);
+
+          // De volta ao topo, nenhuma seção fica marcada.
+          await expect(nav.locator('[aria-current="location"]')).toHaveCount(1);
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await expect(nav.locator('[aria-current="location"]')).toHaveCount(0);
         });
       }
 
@@ -108,7 +105,7 @@ for (const idioma of idiomas) {
           await page.goto(caminho);
           await page.evaluate(() => document.fonts.ready);
           await expectBarraSemTransbordo(page, 5);
-          await expectBarraIlha(page);
+          await expectBarraFaixa(page);
           const voltar = page.getByTestId("link-voltar");
           await expect(voltar).toBeVisible();
         });

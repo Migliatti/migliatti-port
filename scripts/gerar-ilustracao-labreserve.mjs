@@ -3,7 +3,7 @@
 //
 // O layout (posição das caixas e o caminho das setas) vem do Graphviz, via
 // @viz-js/viz (WASM, roda em Node, sem binário externo); o desenho é montado
-// aqui, no tema azul sobre grafite (docs/adr/0003, emenda #62). O resultado
+// aqui, nas cores do painel de bordo (docs/adr/0012). O resultado
 // é um SVG estático: funciona sem JavaScript e com movimento reduzido, e
 // carrega as classes (`caixa`, `centro`, `linha`, `tracejada`) que
 // lib/ilustracoes.ts transforma nas marcas do pulso. O fluxo de reserva (#63)
@@ -79,31 +79,20 @@ const dot = `digraph {
   ${ARESTAS.map((a) => `${a.de} -> ${a.para}${a.tracejada ? " [constraint=false]" : ""};`).join("\n  ")}
 }`;
 
-/** Estilo comum às ilustrações (#62): marcador, fundo, grade, brilho e CSS base. */
+/** Estilo comum às ilustrações (#62): marcador e CSS base. */
 function defs(cssExtra = "") {
   return `  <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#66a4f5"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffb02e"/>
     </marker>
-    <radialGradient id="fundo" cx="50%" cy="46%" r="75%">
-      <stop offset="0" stop-color="#242424"/>
-      <stop offset="1" stop-color="#171717"/>
-    </radialGradient>
-    <pattern id="grade" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28,0 L0,0 L0,28" fill="none" stroke="#66a4f5" stroke-opacity="0.13" stroke-width="1"/>
-    </pattern>
-    <filter id="brilho" x="-20%" y="-30%" width="140%" height="160%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <style>
-      .caixa { fill: #242424; stroke: #4a82d4; stroke-width: 1.5; }
-      .centro { fill: #242424; stroke: #a9cdfa; stroke-width: 2.5; }
-      .nome { font: 600 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0f0f0; }
-      .det { font: 14px ui-sans-serif, system-ui, sans-serif; fill: #a6a6a6; }
-      .rotulo { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #66a4f5; letter-spacing: 0.04em; }
-      .linha { stroke: #66a4f5; stroke-width: 1.75; fill: none; marker-end: url(#seta); }
-      .tracejada { stroke: #66a4f5; stroke-width: 1.75; fill: none; stroke-dasharray: 6 4; marker-end: url(#seta); }${cssExtra}
+      .caixa { fill: #141923; stroke: #5b6675; stroke-width: 1.5; }
+      .centro { fill: #141923; stroke: #ffb02e; stroke-width: 2.5; }
+      .nome { font: 600 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e2e7ea; }
+      .det { font: 14px ui-sans-serif, system-ui, sans-serif; fill: #98a1ab; }
+      .rotulo { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #98a1ab; }
+      .linha { stroke: #ffb02e; stroke-width: 1.75; fill: none; marker-end: url(#seta); }
+      .tracejada { stroke: #ffb02e; stroke-width: 1.75; fill: none; stroke-dasharray: 6 4; marker-end: url(#seta); }${cssExtra}
     </style>
   </defs>
 `;
@@ -137,7 +126,7 @@ const caixas = Object.entries(NOS)
       .map((t, i) => `  <text x="${px + 16}" y="${py + base + i * 20}" class="det">${t}</text>`)
       .join("\n");
     return `  <!-- ${id} -->
-  <rect x="${px}" y="${py}" width="${n.largura}" height="${n.altura}" rx="8" class="${n.centro ? "centro" : "caixa"}" filter="url(#brilho)"/>
+  <rect x="${px}" y="${py}" width="${n.largura}" height="${n.altura}" class="${n.centro ? "centro" : "caixa"}"/>
   <text x="${px + 16}" y="${py + 32}" class="nome">${n.nome}</text>
 ${linhas}`;
   })
@@ -167,36 +156,14 @@ const setas = ARESTAS.map(
   (a) => `  <path d="${caminho(a)}" class="${a.tracejada ? "tracejada" : "linha"}"/>`,
 ).join("\n");
 
-// Estrelas fixas (determinísticas), nas folgas do desenho.
-const estrelas = [
-  [0.05, 0.27, 1.2, 0.7],
-  [0.95, 0.3, 1.5, 0.8],
-  [0.12, 0.52, 1, 0.5],
-  [0.9, 0.5, 1.2, 0.6],
-  [0.05, 0.85, 1.5, 0.7],
-  [0.96, 0.89, 1, 0.5],
-  [0.37, 0.28, 1, 0.5],
-  [0.64, 0.57, 1.2, 0.6],
-  [0.45, 0.86, 1, 0.5],
-  [0.8, 0.07, 1.2, 0.6],
-  [0.54, 0.95, 1.2, 0.6],
-]
-  .map(([fx, fy, r, o]) => `    <circle cx="${Math.round(fx * largura)}" cy="${Math.round(fy * altura)}" r="${r}" opacity="${o}"/>`)
-  .join("\n");
-
 const meio = Math.round(largura / 2);
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}" width="${largura}" height="${altura}" role="img" aria-labelledby="t d" data-cor-do-pulso="#66a4f5" data-compacta="">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}" width="${largura}" height="${altura}" role="img" aria-labelledby="t d" data-cor-do-pulso="#ffb02e" data-compacta="">
   <title id="t">LabReserve: modular monolith (illustration)</title>
   <desc id="d">Modules web, server, application, domain and persistence. Dependencies point inward: web and server depend on application; application depends on domain and on repository contracts; persistence implements the contracts with SQLite. The domain imports nothing from HTTP, React or SQLite.</desc>
-${defs()}  <rect width="${largura}" height="${altura}" fill="url(#fundo)"/>
-  <rect width="${largura}" height="${altura}" fill="url(#grade)"/>
+${defs()}  <rect width="${largura}" height="${altura}" fill="#0d1016"/>
 
-  <!-- estrelas -->
-  <g fill="#f0f0f0" aria-hidden="true">
-${estrelas}
-  </g>
 
-  <text x="16" y="28" class="rotulo">ILUSTRAÇÃO · ILLUSTRATION</text>
+  <text x="16" y="28" class="rotulo">Ilustração / Illustration</text>
   <text x="${largura - 16}" y="28" class="rotulo" text-anchor="end">docs/ARCHITECTURE.md</text>
 
 ${caixas}
@@ -223,14 +190,14 @@ function passo({ y, h, classe = "caixa", linhas }) {
   const texto = linhas
     .map(([t, c, dy]) => `  <text x="${F.x + 16}" y="${y + dy}" class="${c}">${t}</text>`)
     .join("\n");
-  return `  <rect x="${F.x}" y="${y}" width="${F.w}" height="${h}" rx="8" class="${classe}" filter="url(#brilho)"/>
+  return `  <rect x="${F.x}" y="${y}" width="${F.w}" height="${h}" class="${classe}"/>
 ${texto}`;
 }
 
 /** Resposta de erro (coluna da direita), ligada ao passo por uma seta. */
 function erro({ y, texto, meio }) {
   return `  <path d="M${F.x + F.w},${meio} L${F.ex - 2},${meio}" class="linha"/>
-  <rect x="${F.ex}" y="${y}" width="${F.ew}" height="44" rx="8" class="erro" filter="url(#brilho)"/>
+  <rect x="${F.ex}" y="${y}" width="${F.ew}" height="44" class="erro"/>
   <text x="${F.ex + 12}" y="${y + 27}" class="erro-txt">${texto}</text>`;
 }
 
@@ -239,47 +206,21 @@ const descer = (de, ate) => `  <path d="M${F.x + F.w / 2},${de} L${F.x + F.w / 2
 
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const cssFluxo = `
-      .decisao { fill: #242424; stroke: #8dbbf8; stroke-width: 2; }
-      .ok { fill: #242424; stroke: #a9cdfa; stroke-width: 2.5; }
-      .erro { fill: #242424; stroke: #e08080; stroke-width: 1.5; }
+      .decisao { fill: #141923; stroke: #98a1ab; stroke-width: 2; }
+      .ok { fill: #141923; stroke: #ffb02e; stroke-width: 2.5; }
+      .erro { fill: #141923; stroke: #e08080; stroke-width: 1.5; }
       .erro-txt { font: 600 12px ${MONO}; fill: #f0b0b0; }
-      .nota { font: 13px ui-sans-serif, system-ui, sans-serif; fill: #a6a6a6; }
-      .txt { font: 600 14px ${MONO}; fill: #f0f0f0; }
-      .transacao { fill: none; stroke: #a6a6a6; stroke-width: 1.2; stroke-dasharray: 5 4; }`;
+      .nota { font: 13px ui-sans-serif, system-ui, sans-serif; fill: #98a1ab; }
+      .txt { font: 600 14px ${MONO}; fill: #e2e7ea; }
+      .transacao { fill: none; stroke: #98a1ab; stroke-width: 1.2; stroke-dasharray: 5 4; }`;
 
-const estrelasFluxo = [
-  [0.03, 0.1, 1.2, 0.6],
-  [0.62, 0.075, 1, 0.5],
-  [0.95, 0.07, 1.5, 0.7],
-  [0.96, 0.19, 1, 0.5],
-  [0.675, 0.215, 1.2, 0.6],
-  [0.94, 0.33, 1.2, 0.6],
-  [0.955, 0.66, 1.5, 0.7],
-  [0.75, 0.66, 1, 0.5],
-  [0.69, 0.78, 1.2, 0.6],
-  [0.9, 0.84, 1, 0.5],
-  [0.7, 0.9, 1.5, 0.7],
-  [0.05, 0.95, 1.2, 0.6],
-  [0.97, 0.97, 1, 0.5],
-]
-  .map(
-    ([fx, fy, r, o]) =>
-      `    <circle cx="${Math.round(fx * F.largura)}" cy="${Math.round(fy * F.altura)}" r="${r}" opacity="${o}"/>`,
-  )
-  .join("\n");
-
-const fluxo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${F.largura} ${F.altura}" width="${F.largura}" height="${F.altura}" role="img" aria-labelledby="t d" data-cor-do-pulso="#66a4f5" data-compacta="">
+const fluxo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${F.largura} ${F.altura}" width="${F.largura}" height="${F.altura}" role="img" aria-labelledby="t d" data-cor-do-pulso="#ffb02e" data-compacta="">
   <title id="t">LabReserve: booking creation flow (illustration)</title>
   <desc id="d">POST /api/reservations validates the interval with TimeInterval.create (invalid: 400 INVALID_TIME_RANGE). Inside one transaction the service checks the resource (missing: 404 RESOURCE_NOT_FOUND) and looks for a conflicting CONFIRMED reservation of the same resource using newStart &lt; existingEnd and newEnd &gt; existingStart (conflict: 409 RESERVATION_CONFLICT). Otherwise it inserts the reservation and the RESERVATION_CREATED event and commits, answering 201. Any failure rolls everything back. Cancelled reservations do not block and equal limits are allowed.</desc>
-${defs(cssFluxo)}  <rect width="${F.largura}" height="${F.altura}" fill="url(#fundo)"/>
-  <rect width="${F.largura}" height="${F.altura}" fill="url(#grade)"/>
+${defs(cssFluxo)}  <rect width="${F.largura}" height="${F.altura}" fill="#0d1016"/>
 
-  <!-- estrelas -->
-  <g fill="#f0f0f0" aria-hidden="true">
-${estrelasFluxo}
-  </g>
 
-  <text x="16" y="28" class="rotulo">ILUSTRAÇÃO · ILLUSTRATION</text>
+  <text x="16" y="28" class="rotulo">Ilustração / Illustration</text>
   <text x="${F.largura - 16}" y="28" class="rotulo" text-anchor="end">src/application/lab-reserve-service.ts</text>
 
   <!-- 1. requisição -->
@@ -300,7 +241,7 @@ ${erro({ y: 125, texto: "400 INVALID_TIME_RANGE", meio: 147 })}
 ${descer(176, 234)}
 
   <!-- transação -->
-  <rect x="8" y="204" width="${F.largura - 16}" height="384" rx="10" class="transacao"/>
+  <rect x="8" y="204" width="${F.largura - 16}" height="384" class="transacao"/>
   <text x="${F.largura - 20}" y="224" class="nota" text-anchor="end">BEGIN … COMMIT (ROLLBACK on any error)</text>
 
   <!-- 3. recurso -->
@@ -380,23 +321,10 @@ const caixasCard = CAIXAS_CARD.map((c) => {
     .map((t, i) => `  <text x="${c.x + 10}" y="${c.y + 47 + i * 18}" class="det">${t}</text>`)
     .join("\n");
   return `  <!-- ${c.id} -->
-  <rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="8" class="${c.centro ? "centro" : "caixa"}" filter="url(#brilho)"/>
+  <rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" class="${c.centro ? "centro" : "caixa"}"/>
   <text x="${c.x + 10}" y="${c.y + 26}" class="nome">${c.nome}</text>
 ${linhas}`;
 }).join("\n\n");
-
-const estrelasCard = [
-  [0.04, 0.2, 1.2, 0.7],
-  [0.96, 0.22, 1.5, 0.8],
-  [0.5, 0.17, 1, 0.5],
-  [0.05, 0.6, 1, 0.5],
-  [0.95, 0.56, 1.2, 0.6],
-  [0.52, 0.64, 1.2, 0.6],
-  [0.08, 0.97, 1.2, 0.6],
-  [0.93, 0.95, 1, 0.5],
-]
-  .map(([fx, fy, r, o]) => `    <circle cx="${Math.round(fx * C.largura)}" cy="${Math.round(fy * C.altura)}" r="${r}" opacity="${o}"/>`)
-  .join("\n");
 
 // Tamanhos de texto sobrescritos (a regra mais tarde vence): 16px nesta tela.
 const cssCard = `
@@ -404,18 +332,13 @@ const cssCard = `
       .det { font-size: 16px; }
       .rotulo { font-size: 16px; }`;
 
-const card = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${C.largura} ${C.altura}" width="${C.largura}" height="${C.altura}" role="img" aria-labelledby="t d" data-cor-do-pulso="#66a4f5">
+const card = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${C.largura} ${C.altura}" width="${C.largura}" height="${C.altura}" role="img" aria-labelledby="t d" data-cor-do-pulso="#ffb02e">
   <title id="t">LabReserve: modular monolith (illustration)</title>
   <desc id="d">Modules web, server, application, domain and persistence. Dependencies point inward: web and server depend on application; application depends on domain; persistence implements the contracts. The domain imports nothing from HTTP, React or SQLite.</desc>
-${defs(cssCard)}  <rect width="${C.largura}" height="${C.altura}" fill="url(#fundo)"/>
-  <rect width="${C.largura}" height="${C.altura}" fill="url(#grade)"/>
+${defs(cssCard)}  <rect width="${C.largura}" height="${C.altura}" fill="#0d1016"/>
 
-  <!-- estrelas -->
-  <g fill="#f0f0f0" aria-hidden="true">
-${estrelasCard}
-  </g>
 
-  <text x="10" y="24" class="rotulo">ILUSTRAÇÃO · ILLUSTRATION</text>
+  <text x="10" y="24" class="rotulo">Ilustração / Illustration</text>
 
 ${caixasCard}
 

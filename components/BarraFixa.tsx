@@ -20,8 +20,7 @@ type Props = {
 };
 
 /**
- * Barra fixa da home e do Estudo de caso, uma ilha flutuante e centralizada:
- * seletor de idioma e as âncoras (as seções com `rotuloDaBarra`), mais a seta
+ * Barra fixa da home e do Estudo de caso, uma faixa reta no topo: seletor de idioma e as âncoras (as seções com `rotuloDaBarra`), mais a seta
  * de volta no Estudo de caso. Em tela estreita o idioma e as âncoras ficam
  * num painel aberto pelo botão hambúrguer (BarraComMenu).
  */
@@ -37,7 +36,7 @@ export function BarraFixa({ lang, secoes, caminho = "", comVoltar = false }: Pro
             <Link
               href={`/${lang}`}
               data-testid="link-voltar"
-              className="barra-voltar text-sm text-muted hover:text-foreground"
+              className="barra-idioma barra-voltar"
             >
               <span aria-hidden="true">&larr;</span>
               <span className="barra-voltar-texto">{dict.voltar}</span>

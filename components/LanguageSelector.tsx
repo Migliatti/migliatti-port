@@ -12,28 +12,19 @@ export function LanguageSelector({ current, caminho = "" }: Props) {
 
   return (
     <nav aria-label={dict.languageSelectorLabel}>
-      <ul className="flex items-center gap-2 text-sm">
-        {locales.map((locale, index) => {
+      <ul className="flex items-center">
+        {locales.map((locale) => {
           const target = getDictionary(locale);
           const isCurrent = locale === current;
           return (
-            <li key={locale} className="flex items-center gap-2">
-              {index > 0 && (
-                <span aria-hidden="true" className="text-muted">
-                  |
-                </span>
-              )}
+            <li key={locale} >
               <Link
                 href={`/${locale}${caminho}`}
                 hrefLang={target.htmlLang}
                 lang={target.htmlLang}
                 title={target.languageName}
                 aria-current={isCurrent ? "page" : undefined}
-                className={
-                  isCurrent
-                    ? "rounded-full border border-accent-text bg-accent px-3 py-1 font-medium text-on-accent"
-                    : "px-3 py-1 text-muted hover:text-foreground"
-                }
+                className="barra-idioma"
               >
                 {target.label}
               </Link>

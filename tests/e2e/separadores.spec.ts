@@ -6,8 +6,8 @@ for (const path of ["/pt", "/en"]) {
       page,
     }) => {
       await page.goto(path);
-      const secoes = page.locator("main .secao");
-      expect(await secoes.count()).toBe(7);
+      const secoes = page.locator("main .secao-titulo");
+      expect(await secoes.count()).toBe(6);
 
       const info = await secoes.evaluateAll((nos) =>
         nos.map((n) => {
@@ -35,7 +35,7 @@ for (const path of ["/pt", "/en"]) {
     }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(path);
-      const secao = page.getByTestId("experiencia");
+      const secao = page.getByTestId("experiencia").locator(".secao-titulo");
 
       const escalaX = () =>
         secao.evaluate((n) => {
@@ -43,9 +43,9 @@ for (const path of ["/pt", "/en"]) {
           return m.a;
         });
 
-      // Alinha o topo da seção com a base da tela e depois sobe em passos.
+      // Alinha a linha do título com a base da tela e depois sobe em passos.
       const topo = await secao.evaluate(
-        (n) => n.getBoundingClientRect().top + window.scrollY,
+        (n) => n.getBoundingClientRect().bottom + window.scrollY,
       );
       const amostras: number[] = [];
       for (const faltam of [0, 120, 240, 400]) {
@@ -72,18 +72,16 @@ for (const path of ["/pt", "/en"]) {
       }) => {
         await page.setViewportSize({ width: largura, height: altura });
         await page.goto(path);
-        // Os capítulos fixados (ADR 0008) deixam a página mais alta depois da
-        // hidratação: rola até o fim de novo a cada tentativa.
         await expect
           .poll(async () => {
             await page.evaluate(() =>
               window.scrollTo(0, document.documentElement.scrollHeight),
             );
             await page.waitForTimeout(150);
-            const escalas = await page.locator("main .secao").evaluateAll((nos) =>
+            const escalas = await page.locator("main .secao-titulo").evaluateAll((nos) =>
               nos.map((n) => new DOMMatrix(getComputedStyle(n, "::after").transform).a),
             );
-            return escalas.length === 7 && escalas.every((e) => e > 0.99);
+            return escalas.length === 6 && escalas.every((e) => e > 0.99);
           })
           .toBe(true);
       });
@@ -93,7 +91,7 @@ for (const path of ["/pt", "/en"]) {
       const ctx = await browser.newContext({ javaScriptEnabled: false });
       const page = await ctx.newPage();
       await page.goto(path);
-      const secao = page.getByTestId("experiencia");
+      const secao = page.getByTestId("experiencia").locator(".secao-titulo");
       await secao.evaluate((n) => n.scrollIntoView({ block: "start" }));
       const traco = () =>
         secao.evaluate((n) => {

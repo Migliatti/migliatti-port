@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Rodape } from "@/components/Rodape";
 import { notFound } from "next/navigation";
 import { BarraFixa } from "@/components/BarraFixa";
-import { FundoDasSecoes } from "@/components/fundo/FundoDasSecoes";
 import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Secao } from "@/components/Secao";
 import { EvidenciaVisual, ehEvidenciaVisual } from "@/components/EvidenciaVisual";
@@ -67,8 +66,6 @@ function IconeDaTecnologia({ nome, tamanho }: { nome: string; tamanho: "grande" 
   );
 }
 
-const dois = (n: number) => String(n).padStart(2, "0");
-
 export default async function EstudoDeCasoPage({
   params,
 }: PageProps<"/[lang]/projetos/[id]">) {
@@ -79,7 +76,6 @@ export default async function EstudoDeCasoPage({
   const t = textosDoEstudo(lang);
   const estudo = projeto.estudoDeCaso;
   const destaques = listarDestaques(lang);
-  const posicao = destaques.findIndex((p) => p.id === projeto.id) + 1;
   const outros = destaques.filter((p) => p.id !== projeto.id);
 
   // A evidência principal (a primeira visual) sobe para o cabeçalho; as
@@ -90,7 +86,7 @@ export default async function EstudoDeCasoPage({
     .map((evidencia, i) => ({ evidencia, i }))
     .filter(({ i }) => i !== indicePrincipal);
 
-  // Seções numeradas do Estudo de caso, na ordem da página. As com
+  // Seções do Estudo de caso, na ordem da página. As com
   // `rotuloDaBarra` viram as 5 âncoras da barra fixa; Aprendizado e Evidências
   // ficam só na página e marcam a âncora vizinha. Os ids são os dos títulos.
   const secoes: ItemDeSecao[] = [
@@ -104,27 +100,19 @@ export default async function EstudoDeCasoPage({
       ? [{ id: "evidencias", rotulo: dict.evidencias, ancora: "uso-de-ia" }]
       : []),
   ];
-  const numero = (id: string) => dois(secoes.findIndex((s) => s.id === id) + 1);
 
   return (
-    <div id="topo" className="mx-auto min-h-screen max-w-[75rem] px-4 sm:px-6 md:px-10">
+    <div id="topo" className="pagina">
       <BarraFixa
         lang={lang}
         secoes={secoes}
         caminho={`/projetos/${projeto.id}`}
         comVoltar
       />
-      <main id="conteudo" tabIndex={-1} className="estudo relative flex flex-col">
-        <FundoDasSecoes />
-        <div className="estudo-hero" data-enter>
+      <main id="conteudo" tabIndex={-1} className="estudo relative">
+        <div id="inicio" className="estudo-hero" data-enter>
           <div className="estudo-hero-cabeca">
-            <p className="estudo-sobretitulo">
-              <span>{t.estudoDeCaso}</span>
-              <span aria-hidden="true" className="estudo-sobretitulo-traco" />
-              <span>
-                {dois(posicao)}/{dois(destaques.length)}
-              </span>
-            </p>
+            <p className="registro-dado">{t.estudoDeCaso}</p>
             <h1 className="estudo-titulo">{projeto.titulo}</h1>
           </div>
           <div className="estudo-hero-texto">
@@ -155,7 +143,7 @@ export default async function EstudoDeCasoPage({
               <div>
                 <dt>{t.estado}</dt>
                 <dd>
-                  <span className="chip estudo-estado" data-estado={projeto.estado}>
+                  <span className="estudo-estado" data-estado={projeto.estado}>
                     {t.estados[projeto.estado]}
                   </span>
                 </dd>
@@ -185,22 +173,17 @@ export default async function EstudoDeCasoPage({
             </div>
           )}
         </div>
-        <Secao numero={numero("problema")} idDoTitulo="problema" titulo={dict.problema}>
+        <Secao idDoTitulo="problema" titulo={dict.problema}>
           <p className="estudo-enunciado">{estudo.problema}</p>
         </Secao>
-        <Secao numero={numero("decisoes")} idDoTitulo="decisoes" titulo={dict.decisoes}>
-          <ol className="estudo-decisoes">
-            {estudo.decisoes.map((decisao, i) => (
-              <li key={decisao}>
-                <span aria-hidden="true" className="estudo-indice">
-                  {dois(i + 1)}
-                </span>
-                <span>{decisao}</span>
-              </li>
+        <Secao idDoTitulo="decisoes" titulo={dict.decisoes}>
+          <ul className="estudo-decisoes">
+            {estudo.decisoes.map((decisao) => (
+              <li key={decisao}>{decisao}</li>
             ))}
-          </ol>
+          </ul>
         </Secao>
-        <Secao numero={numero("stack")} idDoTitulo="stack" titulo={dict.stack}>
+        <Secao idDoTitulo="stack" titulo={dict.stack}>
           <ul className="estudo-stack" data-testid="stack">
             {projeto.stack.map((item) => (
               <li key={item}>
@@ -210,14 +193,14 @@ export default async function EstudoDeCasoPage({
             ))}
           </ul>
         </Secao>
-        <Secao numero={numero("resultado")} idDoTitulo="resultado" titulo={dict.resultado}>
+        <Secao idDoTitulo="resultado" titulo={dict.resultado}>
           <p className="estudo-enunciado">{estudo.resultado}</p>
         </Secao>
-        <Secao numero={numero("aprendizado")} idDoTitulo="aprendizado" titulo={dict.aprendizado}>
+        <Secao idDoTitulo="aprendizado" titulo={dict.aprendizado}>
           <p className="estudo-enunciado">{estudo.aprendizado}</p>
         </Secao>
         <Secao
-          numero={numero("uso-de-ia")}
+         
           idDoTitulo="uso-de-ia"
           titulo={dict.usoDeIA}
           testId="uso-de-ia"
@@ -234,9 +217,6 @@ export default async function EstudoDeCasoPage({
                     className="estudo-link"
                   >
                     <span>{link.rotulo}</span>
-                    <span aria-hidden="true" className="estudo-link-seta">
-                      &#8599;
-                    </span>
                   <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                 </li>
               ))}
@@ -244,7 +224,7 @@ export default async function EstudoDeCasoPage({
           </div>
         </Secao>
         {demais.length > 0 && (
-          <Secao numero={numero("evidencias")} idDoTitulo="evidencias" titulo={dict.evidencias}>
+          <Secao idDoTitulo="evidencias" titulo={dict.evidencias}>
             <ul className="estudo-evidencias">
               {demais.map(({ evidencia, i }) => (
                 <li
@@ -262,7 +242,7 @@ export default async function EstudoDeCasoPage({
                   )}
                   {evidencia.tipo === "codigo" && (
                     <>
-                      <pre className="estudo-codigo">
+                      <pre className="evidencia-codigo estudo-codigo">
                         <code>{evidencia.trecho}</code>
                       </pre>
                       <div className="estudo-evidencia-rodape">
@@ -274,9 +254,6 @@ export default async function EstudoDeCasoPage({
                           className="estudo-link estudo-link-curto"
                         >
                           <span>{dict.verNoRepositorio}</span>
-                          <span aria-hidden="true" className="estudo-link-seta">
-                            &#8599;
-                          </span>
                         <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                       </div>
                     </>
@@ -284,7 +261,7 @@ export default async function EstudoDeCasoPage({
                   {evidencia.tipo === "testes" && (
                     <>
                       {evidencia.saida && (
-                        <pre role="region" tabIndex={0} aria-label={dict.resultadoDosTestes} className="estudo-codigo">
+                        <pre role="region" tabIndex={0} aria-label={dict.resultadoDosTestes} className="evidencia-codigo estudo-codigo">
                           <code>{evidencia.saida}</code>
                         </pre>
                       )}
@@ -295,9 +272,6 @@ export default async function EstudoDeCasoPage({
                         className="estudo-link"
                       >
                         <span>{evidencia.legenda}</span>
-                        <span aria-hidden="true" className="estudo-link-seta">
-                          &#8599;
-                        </span>
                       <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                     </>
                   )}
@@ -311,9 +285,6 @@ export default async function EstudoDeCasoPage({
                         className="estudo-link"
                       >
                         <span>{evidencia.legenda}</span>
-                        <span aria-hidden="true" className="estudo-link-seta">
-                          &#8599;
-                        </span>
                       <AvisoNovaAba texto={dict.abreEmNovaAba} /></a>
                     )}
                 </li>
@@ -326,32 +297,22 @@ export default async function EstudoDeCasoPage({
           className="estudo-proximos"
           data-testid="outros-estudos"
         >
-          <p className="estudo-proximos-rotulo">{t.outrosEstudos}</p>
+          <p className="secao-titulo">{t.outrosEstudos}</p>
           <ul className="estudo-proximos-lista">
             {outros.map((outro) => (
               <li key={outro.id}>
-                <Link href={`/${lang}/projetos/${outro.id}`} className="estudo-proximo">
-                  <span aria-hidden="true" className="estudo-proximo-numero">
-                    {dois(destaques.indexOf(outro) + 1)}
-                  </span>
+                <Link href={`/${lang}/projetos/${outro.id}`} className="registro estudo-proximo">
                   <span className="estudo-proximo-titulo">{outro.titulo}</span>
                   <span className="estudo-proximo-resumo">{outro.resumo}</span>
-                  <span className="estudo-proximo-rodape">
-                    <span className="estudo-proximo-icones">
-                      {outro.stack.map((item) => (
-                        <IconeDaTecnologia key={item} nome={item} tamanho="pequeno" />
-                      ))}
-                    </span>
-                    <span className="estudo-proximo-acao">
-                      {t.lerEstudo} <span aria-hidden="true">&rarr;</span>
-                    </span>
+                  <span className="botao botao-secundario estudo-proximo-acao">
+                    {t.lerEstudo}
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
           <Link href={`/${lang}`} className="botao botao-secundario estudo-voltar">
-            <span aria-hidden="true">&larr;</span>&nbsp;{dict.voltar}
+            {dict.voltar}
           </Link>
         </nav>
       </main>

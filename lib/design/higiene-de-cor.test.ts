@@ -28,7 +28,6 @@ describe("cores no código", () => {
   });
 
   it("não usa a paleta antiga", () => {
-    // O #171717 deixou de ser banido: é a base do tema grafite (ADR 0004).
     expect(ocorrencias(/#(0a0a0a|ededed|525252|a3a3a3)\b/i)).toEqual([]);
   });
 
@@ -42,14 +41,19 @@ describe("cores no código", () => {
     expect(ocorrencias(/#(d6a85f|c79a52|f0c97a|e3b868)\b/i)).toEqual([]);
   });
 
-  it("o azul vive em um token só e o resto usa var(--azul)", () => {
+  it("o âmbar vive em um token só e o resto usa var(--ambar)", () => {
+    // Fora do CSS, só a imagem de compartilhamento, que não lê app/globals.css.
     const linhas = codigo.flatMap(({ caminho, texto }) =>
-      texto
-        .split("\n")
-        .filter((linha) => /#66a4f5\b/i.test(linha))
-        .map((linha) => `${caminho}: ${linha.trim()}`),
+      texto.split("\n").filter((linha) => /#ffb02e\b/i.test(linha)).map(() => caminho),
     );
-    expect(linhas).toEqual(["app/globals.css: --azul: #66a4f5;"]);
+    expect(linhas.sort()).toEqual([
+      "app/globals.css",
+      "lib/seo/imagem.tsx",
+    ]);
+  });
+
+  it("não sobra o azul nem o grafite do tema anterior (ADR 0012)", () => {
+    expect(ocorrencias(/#(66a4f5|171717|242424|2c2c2c|3a3a3a)\b|var\(--(azul|accent)/i)).toEqual([]);
   });
 
   it("não usa o verde-limão nem os tons dos temas antigos", () => {
@@ -61,40 +65,13 @@ describe("cores no código", () => {
   it("não acompanha a preferência de tema do sistema", () => {
     expect(ocorrencias(/prefers-color-scheme/)).toEqual([]);
   });
-
-  it("não usa o acento como cor de texto", () => {
-    expect(ocorrencias(/(?<![-\w])text-accent(?![-\w])/)).toEqual([]);
-    expect(ocorrencias(/(?<![-\w])color:\s*var\(--accent\)/)).toEqual([]);
-  });
 });
 
-describe("cor decorativa aleatória (issue #56, ADR 0005)", () => {
-  it("só as animações decorativas usam a cor padrão ou a cor aleatória", () => {
-    // Texto, links, botões e bordas nunca usam cor aleatória nem
-    // --cor-decorativa: cada uso fica num seletor decorativo conhecido.
-    const linhas = readFileSync("app/globals.css", "utf8").split("\n");
-    const seletores = new Set<string>();
-    linhas.forEach((linha, i) => {
-      if (!/var\(--cor-decorativa\)/.test(linha) || /^\s*--/.test(linha)) return;
-      for (let j = i; j >= 0; j--) {
-        if (/{\s*$/.test(linhas[j]) && !/^\s*(@|from|to)/.test(linhas[j])) {
-          seletores.add(linhas[j].replace(/\s*{\s*$/, "").trim());
-          break;
-        }
-      }
-    });
-    expect([...seletores].sort()).toEqual([".cor-decorativa", ".hero-ceu", ".secao::after"]);
-    const fora = codigo
-      .filter(({ caminho }) => caminho !== "app/globals.css")
-      .filter(({ texto }) => /var\(--cor-decorativa\)/.test(texto))
-      .map(({ caminho }) => caminho);
-    expect(fora).toEqual([]);
-  });
-
-  it("só o céu da Hero sorteia cores", () => {
-    expect(ocorrencias(/corAleatoria\(/).sort()).toEqual([
-      "components/animacao/cor-aleatoria.ts",
-      "components/hero/ceu.ts",
-    ]);
+describe("painel de bordo (ADR 0012)", () => {
+  it("nada de canto arredondado, sombra nem degradê no CSS das páginas", () => {
+    for (const arquivo of ["app/globals.css", "app/estudo.css"]) {
+      const css = readFileSync(arquivo, "utf8");
+      expect(css, arquivo).not.toMatch(/border-radius|box-shadow|gradient\(/);
+    }
   });
 });

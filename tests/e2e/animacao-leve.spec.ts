@@ -1,11 +1,11 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-// Animação leve (issue #41): fundo estrelado da Hero e pulso das ilustrações
+// Animação leve (issue #41): chunk da sonda da Hero e pulso das ilustrações
 // dos estudos de caso. Regras em docs/adr/0003-editorial-espacial-animejs.md.
 //
 // Marcas gravadas pelos módulos animados; os nomes dos chunks têm hash, então
 // cada chunk é achado pelo conteúdo.
-const MARCA_DO_CEU = "ceu-estrelado"; // components/hero/ceu.ts
+const MARCA_DA_SONDA = "sonda-terminal"; // components/hero/sonda.ts
 const MARCA_DO_PULSO = "ilustracao-pulso"; // components/ilustracao/pulso.ts
 
 /** Guarda o corpo de todo chunk JS baixado pela página. */
@@ -48,95 +48,14 @@ async function textosDoDesenho(imagem: Locator) {
   );
 }
 
-for (const path of ["/pt", "/en"]) {
-  test.describe(`céu da Hero ${path}`, () => {
-    test("chega num chunk próprio, atrás do texto, sem o pulso", async ({
-      page,
-    }) => {
-      await aparelhoForte(page);
-      const chunks = registrarChunks(page);
-      await page.goto(path);
-
-      // O texto da Hero já está no HTML e legível, sem esperar o céu.
-      const h1 = page.locator("h1");
-      await expect(h1).toBeVisible();
-      await expect(page.getByTestId("posicionamento")).toBeVisible();
-
-      const ceu = page.getByTestId("hero-ceu");
-      await expect(ceu).toHaveAttribute("aria-hidden", "true");
-      await expect(ceu).toHaveCSS("pointer-events", "none");
-      await expect(ceu).toHaveAttribute("data-estado", "carregada");
-      await expect(ceu).toHaveAttribute("data-ceu", MARCA_DO_CEU);
-      await expect(ceu).toHaveAttribute("data-versao", "completa");
-      await expect(ceu.locator("canvas")).toHaveCount(2);
-
-      // O céu fica atrás: o centro do nome e os botões continuam acertáveis.
-      const acerto = await page.evaluate(() => {
-        const alvos = [
-          document.querySelector("h1")!,
-          ...document.querySelectorAll(".hero a.botao"),
-        ];
-        return alvos.map((el) => {
-          const r = el.getBoundingClientRect();
-          const achado = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-          return achado !== null && el.contains(achado);
-        });
-      });
-      expect(acerto.every(Boolean)).toBe(true);
-
-      // A home baixou o céu, mas não o pulso das ilustrações.
-      await page.waitForLoadState("networkidle");
-      expect(await chunks.baixado(MARCA_DO_CEU)).toBe(true);
-      expect(await chunks.baixado(MARCA_DO_PULSO)).toBe(false);
-    });
-
-    test("acompanha a rolagem só com transform e pausa com a aba oculta", async ({
-      page,
-    }) => {
-      await aparelhoForte(page);
-      await page.setViewportSize({ width: 1280, height: 800 });
-      await page.goto(path);
-      const ceu = page.getByTestId("hero-ceu");
-      await expect(ceu).toHaveAttribute("data-estado", "carregada");
-      const camada = ceu.locator("canvas").last();
-
-      const deslocamento = () =>
-        camada.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
-      expect(await deslocamento()).toBe(0);
-
-      await page.mouse.wheel(0, 300);
-      await expect.poll(deslocamento).toBeGreaterThan(0);
-      // A camada desce menos do que a página sobe (parallax).
-      expect(await deslocamento()).toBeLessThan(300);
-
-      // Cintilar: só opacidade, e pausa com a aba oculta.
-      const rodando = () =>
-        camada.evaluate((el) => el.getAnimations().some((a) => a.playState === "running"));
-      await expect.poll(rodando).toBe(true);
-      await abaOculta(page, true);
-      await expect.poll(rodando).toBe(false);
-      await abaOculta(page, false);
-      await expect.poll(rodando).toBe(true);
-    });
-
-  });
-
-  test.describe(`céu da Hero ${path} em celular (pointer: coarse)`, () => {
-    test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
-
-    test("mostra a versão leve: uma camada, sem cintilar", async ({ page }) => {
-      await aparelhoForte(page);
-      await page.goto(path);
-      const ceu = page.getByTestId("hero-ceu");
-      await expect(ceu).toHaveAttribute("data-estado", "carregada");
-      await expect(ceu).toHaveAttribute("data-versao", "leve");
-      await expect(ceu.locator("canvas")).toHaveCount(1);
-      expect(
-        await ceu.locator("canvas").evaluate((el) => el.getAnimations().length),
-      ).toBe(0);
-    });
-  });
-}
+test("a home baixa a sonda num chunk próprio, sem o pulso das ilustrações", async ({ page }) => {
+  const chunks = registrarChunks(page);
+  await page.goto("/pt");
+  await expect(page.getByTestId("hero-sonda")).toHaveAttribute("data-estado", "carregada");
+  await page.waitForLoadState("networkidle");
+  expect(await chunks.baixado(MARCA_DA_SONDA)).toBe(true);
+  expect(await chunks.baixado(MARCA_DO_PULSO)).toBe(false);
+});
 
 /** As quatro ilustrações, por estudo de caso. */
 const estudos = [
@@ -203,8 +122,8 @@ for (const lang of ["pt", "en"]) {
 
         await page.waitForLoadState("networkidle");
         expect(await chunks.baixado(MARCA_DO_PULSO)).toBe(true);
-        // O estudo de caso não tem Hero: o céu não é baixado aqui.
-        expect(await chunks.baixado(MARCA_DO_CEU)).toBe(false);
+        // O estudo de caso não tem Hero: a sonda não é baixada aqui.
+        expect(await chunks.baixado(MARCA_DA_SONDA)).toBe(false);
       });
 
       test("pausam com a aba oculta", async ({ page }) => {

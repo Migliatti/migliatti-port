@@ -32,7 +32,7 @@ export function IlustracaoAnimada({ svg, origem }: Props) {
       data-testid="ilustracao"
       data-estado="aguardando"
       data-origem={origem}
-      className="ilustracao w-full max-w-full rounded border border-muted/40"
+      className="ilustracao w-full max-w-full"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
