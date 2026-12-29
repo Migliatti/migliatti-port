@@ -31,11 +31,13 @@ describe("seo", () => {
     expect(meta.openGraph?.title).toBe("T");
   });
 
-  it("lista a home e os três Estudos de caso", () => {
+  it("lista a home e os Estudos de caso", () => {
     expect(caminhosDoSite()).toEqual([
       "",
-      "/projetos/backend-challenge",
+      "/projetos/n8n-support-triage",
+      "/projetos/relogio-do-lead",
       "/projetos/grimoire",
+      "/projetos/backend-challenge",
       "/projetos/labreserve",
     ]);
   });

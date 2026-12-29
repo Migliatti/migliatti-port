@@ -37,11 +37,11 @@ for (const home of homes) {
         expect(
           await destaques.evaluateAll((els) => els.map((el) => el.getAttribute("data-testid"))),
         ).toEqual([
-          "projeto-card-backend-challenge",
+          "projeto-card-relogio-do-lead",
           "projeto-card-grimoire",
-          "projeto-card-labreserve",
+          "projeto-card-backend-challenge",
         ]);
-        await expect(destaques.locator(".caso-numero")).toHaveText(["50", "1", "1", "4", "2", "1"]);
+        await expect(destaques.locator(".caso-numero")).toHaveText(["6", "44", "1", "4", "50", "1"]);
         await expect(page.getByTestId("grupo-de-competencias")).toHaveCount(3);
       });
     }

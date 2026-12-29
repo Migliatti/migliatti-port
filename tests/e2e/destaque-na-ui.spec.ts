@@ -10,7 +10,7 @@ for (const path of ["/pt", "/en"]) {
     test("o sublinhado dos links vira âmbar no hover", async ({ page }) => {
       await page.goto(path);
       const link = page
-        .locator('[data-projeto="relogio-do-lead"]')
+        .locator('[data-projeto="labreserve"]')
         .getByRole("link", { name: /Reposit|Repository/ });
       await link.scrollIntoViewIfNeeded();
       await expect(link).not.toHaveCSS("text-decoration-color", AMBAR);

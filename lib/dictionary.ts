@@ -37,6 +37,8 @@ export type Dictionary = {
   verProjetos: string;
   /** Fato da Hero: o que ele já automatiza hoje, em uma frase. */
   fatoDaHero: string;
+  /** Vaga que ele busca e onde, logo abaixo do fato. */
+  buscaDaHero: string;
   /** Sonda da Hero: o que cada peça representa, na ordem da montagem, e a frase final. */
   sonda: { pecas: { nome: string; descricao: string }[]; missao: string };
   /** Triagem de chamados que roda na página (lib/triagem.ts). */
@@ -117,13 +119,14 @@ const dictionaries: Record<Locale, Dictionary> = {
     falarComigo: "Falar comigo",
     verProjetos: "Ver projetos",
     fatoDaHero: "No suporte de TI, um agente de IA já faz correções que eu fazia à mão. Eu reviso o resultado.",
+    buscaDaHero: "Busco estágio ou vaga júnior em automação e operações com IA. Remoto ou híbrido em São Paulo.",
     sonda: {
       pecas: [
         { nome: "Implementação", descricao: "Entender como o trabalho é feito hoje, antes de mudar." },
         { nome: "IA", descricao: "Fazer a parte repetitiva, com uma pessoa revisando." },
         { nome: "Automação", descricao: "Deixar rodando e avisar quando algo falha." },
       ],
-      missao: "Bem montada, ela segue viagem sozinha.",
+      missao: "A máquina repete. Eu confiro.",
     },
     triagem: {
       convite: "Teste aqui: escolha um exemplo ou escreva um chamado. É a mesma regra do projeto, rodando no seu navegador. Nada do que você digita é enviado.",
@@ -195,13 +198,14 @@ const dictionaries: Record<Locale, Dictionary> = {
     falarComigo: "Talk to me",
     verProjetos: "See projects",
     fatoDaHero: "In IT support, an AI agent already makes fixes I used to do by hand. I review the result.",
+    buscaDaHero: "Looking for an internship or junior role in automation and AI operations. Remote or hybrid in São Paulo.",
     sonda: {
       pecas: [
         { nome: "Implementation", descricao: "Understand how the work is done today, before changing it." },
         { nome: "AI", descricao: "Do the repetitive part, with a person reviewing." },
         { nome: "Automation", descricao: "Keep it running and flag it when something fails." },
       ],
-      missao: "Built well, it travels on by itself.",
+      missao: "The machine repeats. I check.",
     },
     triagem: {
       convite: "Try it here: pick an example or write a ticket. It is the project's own rule, running in your browser. Nothing you type is sent.",

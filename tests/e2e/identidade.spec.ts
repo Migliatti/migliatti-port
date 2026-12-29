@@ -111,7 +111,7 @@ for (const path of paths) {
       for (const [nome, seletor] of [
         ["primário", "a.botao-primario"],
         ["secundário", "a.botao-secundario"],
-        ["do cartão", '[data-testid="projeto-card-labreserve"] a.botao'],
+        ["do cartão", '[data-testid="projeto-card-grimoire"] a.botao'],
       ] as const) {
         test(`botão ${nome} tem foco visível e contrastado no tema ${tema}`, async ({
           page,
@@ -145,7 +145,7 @@ for (const path of paths) {
       page,
     }) => {
       await page.goto(path);
-      const card = page.getByTestId("projeto-card-labreserve");
+      const card = page.getByTestId("projeto-card-grimoire");
       await expect(card.locator(".chip").first()).toBeVisible();
       await expect(card.locator("a.botao").first()).toBeVisible();
       await expect(
@@ -334,7 +334,7 @@ for (const path of paths) {
 
 test("títulos em peso 700 e dados em Chivo Mono (ADR 0012)", async ({ page }) => {
   await page.goto("/pt");
-  for (const seletor of [".secao-titulo", '[data-testid="projeto-card-labreserve"] h3']) {
+  for (const seletor of [".secao-titulo", '[data-testid="projeto-card-grimoire"] h3']) {
     const r = await page.locator(seletor).first().evaluate((n) => {
       const css = getComputedStyle(n);
       return { peso: css.fontWeight, espaco: parseFloat(css.letterSpacing) / parseFloat(css.fontSize) };

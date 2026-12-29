@@ -4,15 +4,20 @@ import { expect, test, type Page } from "@playwright/test";
 // cabeçalho como hero do caso, stack com ícones reais locais, alvos de 44px
 // e navegação para os outros estudos de caso.
 
+// Na ordem do conteúdo. `evidencia: null` = sem Evidência visual: a evidência é
+// o código real, na seção Evidências.
 const casos = [
-  // Sem Evidência visual: a evidência é o código real, na seção Evidências.
   {
-    id: "backend-challenge",
-    titulos: { pt: "Backend challenge", en: "Backend challenge" },
+    id: "n8n-support-triage",
+    titulos: { pt: "Triagem de chamados de suporte", en: "Support ticket triage" },
     evidencia: null,
+    destaque: true,
   },
-  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao" },
-  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao" },
+  { id: "relogio-do-lead", titulos: { pt: "Relógio do Lead", en: "Lead Clock" }, evidencia: null, destaque: true },
+  { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao", destaque: true },
+  { id: "backend-challenge", titulos: { pt: "Backend challenge", en: "Backend challenge" }, evidencia: null, destaque: true },
+  // Outro projeto com Estudo de caso: tem página, mas os outros não apontam para ela.
+  { id: "labreserve", titulos: { pt: "LabReserve", en: "LabReserve" }, evidencia: "evidencia-ilustracao", destaque: false },
 ] as const;
 
 const idiomas = [
@@ -97,9 +102,9 @@ for (const { lang, outros, voltar } of idiomas) {
         await page.goto(caminho);
         const nav = page.getByRole("navigation", { name: outros });
         await expect(nav).toBeVisible();
-        const destinos = casos.filter((c) => c.id !== caso.id);
+        const destinos = casos.filter((c) => c.destaque && c.id !== caso.id);
         const links = nav.locator(".estudo-proximo");
-        await expect(links).toHaveCount(casos.length - 1);
+        await expect(links).toHaveCount(destinos.length);
         for (const [i, destino] of destinos.entries()) {
           await expect(links.nth(i)).toHaveAttribute("href", `/${lang}/projetos/${destino.id}`);
           await expect(links.nth(i)).toContainText(destino.titulos[lang]);
@@ -145,6 +150,6 @@ test.describe("hero do caso sem JavaScript", () => {
     await expect(page.getByTestId("stack").locator("img")).toHaveCount(4);
     await expect(
       page.getByRole("navigation", { name: "More case studies" }).locator(".estudo-proximo"),
-    ).toHaveCount(2);
+    ).toHaveCount(3);
   });
 });

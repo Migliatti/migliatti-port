@@ -4,7 +4,7 @@
 
 import type { Metadata } from "next";
 import { getDictionary, locales, type Locale } from "../dictionary";
-import { listarDestaques } from "../content";
+import { listarEstudosDeCaso } from "../content";
 
 /** Endereço público padrão do site (build local, CI e e2e). */
 export const URL_PADRAO_DO_SITE = "https://migliatti.vercel.app";
@@ -76,6 +76,6 @@ export function metadadosDaPagina({
 export function caminhosDoSite(): string[] {
   return [
     "",
-    ...listarDestaques("pt").map((projeto) => `/projetos/${projeto.id}`),
+    ...listarEstudosDeCaso("pt").map((projeto) => `/projetos/${projeto.id}`),
   ];
 }

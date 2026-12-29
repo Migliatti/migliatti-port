@@ -1,6 +1,6 @@
 {
-  "ordem": 4,
-  "tipo": "destaque",
+  "ordem": 5,
+  "tipo": "outro",
   "estado": "abandonado",
   "stack": [
     "TypeScript",

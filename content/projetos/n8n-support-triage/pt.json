@@ -1,4 +1,41 @@
 {
   "titulo": "Triagem de chamados de suporte",
-  "resumo": "Chamado de suporte chega escrito de qualquer jeito. Este fluxo em n8n lê o texto e decide o assunto, a urgência e em quanto tempo alguém precisa responder. Feito com apoio de IA e testado no n8n 2.48.5."
+  "resumo": "Chamado de suporte chega escrito de qualquer jeito. Este fluxo em n8n lê o texto e decide o assunto, a urgência e em quanto tempo alguém precisa responder. Esta versão usa regras simples, sem IA. Ela procura palavras-chave no texto. O código foi feito com apoio de IA e testado no n8n 2.48.5.",
+  "prova": {
+    "de": "1",
+    "deRotulo": "chamado em texto livre",
+    "para": "3",
+    "paraRotulo": "decisões: assunto, urgência e prazo",
+    "texto": "Um fluxo em n8n que lê o chamado, procura palavras-chave e já diz do que se trata, o quanto é urgente e até quando responder. Projeto pessoal, feito com apoio de IA."
+  },
+  "estudoDeCaso": {
+    "problema": "Quem pede ajuda ao suporte escreve do jeito que consegue. Alguém precisa ler cada chamado para descobrir o assunto, o que é urgente e quem atender primeiro. Este projeto pessoal testa quanto dessa primeira leitura cabe em regras simples.",
+    "decisoes": [
+      "Palavras-chave em vez de IA na classificação: a regra é a mesma para todo chamado, e o teste na home mostra quais palavras decidiram.",
+      "Listas em português e inglês no topo de um único arquivo. Para mudar a regra, basta mudar a lista.",
+      "No assunto, vale a primeira regra que combina. A urgência é decidida à parte, por palavras de impacto: crítica responde em 1 hora, alta em 4 e normal em 24.",
+      "Pedido incompleto volta com a lista do que falta, em vez de virar um chamado ruim.",
+      "Sem serviço externo e sem senha: dá para importar o fluxo no n8n e testar.",
+      "O teste roda o código que está dentro do fluxo exportado, e não uma cópia dele."
+    ],
+    "resultado": "O fluxo recebe o pedido, confere os campos, classifica e devolve um registro com número, assunto, urgência, prazo e uma primeira resposta. Foi testado de ponta a ponta no n8n 2.48.5, em instalação local. Os limites estão no README: ele não entende contexto e pode errar com frases fora do comum, não guarda os chamados e não tem autenticação, então precisa de proteção antes de uso real.",
+    "aprendizado": "Regra simples é fácil de explicar e de testar, mas só acerta as palavras que alguém previu. É nesse ponto que faz sentido comparar com uma versão com IA, usando os mesmos exemplos.",
+    "usoDeIA": {
+      "texto": "A IA escreveu o código, e o README diz isso. Ela não participa da classificação: quem decide são as listas de palavras-chave. Os chamados de exemplo têm o resultado esperado anotado, e o teste compara a resposta do fluxo com ele.",
+      "links": [
+        {
+          "rotulo": "README.md: o que o fluxo faz, os limites e o aviso sobre o uso de IA",
+          "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/README.md"
+        },
+        {
+          "rotulo": "triage.js: as listas de palavras e as regras",
+          "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/triage.js"
+        },
+        {
+          "rotulo": "Teste que roda o código do fluxo contra os exemplos",
+          "url": "https://github.com/Migliatti/n8n-support-triage/blob/ee1fb7cb966da54b459a56a115e5e1990942f28c/tests/triage.test.mjs"
+        }
+      ]
+    }
+  }
 }

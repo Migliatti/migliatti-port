@@ -102,3 +102,24 @@ test.describe("sonda com movimento reduzido", () => {
     });
   }
 });
+
+test("no celular a sonda começa abaixo do texto da abertura", async ({ page }) => {
+  for (const [width, height] of [[390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/pt");
+    await expect(page.locator("[data-sonda]")).toHaveCount(1);
+    // Conta pontos claros do desenho na faixa do texto; as estrelas são poucas e fracas.
+    const claros = () =>
+      page.evaluate(() => {
+        const tela = document.querySelector<HTMLCanvasElement>(".hero-tela")!;
+        const caixa = tela.getBoundingClientRect();
+        const r = tela.width / caixa.width;
+        const fim = Math.min(caixa.height, document.querySelector(".hero-acoes")!.getBoundingClientRect().bottom - caixa.top);
+        const { data } = tela.getContext("2d")!.getImageData(0, 0, tela.width, Math.floor(fim * r));
+        let n = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 200 && data[i] > 150) n++;
+        return n / (r * r);
+      });
+    await expect.poll(claros).toBeLessThan(40);
+  }
+});

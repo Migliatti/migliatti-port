@@ -7,7 +7,7 @@ import { ProjetosEmDestaque } from "@/components/ProjetosEmDestaque";
 import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Hero } from "@/components/Hero";
 import { OutrosProjetos } from "@/components/OutrosProjetos";
-import { Triagem } from "@/components/Triagem";
+import { ID_DA_TRIAGEM, Triagem } from "@/components/Triagem";
 import { Secao } from "@/components/Secao";
 import {
   listarDestaques,
@@ -22,7 +22,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const textos = obterTextosHome(lang);
   const dict = getDictionary(lang);
-  const destaques = listarDestaques(lang);
+  // A triagem é o primeiro destaque, mas aparece na mesa de teste, não como linha.
+  const destaques = listarDestaques(lang).filter((p) => p.id !== ID_DA_TRIAGEM);
 
   // Ordem das seções da página, que são também as âncoras da barra fixa
   // (ADR 0013). Os ids são os dos títulos de cada seção.

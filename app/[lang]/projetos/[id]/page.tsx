@@ -8,7 +8,7 @@ import { BarraFixa } from "@/components/BarraFixa";
 import type { ItemDeSecao } from "@/components/useSecaoAtual";
 import { Secao } from "@/components/Secao";
 import { EvidenciaVisual, ehEvidenciaVisual } from "@/components/EvidenciaVisual";
-import { listarDestaques, obterProjeto } from "@/lib/content";
+import { listarDestaques, listarEstudosDeCaso, obterEstudoDeCaso } from "@/lib/content";
 import { getDictionary, isLocale, locales, type Locale } from "@/lib/dictionary";
 import { iconeDaStack } from "@/lib/icones-da-stack";
 import { metadadosDaPagina } from "@/lib/seo";
@@ -19,21 +19,15 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
-    listarDestaques(lang).map((projeto) => ({ lang, id: projeto.id })),
+    listarEstudosDeCaso(lang).map((projeto) => ({ lang, id: projeto.id })),
   );
-}
-
-function obterDestaque(lang: string, id: string) {
-  if (!isLocale(lang)) return undefined;
-  const projeto = obterProjeto(id, lang);
-  return projeto?.tipo === "destaque" ? projeto : undefined;
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/projetos/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
-  const projeto = obterDestaque(lang, id);
+  const projeto = isLocale(lang) ? obterEstudoDeCaso(id, lang) : undefined;
   if (!projeto) return {};
   return metadadosDaPagina({
     lang: lang as Locale,
@@ -71,13 +65,12 @@ export default async function EstudoDeCasoPage({
   params,
 }: PageProps<"/[lang]/projetos/[id]">) {
   const { lang, id } = await params;
-  const projeto = obterDestaque(lang, id);
+  const projeto = isLocale(lang) ? obterEstudoDeCaso(id, lang) : undefined;
   if (!projeto || !isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const t = textosDoEstudo(lang);
   const estudo = projeto.estudoDeCaso;
-  const destaques = listarDestaques(lang);
-  const outros = destaques.filter((p) => p.id !== projeto.id);
+  const outros = listarDestaques(lang).filter((p) => p.id !== projeto.id);
 
   // A evidência principal (a primeira visual) sobe para o cabeçalho; as
   // demais seguem em Evidências, na ordem do conteúdo.

@@ -407,12 +407,24 @@ function carregarProjeto(
               usoDeIA: { texto: "", links: [] },
             },
           }
-        : { ...comum, tipo };
+        : {
+            ...comum,
+            tipo,
+            ...(textos.prova && textos.estudoDeCaso
+              ? { prova: textos.prova, estudoDeCaso: textos.estudoDeCaso }
+              : {}),
+          };
+  }
+
+  // Em Outro projeto o Estudo de caso é opcional, mas vale para todos os idiomas.
+  const semEstudo = locales.filter((l) => !porIdioma[l].estudoDeCaso);
+  if (tipo === "outro" && semEstudo.length > 0 && semEstudo.length < locales.length) {
+    erros.push(`${base}: Estudo de caso precisa existir em todos os idiomas (falta em ${semEstudo.join(", ")})`);
   }
 
   // Só compara idiomas cujo Estudo de caso foi lido; a falta dele já é erro.
   const lidos = locales.filter((l) => temUsoDeIA[l] !== undefined);
-  if (tipo === "destaque" && new Set(lidos.map((l) => temUsoDeIA[l])).size > 1) {
+  if (new Set(lidos.map((l) => temUsoDeIA[l])).size > 1) {
     const com = lidos.filter((l) => temUsoDeIA[l]).join(", ");
     const sem = lidos.filter((l) => !temUsoDeIA[l]).join(", ");
     erros.push(
@@ -449,15 +461,11 @@ function carregarTextosDoProjeto(
   const titulo = texto(bruto, "titulo", onde, erros);
   const resumo = texto(bruto, "resumo", onde, erros);
 
-  if (tipo === "outro") {
-    if ("estudoDeCaso" in bruto) {
-      erros.push(`${onde}: só Projetos em destaque têm Estudo de caso`);
-    }
-    return { titulo, resumo };
-  }
+  if (tipo === "outro" && !("estudoDeCaso" in bruto) && !("prova" in bruto)) return { titulo, resumo };
+  const quem = tipo === "outro" ? "Outro projeto com Estudo de caso" : "Projeto em destaque";
 
   const provaBruta = ehObjeto(bruto.prova) ? bruto.prova : {};
-  if (!ehObjeto(bruto.prova)) erros.push(`${onde}: Projeto em destaque precisa de "prova"`);
+  if (!ehObjeto(bruto.prova)) erros.push(`${onde}: ${quem} precisa de "prova"`);
   const daProva = (campo: keyof Prova) =>
     ehObjeto(bruto.prova) ? texto(provaBruta, campo, `${onde} prova`, erros) : "";
   const prova: Prova = {
@@ -470,7 +478,7 @@ function carregarTextosDoProjeto(
 
   const estudo = bruto.estudoDeCaso;
   if (!ehObjeto(estudo)) {
-    erros.push(`${onde}: Projeto em destaque precisa de "estudoDeCaso"`);
+    erros.push(`${onde}: ${quem} precisa de "estudoDeCaso"`);
     return { titulo, resumo };
   }
   const local = `${onde} estudoDeCaso`;

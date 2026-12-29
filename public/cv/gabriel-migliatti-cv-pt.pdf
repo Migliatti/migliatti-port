@@ -12,49 +12,48 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 3978 >>
+<< /Length 4361 >>
 stream
 BT /F2 20 Tf 45 772.0 Td (Gabriel Migliatti) Tj ET
-BT /F1 11 Tf 45 752.3 Td (Automa\347\343o de processos com IA, com base em suporte e implanta\347\343o de TI) Tj ET
-BT /F1 10 Tf 45 735.8 Td (Aberto a trabalho 100% remoto, inclusive em empresas do exterior. Tamb\351m aberto a projetos freelance.) Tj ET
-BT /F1 10 Tf 45 715.3 Td (S\343o Paulo, SP  \225  gabriel.migliatti@icloud.com) Tj ET
-BT /F1 10 Tf 45 700.8 Td (LinkedIn: https://www.linkedin.com/in/gabriel-migliatti) Tj ET
-BT /F1 10 Tf 45 686.3 Td (GitHub: https://github.com/Migliatti) Tj ET
-BT /F2 12 Tf 45 657.3 Td (Experi\352ncia profissional) Tj ET
-BT /F2 10 Tf 45 638.8 Td (Analista de Implementa\347\343o e Helpdesk | Speedpro Consultoria \(prestador PJ\), alocado em cliente corporativo) Tj ET
-BT /F1 10 Tf 45 624.3 Td (Jun/2025 \226 Atual) Tj ET
-BT /F1 10 Tf 55 609.8 Td (\225  Automatizo com um agente de IA no navegador corre\347\365es de problemas que antes eu fazia manualmente, e) Tj ET
-BT /F1 10 Tf 65 597.3 Td (reviso o resultado.) Tj ET
-BT /F1 10 Tf 55 582.8 Td (\225  Uso IA para escrever scripts PowerShell de apoio \340s rotinas de suporte.) Tj ET
-BT /F1 10 Tf 55 568.3 Td (\225  Diagnostico incidentes em Windows, Microsoft 365, acesso remoto, redes e softwares corporativos.) Tj ET
-BT /F1 10 Tf 55 553.8 Td (\225  Analiso logs e falhas que se repetem e documento a solu\347\343o.) Tj ET
-BT /F1 10 Tf 55 539.3 Td (\225  Controlo equipamentos, licen\347as e ativos de TI em planilha.) Tj ET
-BT /F2 10 Tf 45 520.8 Td (Analista de Performance | Aloha011 \226 Varejo de Moda) Tj ET
-BT /F1 10 Tf 45 506.3 Td (Abr/2024 \226 Fev/2025) Tj ET
-BT /F1 10 Tf 55 491.8 Td (\225  Acompanhei os indicadores de vendas em Google Sheets e expliquei os desvios.) Tj ET
-BT /F1 10 Tf 55 477.3 Td (\225  Mapeei falhas no relacionamento com clientes e propus uma melhoria que a equipe adotou.) Tj ET
-BT /F2 12 Tf 45 448.3 Td (Projetos em destaque) Tj ET
-BT /F2 10 Tf 45 429.8 Td (Backend challenge | TypeScript, Bun, NestJS, Docker Compose) Tj ET
-BT /F1 10 Tf 45 415.3 Td (Desafio t\351cnico de processo seletivo: servi\347o financeiro que processa apostas de v\341rios provedores de) Tj ET
-BT /F1 10 Tf 45 402.8 Td (jogos, com saldo por wallet, ledger append-only, idempot\352ncia persistente e processamento ass\355ncrono por) Tj ET
-BT /F1 10 Tf 45 390.3 Td (SQS. Feito com apoio de IA.) Tj ET
-BT /F1 10 Tf 45 375.8 Td (https://github.com/Migliatti/backend-challenge) Tj ET
-BT /F2 10 Tf 45 357.3 Td (Grimoire | Python, Markdown, Claude Code, Codex) Tj ET
-BT /F1 10 Tf 45 342.8 Td (Cat\341logo open source de skills e workflows reutiliz\341veis para agentes de IA, instal\341vel em Claude Code e) Tj ET
-BT /F1 10 Tf 45 330.3 Td (Codex.) Tj ET
-BT /F1 10 Tf 45 315.8 Td (https://github.com/Migliatti/grimoire) Tj ET
-BT /F2 10 Tf 45 297.3 Td (LabReserve | TypeScript, React, SQLite) Tj ET
-BT /F1 10 Tf 45 282.8 Td (Sistema web para consultar disponibilidade e reservar laborat\363rios e equipamentos, com testes) Tj ET
-BT /F1 10 Tf 45 270.3 Td (automatizados.) Tj ET
-BT /F1 10 Tf 45 255.8 Td (https://github.com/Migliatti/labreserve) Tj ET
-BT /F2 12 Tf 45 226.8 Td (Compet\352ncias t\351cnicas) Tj ET
-BT /F1 10 Tf 45 212.3 Td (No trabalho: Windows, Microsoft 365, Redes e acesso remoto, Diagn\363stico de incidentes, Documenta\347\343o) Tj ET
-BT /F1 10 Tf 45 199.8 Td (t\351cnica, Agente de IA no navegador, PowerShell escrito por IA, Google Sheets) Tj ET
-BT /F1 10 Tf 45 185.3 Td (Em projetos, com apoio de IA: TypeScript, JavaScript, React, NestJS, Docker, Playwright, Claude Code, Codex) Tj ET
-BT /F1 10 Tf 45 170.8 Td (Estudando agora: Python, SQL, n8n, APIs, HTTP e JSON, Git e GitHub) Tj ET
-BT /F2 12 Tf 45 141.8 Td (Forma\347\343o) Tj ET
-BT /F1 10 Tf 45 127.3 Td (Ci\352ncia da Computa\347\343o | Universidade Cruzeiro do Sul \(previs\343o de conclus\343o: Jun/2030\)) Tj ET
-BT /F1 10 Tf 45 112.8 Td (Ingl\352s intermedi\341rio, B1 \(EF SET 44, cert.efset.org/en/jJLbqy\): leitura t\351cnica e comunica\347\343o) Tj ET
+BT /F1 10 Tf 45 754.5 Td (Automa\347\343o de processos com IA | Suporte e implanta\347\343o de TI | Estudante de Ci\352ncia da Computa\347\343o) Tj ET
+BT /F1 10 Tf 45 737.0 Td (S\343o Paulo, SP \267 gabriel.migliatti@icloud.com \267 linkedin.com/in/gabriel-migliatti) Tj ET
+BT /F1 10 Tf 45 722.5 Td (github.com/Migliatti \267 migliatti.vercel.app) Tj ET
+BT /F2 12 Tf 45 696.5 Td (Resumo) Tj ET
+BT /F1 10 Tf 45 681.0 Td (Estudante de Ci\352ncia da Computa\347\343o, com 1 ano e meio em suporte e implementa\347\343o de TI. Gosto de ligar) Tj ET
+BT /F1 10 Tf 45 668.5 Td (ferramentas e tirar trabalho manual dos processos. No trabalho, passei a usar IA para automatizar corre\347\365es) Tj ET
+BT /F1 10 Tf 45 656.0 Td (que eu fazia \340 m\343o, sempre revisando o que foi feito. Sigo um plano de estudos em automa\347\343o que come\347a em) Tj ET
+BT /F1 10 Tf 45 643.5 Td (Python e passa por SQL e n8n. Busco est\341gio ou vaga j\372nior em automa\347\343o e opera\347\365es com IA.) Tj ET
+BT /F2 12 Tf 45 617.5 Td (Experi\352ncia) Tj ET
+BT /F2 10 Tf 45 600.0 Td (Analista de Implementa\347\343o e Helpdesk \267 Speedpro Consultoria \(PJ\) \267 jun/2025 \226 atual) Tj ET
+BT /F1 10 Tf 45 584.5 Td (Alocado em cliente corporativo.) Tj ET
+BT /F1 10 Tf 55 570.0 Td (\225  Automatizo com um agente de IA no navegador corre\347\365es de problemas que antes eu fazia manualmente, e) Tj ET
+BT /F1 10 Tf 65 557.5 Td (reviso o resultado.) Tj ET
+BT /F1 10 Tf 55 543.0 Td (\225  Uso IA para escrever scripts PowerShell de apoio \340s rotinas de suporte.) Tj ET
+BT /F1 10 Tf 55 528.5 Td (\225  Diagnostico incidentes em Windows, Microsoft 365, acesso remoto, redes e softwares corporativos.) Tj ET
+BT /F1 10 Tf 55 514.0 Td (\225  Analiso logs e falhas recorrentes e documento os procedimentos para reuso.) Tj ET
+BT /F1 10 Tf 55 499.5 Td (\225  Mantenho o controle de equipamentos, licen\347as e ativos de TI em planilha.) Tj ET
+BT /F2 10 Tf 45 482.0 Td (Analista de Performance \267 Aloha011 \(varejo de moda\) \267 abr/2024 \226 fev/2025) Tj ET
+BT /F1 10 Tf 55 467.5 Td (\225  Acompanhei indicadores de vendas em Google Sheets e analisei desvios.) Tj ET
+BT /F1 10 Tf 55 453.0 Td (\225  Mapeei falhas no relacionamento com clientes e propus uma melhoria que a equipe adotou.) Tj ET
+BT /F2 12 Tf 45 427.0 Td (Projetos pessoais \(feitos com apoio de IA\)) Tj ET
+BT /F1 10 Tf 55 412.5 Td (\225  Grimoire: cat\341logo aberto de skills e workflows para agentes de IA. github.com/Migliatti/grimoire) Tj ET
+BT /F1 10 Tf 55 398.0 Td (\225  Triagem de suporte: workflow n8n que classifica chamados por categoria, prioridade e SLA.) Tj ET
+BT /F1 10 Tf 65 385.5 Td (github.com/Migliatti/n8n-support-triage) Tj ET
+BT /F1 10 Tf 55 371.0 Td (\225  Rel\363gio do Lead: prot\363tipo em n8n que responde leads e mede o tempo de resposta.) Tj ET
+BT /F1 10 Tf 65 358.5 Td (github.com/Migliatti/relogio-do-lead) Tj ET
+BT /F1 10 Tf 55 344.0 Td (\225  Classificador de pedidos \(em andamento\): projeto de estudo que vai dizer o que \351 urgente em uma lista) Tj ET
+BT /F1 10 Tf 65 331.5 Td (de pedidos, come\347ando em Python e evoluindo para SQL, n8n e IA.) Tj ET
+BT /F2 12 Tf 45 305.5 Td (Forma\347\343o) Tj ET
+BT /F1 10 Tf 45 290.0 Td (Bacharelado em Ci\352ncia da Computa\347\343o \267 Universidade Cruzeiro do Sul \(EaD\) \267 set/2026 \226 jun/2030 \(previs\343o\)) Tj ET
+BT /F2 12 Tf 45 264.0 Td (Habilidades) Tj ET
+BT /F1 10 Tf 55 249.5 Td (\225  IA aplicada: agentes de IA \(Claude Code, Aside\), revis\343o do que eles fazem) Tj ET
+BT /F1 10 Tf 55 235.0 Td (\225  Suporte e implanta\347\343o: Windows, Microsoft 365, acesso remoto, redes, an\341lise de logs, documenta\347\343o) Tj ET
+BT /F1 10 Tf 55 220.5 Td (\225  Em estudo: Python; na sequ\352ncia, SQL e n8n. No\347\365es de APIs, HTTP, JSON, Git e GitHub) Tj ET
+BT /F2 12 Tf 45 194.5 Td (Certificados e idiomas) Tj ET
+BT /F1 10 Tf 55 180.0 Td (\225  EF SET English Certificate, nota 44 \(B1\), dez/2026) Tj ET
+BT /F1 10 Tf 55 165.5 Td (\225  Cisco Networking Academy: Conceitos B\341sicos de Redes \(04/2025\) e Introdu\347\343o \340 Ciberseguran\347a \(05/2025\)) Tj ET
+BT /F1 10 Tf 55 151.0 Td (\225  TryHackMe: trilha Pre Security \(08/2025\)) Tj ET
+BT /F1 10 Tf 55 136.5 Td (\225  Portugu\352s nativo \267 Ingl\352s intermedi\341rio \(B1\), forte em leitura t\351cnica) Tj ET
 endstream
 endobj
 6 0 obj
@@ -71,10 +70,10 @@ xref
 0000000129 00000 n 
 0000000226 00000 n 
 0000000328 00000 n 
-0000004358 00000 n 
-0000004494 00000 n 
+0000004741 00000 n 
+0000004877 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-4575
+4958
 %%EOF

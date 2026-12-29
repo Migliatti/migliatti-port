@@ -78,6 +78,10 @@ for (const pagina of paginas) {
       expect(texto).toContain(EMAIL);
       expect(texto).toContain("São Paulo, SP");
       semTelefone(texto);
+      // Segue o currículo de automação, em uma página (ADR 0015).
+      expect(pdf.toString("latin1")).toContain("/Count 1 ");
+      expect(texto).toMatch(/estágio ou vaga júnior|internship or junior role/);
+      expect(texto).not.toMatch(/freelance|exterior|international|100%/i);
     });
 
     test("não mostra telefone nas páginas do idioma", async ({ page }) => {

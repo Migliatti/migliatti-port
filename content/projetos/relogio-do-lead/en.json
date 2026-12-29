@@ -1,4 +1,45 @@
 {
   "titulo": "Lead Clock",
-  "resumo": "Answers people who ask for details on real-estate portals and measures how long the reply took. n8n prototype, validated with sample data."
+  "resumo": "Answers people who ask for details on real-estate portals and measures how long the reply took. n8n prototype, built with AI assistance and validated only in a simulation, with sample data.",
+  "prova": {
+    "de": "6",
+    "deRotulo": "sample contacts, in a simulation",
+    "para": "44",
+    "paraRotulo": "seconds, median time to the automatic reply",
+    "texto": "Whoever asks about a property gets an automatic reply, and the agent is notified. It is a simulation with fictional data: 5 of the 6 contacts got a reply, and the sixth arrived while the system was down, on purpose. Built with AI assistance."
+  },
+  "estudoDeCaso": {
+    "problema": "When someone asks about a property on a portal, the portal sends an email, and that email can sit in the inbox. Without measuring, nobody knows how long the person waited. This personal prototype replies, notifies the real-estate agent and measures the wait, including when it fails itself.",
+    "decisoes": [
+      "Two clocks that never mix: the system clock measures up to the automatic reply, and the agent clock measures until someone clicks the link in the alert.",
+      "The alert to the agent goes out at any hour. Escalation (second agent at 10 minutes, owner at 30) waits for business hours.",
+      "The system reads only a copy of the portal's email. If it goes down, the original email still reaches the agent as before.",
+      "A contact that arrives during an outage counts against the promise in the report and does not get a late reply afterwards.",
+      "The rules live in tested code, and n8n only handles scheduling, sending and retrying.",
+      "The time comes in as data instead of being read from the computer. That makes it possible to test a 2:41 a.m. contact without waiting for the night."
+    ],
+    "resultado": "In the simulation, the median time to the automatic reply was 44 seconds, and the worst case was 372. Of the 6 contacts, 4 got a reply within the promised 5 minutes, 1 was late and 1 got no reply, because it arrived during the simulated outage. The median covers the 5 that got a reply. The times come from the sample script, so the number shows that the math works, not the speed in real use. The real-estate agency is fictional, and the simulation runs without n8n: the workflow is exported in the repository.",
+    "aprendizado": "Measuring only what worked hides the failure. When the missed contact enters the math, the result drops from 83.3% to 66.7% within the deadline, and the report starts to show what needs fixing.",
+    "usoDeIA": {
+      "texto": "The prototype was built in a single session with Claude Code, recorded in HORAS.md. AI takes no part in how it runs: rules written in the code decide. To check what it produced, there are 48 tests, and the demo command fails if any number in the README does not reproduce.",
+      "links": [
+        {
+          "rotulo": "HORAS.md: record of the session with Claude Code",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/HORAS.md"
+        },
+        {
+          "rotulo": "motor.js: the rules of the two clocks",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/src/dominio/motor.js"
+        },
+        {
+          "rotulo": "Tests of what happens when the system goes down",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/testes/degradacao.test.js"
+        },
+        {
+          "rotulo": "roteiro.js: the times used in the simulation",
+          "url": "https://github.com/Migliatti/relogio-do-lead/blob/a03c1dd95fa15033582ffbe06d35fda74025f155/exemplo/roteiro.js"
+        }
+      ]
+    }
+  }
 }

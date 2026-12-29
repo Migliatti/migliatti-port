@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { AvisoNovaAba } from "@/components/AvisoNovaAba";
 import { MesaDeTriagem } from "@/components/MesaDeTriagem";
 import { obterProjeto } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/dictionary";
 
-/** Outro projeto que abre a seção de projetos, com a regra dele para testar (ADR 0013). */
+/** Projeto em destaque que abre a seção, com a regra dele para testar (ADRs 0013 e 0015). */
 export const ID_DA_TRIAGEM = "n8n-support-triage";
 
 export function Triagem({ lang }: { lang: Locale }) {
@@ -17,15 +18,20 @@ export function Triagem({ lang }: { lang: Locale }) {
         <div className="triagem-texto">
           <p>{projeto.resumo}</p>
           <p>{dict.triagem.convite}</p>
-          <a
-            href={projeto.repositorio}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-alvo underline underline-offset-4"
-          >
-            {dict.repositorio}
-            <AvisoNovaAba texto={dict.abreEmNovaAba} />
-          </a>
+          <div className="caso-acoes">
+            <Link href={`/${lang}/projetos/${projeto.id}`} className="botao botao-secundario">
+              {dict.verEstudoDeCaso}
+            </Link>
+            <a
+              href={projeto.repositorio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-alvo underline underline-offset-4"
+            >
+              {dict.repositorio}
+              <AvisoNovaAba texto={dict.abreEmNovaAba} />
+            </a>
+          </div>
         </div>
       </div>
       <MesaDeTriagem lang={lang} />

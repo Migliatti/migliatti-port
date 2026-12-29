@@ -200,46 +200,43 @@ describe("rejeita conteúdo incompleto", () => {
     );
   });
 
-  it("Outro projeto com Estudo de caso", () => {
-    editarJson("projetos/relogio-do-lead/pt.json", (d) => {
-      d.estudoDeCaso = {
-        problema: "x",
-        decisoes: ["y"],
-        resultado: "z",
-        aprendizado: "w",
-        usoDeIA: {
-          texto: "t",
-          links: [{ rotulo: "r", url: "https://github.com/Migliatti/relogio-do-lead/blob/main/README.md" }],
-        },
-      };
+  it("Outro projeto com Estudo de caso sem prova, ou só em um idioma", () => {
+    editarJson("projetos/labreserve/pt.json", (d) => {
+      delete d.prova;
     });
     expect(errosAoCarregar()).toContainEqual(
-      expect.stringContaining("só Projetos em destaque têm Estudo de caso"),
+      expect.stringContaining('projetos/labreserve/pt.json: Outro projeto com Estudo de caso precisa de "prova"'),
+    );
+    editarJson("projetos/labreserve/pt.json", (d) => {
+      delete d.estudoDeCaso;
+    });
+    expect(errosAoCarregar()).toContainEqual(
+      expect.stringContaining("projetos/labreserve: Estudo de caso precisa existir em todos os idiomas (falta em pt)"),
     );
   });
 
   it("Projeto em destaque sem a prova em números, ou com ela incompleta", () => {
-    editarJson("projetos/labreserve/pt.json", (d) => {
+    editarJson("projetos/grimoire/pt.json", (d) => {
       delete d.prova;
     });
-    editarJson("projetos/labreserve/en.json", (d) => {
+    editarJson("projetos/grimoire/en.json", (d) => {
       (d.prova as Record<string, unknown>).texto = " ";
     });
     const erros = errosAoCarregar();
     expect(erros).toContainEqual(
-      expect.stringContaining('projetos/labreserve/pt.json: Projeto em destaque precisa de "prova"'),
+      expect.stringContaining('projetos/grimoire/pt.json: Projeto em destaque precisa de "prova"'),
     );
     expect(erros).toContainEqual(
-      expect.stringContaining('projetos/labreserve/en.json prova: campo obrigatório "texto"'),
+      expect.stringContaining('projetos/grimoire/en.json prova: campo obrigatório "texto"'),
     );
   });
 
   it("Projeto em destaque sem Estudo de caso", () => {
-    editarJson("projetos/labreserve/en.json", (d) => {
+    editarJson("projetos/grimoire/en.json", (d) => {
       delete d.estudoDeCaso;
     });
     expect(errosAoCarregar()).toContainEqual(
-      expect.stringContaining('projetos/labreserve/en.json: Projeto em destaque precisa de "estudoDeCaso"'),
+      expect.stringContaining('projetos/grimoire/en.json: Projeto em destaque precisa de "estudoDeCaso"'),
     );
   });
 
