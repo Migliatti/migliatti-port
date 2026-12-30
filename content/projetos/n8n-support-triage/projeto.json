@@ -9,6 +9,14 @@
   "repositorio": "https://github.com/Migliatti/n8n-support-triage",
   "evidencias": [
     {
+      "tipo": "ilustracao",
+      "desenho": "triagem-fluxo",
+      "alt": {
+        "pt": "Fluxo ilustrado da triagem: o chamado em texto livre passa pela conferência dos campos obrigatórios; se falta algo, pede complemento. Depois, listas de palavras-chave em português e inglês, sem IA, definem assunto e urgência. O resultado inclui prazo e resposta inicial.",
+        "en": "Illustrated triage flow: a free-text support ticket is checked for required fields; if anything is missing, more information is requested. Portuguese and English keyword lists, without AI, then determine the category and urgency. The result includes a deadline and a first reply."
+      }
+    },
+    {
       "tipo": "repositorio",
       "url": "https://github.com/Migliatti/n8n-support-triage",
       "legenda": {

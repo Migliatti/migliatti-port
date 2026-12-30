@@ -203,11 +203,68 @@ function FluxoDeReserva({ pt }: { pt: boolean }) {
   );
 }
 
+function FluxoDaTriagem({ pt }: { pt: boolean }) {
+  return (
+    <div className="desenho-fluxo">
+      <Passo>
+        <Caixa nome={pt ? "Chamado em texto livre" : "Free-text support ticket"}>
+          <p>{pt ? "assunto + descrição" : "subject + description"}</p>
+        </Caixa>
+      </Passo>
+      <Seta />
+      <Passo>
+        <Caixa nome={pt ? "Conferir campos obrigatórios" : "Check required fields"}>
+          <p>{pt ? "se faltar algo, pedir complemento" : "if anything is missing, ask for it"}</p>
+        </Caixa>
+      </Passo>
+      <Seta />
+      <Passo>
+        <Caixa nome={pt ? "Procurar palavras-chave" : "Match keywords"}>
+          <p>{pt ? "listas em PT e EN; sem IA" : "PT and EN lists; no AI"}</p>
+        </Caixa>
+      </Passo>
+      <Seta />
+      <Passo>
+        <Caixa nome={pt ? "Registro classificado" : "Classified ticket"} tom="destaque">
+          <p>{pt ? "assunto · urgência · prazo · resposta inicial" : "category · urgency · deadline · first reply"}</p>
+        </Caixa>
+      </Passo>
+    </div>
+  );
+}
+
+function FluxoDoRelogio({ pt }: { pt: boolean }) {
+  return (
+    <div className="desenho-fluxo">
+      <Passo>
+        <Caixa nome={pt ? "Cópia do e-mail do portal" : "Copy of the portal email"}>
+          <p>{pt ? "o original continua chegando" : "the original still arrives"}</p>
+        </Caixa>
+      </Passo>
+      <Seta />
+      <Passo erro={pt ? "sistema fora do ar: contato conta como perdido" : "system down: contact counts as missed"}>
+        <Caixa nome={pt ? "Responder automaticamente" : "Reply automatically"}>
+          <p>{pt ? "e avisar o corretor" : "and notify the agent"}</p>
+        </Caixa>
+      </Passo>
+      <Seta />
+      <Passo>
+        <Caixa nome={pt ? "Medir dois tempos" : "Measure two clocks"} tom="destaque">
+          <p>{pt ? "sistema: chegada → resposta" : "system: arrival → reply"}</p>
+          <p>{pt ? "corretor: alerta → clique" : "agent: alert → click"}</p>
+        </Caixa>
+      </Passo>
+    </div>
+  );
+}
+
 const DESENHOS: Record<NomeDoDesenho, (props: { pt: boolean }) => ReactNode> = {
   "grimoire-catalogo": Catalogo,
   "grimoire-empacotamento": Empacotamento,
   "labreserve-arquitetura": Arquitetura,
   "labreserve-fluxo-de-reserva": FluxoDeReserva,
+  "triagem-fluxo": FluxoDaTriagem,
+  "relogio-do-lead-fluxo": FluxoDoRelogio,
 };
 
 export function Desenho({ nome, alt, lang }: { nome: NomeDoDesenho; alt: string; lang: Locale }) {

@@ -98,6 +98,10 @@
     padding-bottom: 3rem;
   }
 
+  .estudo-hero:has([data-desenho="triagem-fluxo"]) {
+    row-gap: 2rem;
+  }
+
   .estudo-hero-cabeca {
     grid-column: 1 / -1;
   }
@@ -557,6 +561,11 @@
 /* Fluxo: passos de cima para baixo; o erro sai para o lado. */
 .desenho-fluxo .desenho-seta {
   width: 2rem;
+}
+
+/* Fluxo de triagem tem quatro passos; setas mais curtas preservam o hero. */
+[data-desenho="triagem-fluxo"] .desenho-seta > i {
+  height: 1rem;
 }
 
 .desenho-passo {

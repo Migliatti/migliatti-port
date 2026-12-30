@@ -4,7 +4,12 @@ import { abrirMenu, expectBarraFaixa, expectBarraSemTransbordo, LARGURAS } from 
 // Estudo de caso no layout editorial (issue #37): mesma barra fixa da home,
 // seções com o título em cima do conteúdo, sem rolagem horizontal em 320px e 390px.
 
-const projetos = ["labreserve", "grimoire"] as const;
+const projetos = [
+  "labreserve",
+  "grimoire",
+  "n8n-support-triage",
+  "relogio-do-lead",
+] as const;
 
 const idiomas = [
   {

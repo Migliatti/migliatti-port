@@ -10,6 +10,14 @@
   "repositorio": "https://github.com/Migliatti/relogio-do-lead",
   "evidencias": [
     {
+      "tipo": "ilustracao",
+      "desenho": "relogio-do-lead-fluxo",
+      "alt": {
+        "pt": "Fluxo ilustrado do protótipo: uma cópia do e-mail do portal aciona a resposta automática e o aviso ao corretor, sem substituir o e-mail original. O sistema mede da chegada à resposta e o corretor, do alerta ao clique. Se o sistema estiver fora do ar, o contato conta como perdido, sem resposta atrasada depois.",
+        "en": "Illustrated prototype flow: a copy of the portal email triggers an automatic reply and an alert to the agent, without replacing the original email. The system measures arrival to reply, and the agent clock measures alert to click. If the system is down, the contact counts as missed and is not replied to later."
+      }
+    },
+    {
       "tipo": "repositorio",
       "url": "https://github.com/Migliatti/relogio-do-lead",
       "legenda": {

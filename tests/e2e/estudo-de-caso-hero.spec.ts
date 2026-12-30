@@ -10,10 +10,10 @@ const casos = [
   {
     id: "n8n-support-triage",
     titulos: { pt: "Triagem de chamados de suporte", en: "Support ticket triage" },
-    evidencia: null,
+    evidencia: "evidencia-ilustracao",
     destaque: true,
   },
-  { id: "relogio-do-lead", titulos: { pt: "Relógio do Lead", en: "Lead Clock" }, evidencia: null, destaque: true },
+  { id: "relogio-do-lead", titulos: { pt: "Relógio do Lead", en: "Lead Clock" }, evidencia: "evidencia-ilustracao", destaque: true },
   { id: "grimoire", titulos: { pt: "Grimoire", en: "Grimoire" }, evidencia: "evidencia-ilustracao", destaque: true },
   { id: "backend-challenge", titulos: { pt: "Backend challenge", en: "Backend challenge" }, evidencia: null, destaque: true },
   // Outro projeto com Estudo de caso: tem página, mas os outros não apontam para ela.
@@ -52,6 +52,13 @@ for (const { lang, outros, voltar } of idiomas) {
         if (caso.evidencia) {
           const visual = hero.getByTestId(caso.evidencia);
           await expect(visual).toBeVisible();
+          await expect(visual.getByTestId("rotulo-ilustracao")).toHaveText(
+            lang === "pt" ? "Ilustração" : "Illustration",
+          );
+          await expect(visual.getByRole("img")).toHaveAttribute(
+            "aria-label",
+            /.+/,
+          );
           const caixa = (await visual.locator(".evidencia-janela, .desenho").boundingBox())!;
           expect(caixa.width).toBeGreaterThanOrEqual(320);
           expect(caixa.y + caixa.height).toBeLessThanOrEqual(900);

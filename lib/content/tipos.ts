@@ -24,6 +24,8 @@ export const desenhos = [
   "grimoire-empacotamento",
   "labreserve-arquitetura",
   "labreserve-fluxo-de-reserva",
+  "triagem-fluxo",
+  "relogio-do-lead-fluxo",
 ] as const;
 export type NomeDoDesenho = (typeof desenhos)[number];
 
